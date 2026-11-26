@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rank-vai-creation.vercel.app/sitemap.xml

@@ -1,0 +1,40 @@
+# Rank Vai Creation
+
+> Rank Vai Creation is an AI automation agency based in Mirpur, Kushtia, Bangladesh. It builds n8n workflows, AI agents and chatbots for small businesses, and works remotely with clients locally and worldwide.
+
+Rank Vai Creation is run by Sohel Ahmed, AI Automation Specialist and Founder & CEO. Paid services include n8n automation, AI agents, chatbots, SEO and WordPress development. Free services include a free website and SEO audit, a free F-commerce audit, and a free workflow JSON for a small automation (setup is paid). Contact by email at sohel.mirpur27@gmail.com or on WhatsApp at +8801307261565.
+
+## Services
+
+- [AI agents for small business](https://rankvaicreation.blogspot.com/2026/11/ai-agents-for-small-business.html): What AI agents do for small businesses and how Rank Vai Creation builds them.
+- [AI customer support automation](https://rankvaicreation.blogspot.com/2026/11/how-to-automate-customer-support-with-ai.html): Automating customer support with AI.
+- [AI lead generation automation](https://rankvaicreation.blogspot.com/2026/11/how-to-automate-lead-generation-with-ai.html): Generating leads with AI automation.
+- [AI appointment booking automation](https://rankvaicreation.blogspot.com/2026/11/how-to-automate-appointment-booking-with-ai.html): Booking appointments automatically with AI.
+- [WhatsApp chatbot for ecommerce](https://rankvaicreation.blogspot.com/2026/11/how-to-set-up-whatsapp-chatbot-ecommerce-store.html): Setting up a WhatsApp chatbot for an online store.
+- [SEO services for small business](https://rankvaicreation.blogspot.com/2026/11/seo-services-for-small-business.html): SEO services for small businesses.
+- [WordPress development services](https://rankvaicreation.blogspot.com/2026/11/best-wordpress-development-services-small-business.html): WordPress and WooCommerce development for small businesses.
+- [Google Business Profile optimization](https://rankvaicreation.blogspot.com/2026/11/how-to-optimize-google-business-profile.html): Optimizing a Google Business Profile to get more customers.
+- [Hire an n8n automation expert](https://rankvaicreation.blogspot.com/2026/11/hire-n8n-automation-expert.html): Hiring an n8n expert for workflow automation.
+- [How much does an AI agent cost](https://rankvaicreation.blogspot.com/2026/11/how-much-does-an-ai-agent-cost.html): What an AI agent costs for a small business.
+- [AI automation services in Kushtia](https://rankvaicreation.blogspot.com/2026/11/ai-automation-services-kushtia-bangladesh.html): AI automation services from Kushtia, Bangladesh, for clients worldwide.
+
+## Case Studies
+
+- [Salauddin Hospital website](https://salauddinhospital.com/): WordPress website designed and built by Rank Vai Creation, with pages for departments, doctors and patient information.
+- [Lionabad Hospital website](https://lionabadalhospital.com/): WordPress website designed and built by Rank Vai Creation, with pages for departments, doctors and patient information.
+- [AI SEO audit workflow — sample report](https://rankvaicreation.blogspot.com/2026/11/ai-seo-audit-workflow-n8n-sample.html): A 16-node n8n workflow that pulls keyword positions from Google Search Console, checks speed with PageSpeed and crawls the sitemap for broken links. First full run: 8 URLs checked, 0 broken links, average keyword position 4.31.
+
+## About
+
+- [Rank Vai Creation — agency website](https://rank-vai-creation.vercel.app/): Services, case studies, team and contact.
+- [Rank Vai Creation blog](https://rankvaicreation.blogspot.com/2026/11/welcome-to-rank-vai-creation.html): Introduction to the agency and its blog.
+
+## Contact
+
+- [WhatsApp Sohel Ahmed](https://wa.me/8801307261565): Chat with Sohel Ahmed on WhatsApp at +8801307261565.
+- [Sohel's AI Automation Lab on Facebook](https://www.facebook.com/SohelsAIAutomationLab): The agency's Facebook Page.
+- [Rank Vai Creation — agency website](https://rank-vai-creation.vercel.app/): Book a free consultation from the website.
+
+## Optional
+
+- [Rank Vai Creation blog](https://rankvaicreation.blogspot.com/): Original articles on AI automation, SEO and WordPress.
