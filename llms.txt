@@ -1,40 +1,40 @@
 # Rank Vai Creation
 
-> Rank Vai Creation is an AI automation agency based in Mirpur, Kushtia, Bangladesh. It builds n8n workflows, AI agents and chatbots for small businesses, and works remotely with clients locally and worldwide.
-
-Rank Vai Creation is run by Sohel Ahmed, AI Automation Specialist and Founder & CEO. Paid services include n8n automation, AI agents, chatbots, SEO and WordPress development. Free services include a free website and SEO audit, a free F-commerce audit, and a free workflow JSON for a small automation (setup is paid). Contact by email at sohel.mirpur27@gmail.com or on WhatsApp at +8801307261565.
+> Rank Vai Creation is an AI automation agency founded by Sohel Ahmed in Mirpur, Kushtia, Bangladesh. We build n8n workflow automations, AI chatbots and AI agents, Facebook and WhatsApp automation, SEO services, WordPress and custom websites, custom software, AI automation training and digital marketing for small businesses worldwide.
 
 ## Services
 
-- [AI agents for small business](https://rankvaicreation.blogspot.com/2026/11/ai-agents-for-small-business.html): What AI agents do for small businesses and how Rank Vai Creation builds them.
-- [AI customer support automation](https://rankvaicreation.blogspot.com/2026/11/how-to-automate-customer-support-with-ai.html): Automating customer support with AI.
-- [AI lead generation automation](https://rankvaicreation.blogspot.com/2026/11/how-to-automate-lead-generation-with-ai.html): Generating leads with AI automation.
-- [AI appointment booking automation](https://rankvaicreation.blogspot.com/2026/11/how-to-automate-appointment-booking-with-ai.html): Booking appointments automatically with AI.
-- [WhatsApp chatbot for ecommerce](https://rankvaicreation.blogspot.com/2026/11/how-to-set-up-whatsapp-chatbot-ecommerce-store.html): Setting up a WhatsApp chatbot for an online store.
-- [SEO services for small business](https://rankvaicreation.blogspot.com/2026/11/seo-services-for-small-business.html): SEO services for small businesses.
-- [WordPress development services](https://rankvaicreation.blogspot.com/2026/11/best-wordpress-development-services-small-business.html): WordPress and WooCommerce development for small businesses.
-- [Google Business Profile optimization](https://rankvaicreation.blogspot.com/2026/11/how-to-optimize-google-business-profile.html): Optimizing a Google Business Profile to get more customers.
-- [Hire an n8n automation expert](https://rankvaicreation.blogspot.com/2026/11/hire-n8n-automation-expert.html): Hiring an n8n expert for workflow automation.
-- [How much does an AI agent cost](https://rankvaicreation.blogspot.com/2026/11/how-much-does-an-ai-agent-cost.html): What an AI agent costs for a small business.
-- [AI automation services in Kushtia](https://rankvaicreation.blogspot.com/2026/11/ai-automation-services-kushtia-bangladesh.html): AI automation services from Kushtia, Bangladesh, for clients worldwide.
+- n8n Workflow Automation
+- AI Chatbots & AI Agents
+- Facebook & WhatsApp Automation
+- SEO Services
+- Web Development (WordPress & Custom)
+- Software Development
+- AI Automation Training
+- Digital Marketing
 
-## Case Studies
+## Articles
 
-- [Salauddin Hospital website](https://salauddinhospital.com/): WordPress website designed and built by Rank Vai Creation, with pages for departments, doctors and patient information.
-- [Lionabad Hospital website](https://lionabadalhospital.com/): WordPress website designed and built by Rank Vai Creation, with pages for departments, doctors and patient information.
-- [AI SEO audit workflow — sample report](https://rankvaicreation.blogspot.com/2026/11/ai-seo-audit-workflow-n8n-sample.html): A 16-node n8n workflow that pulls keyword positions from Google Search Console, checks speed with PageSpeed and crawls the sitemap for broken links. First full run: 8 URLs checked, 0 broken links, average keyword position 4.31.
-
-## About
-
-- [Rank Vai Creation — agency website](https://rank-vai-creation.vercel.app/): Services, case studies, team and contact.
-- [Rank Vai Creation blog](https://rankvaicreation.blogspot.com/2026/11/welcome-to-rank-vai-creation.html): Introduction to the agency and its blog.
+- [What Happens in the First 30 Days After You Hire an AI Automation Agency](https://rank-vai-creation.vercel.app/articles/first-30-days-after-hiring-ai-automation-agency/): What happens in the first 30 days after you hire an AI automation agency — discovery, the first workflow, testing, training and handover, week by week.
+- [Local SEO Services for Small Business: How Customers in Your City Find You First](https://rank-vai-creation.vercel.app/articles/local-seo-services-small-business-customers-find-you-first/): Local customers search on their phone, check the map, read the reviews and call the business that looks trustworthy. Here is what a proper local SEO service actually does — and the mistakes that keep good businesses invisible.
+- [AI Chatbots for Real Estate: How Agents Answer Every Enquiry While They're Out Showing Homes](https://rank-vai-creation.vercel.app/articles/ai-chatbots-for-real-estate-agents-answer-every-enquiry/): A real estate chatbot answers listing questions, books viewings and qualifies buyers while the agent is out showing homes — here is what to look for before you hire a chatbot developer.
+- [The 7 Business Processes to Automate First with n8n — and the Ones to Leave Alone](https://rank-vai-creation.vercel.app/articles/seven-business-processes-to-automate-first-with-n8n/): Which business processes should you automate first with n8n? The seven that pay back fastest — lead capture, payment reminders, onboarding and more — plus three to leave alone for now.
+- [Digital Marketing Services for Small Business: Where to Spend First When Your Budget Is Small](https://rank-vai-creation.vercel.app/articles/digital-marketing-services-small-business-where-to-spend-first/): Small budget, big decisions. Where a small business should spend first on digital marketing services, what to delay, and how to tell whether the money is working.
+- [Custom Software Development for Small Business: When Off-the-Shelf Tools Stop Working](https://rank-vai-creation.vercel.app/articles/custom-software-development-small-business/): Off-the-shelf software gets a small business started — until the workarounds cost more than the subscription. Here is how to tell when custom software is the cheaper, saner choice, and what a good build actually looks like.
+- [Every Message Answered: How Facebook and WhatsApp Automation Turns Missed Chats into Booked Customers](https://rank-vai-creation.vercel.app/articles/facebook-whatsapp-automation-missed-messages-booked-customers/): Most small businesses lose customers to unanswered messages. Facebook and WhatsApp automation answers every chat in seconds and turns missed messages into bookings.
+- [AI Automation Training for Your Team: What to Look for Before You Hire a Trainer](https://rank-vai-creation.vercel.app/articles/ai-automation-training-for-your-team/): Buying automation tools is easy. Getting your team to actually use them is the hard part — how to choose AI automation training that sticks, what good training covers, and the red flags that mean a trainer will waste your money.
+- [WordPress Website Maintenance: The Monthly Checks That Keep Your Site Fast, Safe and Selling](https://rank-vai-creation.vercel.app/articles/wordpress-website-maintenance-monthly-checks/): A WordPress site rarely breaks loudly. The monthly checks — updates, tested backups, security scans, speed and working forms — that keep your site fast, safe and selling.
+- [How to Automate Invoice and Payment Reminders with AI (and Get Paid on Time)](https://rank-vai-creation.vercel.app/articles/automate-invoice-payment-reminders-ai/): Late payments are usually a reminder problem, not a customer problem. How small businesses automate invoice and payment reminders with AI — politely, on schedule, and without chasing anyone by hand.
+- [What Happens After You Message Us: Inside a Rank Vai Creation Project](https://rank-vai-creation.vercel.app/articles/what-happens-after-you-message-us/): From the first WhatsApp message to a workflow running on its own — here is exactly how a project moves through our agency, step by step.
+- [5 Signs Your Business Is Ready for Automation — and 3 Signs It Isn't](https://rank-vai-creation.vercel.app/articles/signs-your-business-is-ready-for-automation/): Automation saves the most money when the right conditions are in place. Five signs you are ready, three signs to fix the basics first — an honest checklist.
+- [Automation for Restaurants: Bookings, Orders and Reminders Without Extra Staff](https://rank-vai-creation.vercel.app/articles/automation-for-restaurants-bookings-orders-reminders/): How restaurants use simple workflows to confirm table bookings, route orders and send reminders automatically — without hiring more front-of-house staff.
+- [Why We Build on n8n — and Why That Protects Your Business](https://rank-vai-creation.vercel.app/articles/why-we-build-on-n8n/): We build client automations on n8n for one reason above all: you own the system. No lock-in, visible workflows, and code only where code is needed.
+- [From Mirpur, Kushtia to Clients Worldwide: How Our Small Agency Works](https://rank-vai-creation.vercel.app/articles/small-agency-kushtia-working-worldwide/): Rank Vai Creation is a six-person agency in Mirpur, Kushtia, Bangladesh. How we work remotely with clients across time zones — and why small is a feature.
+- [The Handover Matters: How We Document Every Workflow We Build](https://rank-vai-creation.vercel.app/articles/the-handover-matters-documentation/): A workflow you cannot understand is a workflow you do not own. How we document every build — the map, the checklist and the plain-language notes.
 
 ## Contact
 
-- [WhatsApp Sohel Ahmed](https://wa.me/8801307261565): Chat with Sohel Ahmed on WhatsApp at +8801307261565.
-- [Sohel's AI Automation Lab on Facebook](https://www.facebook.com/SohelsAIAutomationLab): The agency's Facebook Page.
-- [Rank Vai Creation — agency website](https://rank-vai-creation.vercel.app/): Book a free consultation from the website.
-
-## Optional
-
-- [Rank Vai Creation blog](https://rankvaicreation.blogspot.com/): Original articles on AI automation, SEO and WordPress.
+- Website: https://rank-vai-creation.vercel.app/
+- WhatsApp: https://wa.me/8801307261565
+- Email: sohel.mirpur27@gmail.com
+- Founder: Sohel Ahmed, Founder & CEO, Rank Vai Creation, Mirpur, Kushtia, Bangladesh
