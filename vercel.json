@@ -1,1 +1,15 @@
-{"headers":[{"headers":[{"key":"X-Frame-Options","value":"DENY"},{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}],"source":"/(.*)"}]}
+{
+  "headers": [
+    {
+      "headers": [
+        {"key": "X-Frame-Options", "value": "DENY"},
+        {"key": "X-Content-Type-Options", "value": "nosniff"},
+        {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"}
+      ],
+      "source": "/(.*)"
+    }
+  ],
+  "redirects": [
+    {"source": "/articles/:slug", "destination": "/articles/:slug/", "statusCode": 301}
+  ]
+}
