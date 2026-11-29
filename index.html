@@ -369,7 +369,7 @@ nav.main a.btn-head:hover{background:var(--grad);color:#fff;transform:translateY
 .fchip:hover{border-color:var(--violet);color:var(--violet-deep)}
 .fchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .art-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.art-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;display:flex;flex-direction:column;gap:11px;text-align:left;text-decoration:none;cursor:pointer;width:100%;color:var(--ink);box-shadow:var(--shadow);transform-style:preserve-3d;animation:cardIn .5s cubic-bezier(.2,.7,.2,1) backwards}
+.art-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;display:flex;flex-direction:column;gap:11px;text-align:left;text-decoration:none;cursor:pointer;width:100%;color:var(--ink);text-decoration:none;box-shadow:var(--shadow);transform-style:preserve-3d;animation:cardIn .5s cubic-bezier(.2,.7,.2,1) backwards}
 .art-card:hover{border-color:var(--violet-mid)}
 @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 .art-card .art-photo{width:100%;height:auto;border-radius:14px;background:var(--surface2)}
@@ -380,7 +380,6 @@ nav.main a.btn-head:hover{background:var(--grad);color:#fff;transform:translateY
 .art-card p{margin:0;color:var(--ink2);font-size:14.5px;flex:1}
 .art-card .readmore{font-weight:800;color:var(--violet);font-size:14.5px}
 .art-empty{grid-column:1/-1;text-align:center;color:var(--ink2);padding:36px 0}
-/* archive list inside Insights */
 .art-archive{margin-top:34px;border-top:1px solid var(--line)}
 .art-archive h3{font-size:21px;margin:26px 0 6px}
 .art-archive p{margin:0 0 8px;color:var(--ink2);font-size:15px}
@@ -634,7 +633,7 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
       <div class="stat"><b>16</b><span>Nodes in our SEO audit workflow</span></div>
       <div class="stat"><b>100<em>/100</em></b><span>SEO score on our own site</span></div>
       <div class="stat"><b>38</b><span>Live backlinks earned</span></div>
-      <div class="stat"><b>20</b><span>Articles published on our blog</span></div>
+      <div class="stat"><b>21</b><span>Articles published on our blog</span></div>
       <div class="stat"><b>6</b><span>Days a week Sohel teaches live AI automation classes</span></div>
     </div>
   </div>
@@ -762,7 +761,7 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
             <span class="cat">Content · SEO</span>
             <h3>The Rank <span class="vai-fix">Vai</span> Creation blog</h3>
             <p>Our own blog is the agency's proof of work: original articles on AI automation, SEO and WordPress, published on a steady schedule and audited every week by the same 16-node workflow described above.</p>
-            <div class="metrics"><span>20 articles</span><span>38 live backlinks</span><span>100/100 SEO score</span></div>
+            <div class="metrics"><span>21 articles</span><span>38 live backlinks</span><span>100/100 SEO score</span></div>
             <a class="case-link" href="https://rankvaicreation.blogspot.com/" target="_blank" rel="noopener">Read the blog →</a>
           </div>
         </article>
@@ -904,6 +903,13 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
       </div>
       <p style="margin:-18px 0 22px;color:var(--ink2);font-size:15px;font-weight:600">Showing the <b style="color:var(--ink)">latest 4 articles</b> — newest first. Every article lives on the Blog page.</p>
       <div class="art-grid" id="artGrid">
+        <a class="art-card" href="/articles/train-your-team-to-use-ai-automation-4-week-plan/" aria-label="Read article: How to Train Your Team to Use AI Automation: A Practical 4-Week Plan for Small Business Owners">
+          <img class="art-photo" src="assets/sohel-suit-formal.webp" alt="Sohel Ahmed, Founder &amp; CEO of Rank Vai Creation, in a formal suit against a blue background" width="1086" height="1448" loading="lazy" />
+          <div class="meta"><span class="cat">Services</span><span class="date">29 Nov 2026 · 6 min read</span></div>
+          <h3>How to Train Your Team to Use AI Automation: A Practical 4-Week Plan for Small Business Owners</h3>
+          <p>Buying an automation tool is easy. Getting your team to actually use it is where most small businesses stall. A practical four-week plan that turns a tool your team ignores into a habit they rely on.</p>
+          <span class="readmore">Read the guide →</span>
+        </a>
         <a class="art-card" href="/articles/whatsapp-automation-for-clinics-appointment-reminders-follow-ups/" aria-label="Read article: WhatsApp Automation for Clinics: Appointment Reminders, Follow-Ups and Patient Messages Without Extra Staff">
           <img class="art-photo" src="images/article-4a10f86a.webp" alt="Sohel Ahmed, Founder &amp; CEO of Rank Vai Creation, in the studio with a golden microphone" width="1312" height="1199" loading="lazy" />
           <div class="meta"><span class="cat">Industries</span><span class="date">29 Nov 2026 · 5 min read</span></div>
@@ -925,25 +931,19 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
           <p>Your content can be excellent and your rankings can still fall. A technical SEO audit finds the invisible problems — crawl blocks, slow pages, broken structure — before a single word of content is rewritten.</p>
           <span class="readmore">Read the guide →</span>
         </a>
-        <a class="art-card" href="/articles/what-to-ask-before-you-hire-web-development-agency/" aria-label="Read article: What to Ask Before You Hire a Web Development Agency">
-          <img class="art-photo" src="images/article-4a10f86a.webp" alt="Sohel Ahmed, Founder &amp; CEO of Rank Vai Creation, in his studio with a golden microphone and a Dream Big poster behind him" width="1312" height="1199" loading="lazy" />
-          <div class="meta"><span class="cat">Working With Us</span><span class="date">28 Nov 2026 · 5 min read</span></div>
-          <h3>What to Ask Before You Hire a Web Development Agency</h3>
-          <p>A new website is one of the most expensive decisions a small business makes — and most of the regret comes from questions nobody asked before signing. Here are the ones that matter.</p>
-          <span class="readmore">Read the guide →</span>
-        </a>
       </div>
       <div class="art-archive">
         <h3>Browse all articles</h3>
         <p>Every article we have published, newest first — the full archive, with search and topic filters, is also on the Blog page.</p>
         <ul>
+          <li><a href="/articles/train-your-team-to-use-ai-automation-4-week-plan/">How to Train Your Team to Use AI Automation: A Practical 4-Week Plan for Small Business Owners</a><span>29 Nov 2026</span></li>
           <li><a href="/articles/whatsapp-automation-for-clinics-appointment-reminders-follow-ups/">WhatsApp Automation for Clinics: Appointment Reminders, Follow-Ups and Patient Messages Without Extra Staff</a><span>29 Nov 2026</span></li>
           <li><a href="/articles/ai-automation-for-law-firms-intake-documents-follow-ups/">AI Automation for Law Firms: Intake, Documents and Follow-Ups Without Extra Staff</a><span>28 Nov 2026</span></li>
           <li><a href="/articles/technical-seo-audit-services-what-a-real-audit-checks/">Technical SEO Audit Services: What a Real Audit Checks Before Any Fixes Begin</a><span>28 Nov 2026</span></li>
           <li><a href="/articles/what-to-ask-before-you-hire-web-development-agency/">What to Ask Before You Hire a Web Development Agency</a><span>28 Nov 2026</span></li>
           <li><a href="/articles/first-30-days-after-hiring-ai-automation-agency/">What Happens in the First 30 Days After You Hire an AI Automation Agency</a><span>27 Nov 2026</span></li>
           <li><a href="/articles/local-seo-services-small-business-customers-find-you-first/">Local SEO Services for Small Business: How Customers in Your City Find You First</a><span>27 Nov 2026</span></li>
-          <li><a href="/articles/ai-chatbots-for-real-estate-agents-answer-every-enquiry/">AI Chatbots for Real Estate: How Agents Answer Every Enquiry While They&#x27;re Out Showing Homes</a><span>27 Nov 2026</span></li>
+          <li><a href="/articles/ai-chatbots-for-real-estate-agents-answer-every-enquiry/">AI Chatbots for Real Estate: How Agents Answer Every Enquiry While They're Out Showing Homes</a><span>27 Nov 2026</span></li>
           <li><a href="/articles/seven-business-processes-to-automate-first-with-n8n/">The 7 Business Processes to Automate First with n8n — and the Ones to Leave Alone</a><span>26 Nov 2026</span></li>
           <li><a href="/articles/digital-marketing-services-small-business-where-to-spend-first/">Digital Marketing Services for Small Business: Where to Spend First When Your Budget Is Small</a><span>26 Nov 2026</span></li>
           <li><a href="/articles/custom-software-development-small-business/">Custom Software Development for Small Business: When Off-the-Shelf Tools Stop Working</a><span>26 Nov 2026</span></li>
@@ -952,13 +952,13 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
           <li><a href="/articles/wordpress-website-maintenance-monthly-checks/">WordPress Website Maintenance: The Monthly Checks That Keep Your Site Fast, Safe and Selling</a><span>24 Nov 2026</span></li>
           <li><a href="/articles/automate-invoice-payment-reminders-ai/">How to Automate Invoice and Payment Reminders with AI (and Get Paid on Time)</a><span>24 Nov 2026</span></li>
           <li><a href="/articles/what-happens-after-you-message-us/">What Happens After You Message Us: Inside a Rank Vai Creation Project</a><span>24 Nov 2026</span></li>
-          <li><a href="/articles/signs-your-business-is-ready-for-automation/">5 Signs Your Business Is Ready for Automation — and 3 Signs It Isn&#x27;t</a><span>23 Nov 2026</span></li>
+          <li><a href="/articles/signs-your-business-is-ready-for-automation/">5 Signs Your Business Is Ready for Automation — and 3 Signs It Isn't</a><span>23 Nov 2026</span></li>
           <li><a href="/articles/automation-for-restaurants-bookings-orders-reminders/">Automation for Restaurants: Bookings, Orders and Reminders Without Extra Staff</a><span>22 Nov 2026</span></li>
           <li><a href="/articles/why-we-build-on-n8n/">Why We Build on n8n — and Why That Protects Your Business</a><span>21 Nov 2026</span></li>
           <li><a href="/articles/small-agency-kushtia-working-worldwide/">From Mirpur, Kushtia to Clients Worldwide: How Our Small Agency Works</a><span>20 Nov 2026</span></li>
           <li><a href="/articles/the-handover-matters-documentation/">The Handover Matters: How We Document Every Workflow We Build</a><span>19 Nov 2026</span></li>
         </ul>
-       </div>
+      </div>
       <div class="view-all-row">
         <p>That is the latest 4 of <b id="homeArtTotal"></b> articles. The full archive — with search and topic filters — is on the Blog page.</p>
         <a class="btn btn-dark" href="#blog" data-blog-link>View all articles <span class="arr">→</span></a>
@@ -1334,8 +1334,7 @@ var articleReturn = "home";
 
 function makeArtCard(a, returnTo){
   var card = document.createElement("a");
-  card.className = "art-card";
-  card.href = "/articles/" + a.slug + "/";
+  card.className = "art-card"; card.href = "/articles/" + a.slug + "/";
   card.setAttribute("aria-label", "Read article: " + a.title);
   if (a.img){
     var ph = document.createElement("img");
