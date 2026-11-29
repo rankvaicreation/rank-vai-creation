@@ -15,6 +15,7 @@
 
 ## Articles
 
+- [WhatsApp Automation for Clinics: Appointment Reminders, Follow-Ups and Patient Messages Without Extra Staff](https://rank-vai-creation.vercel.app/articles/whatsapp-automation-for-clinics-appointment-reminders-follow-ups/): WhatsApp automation for clinics: confirm appointments, send reminders and follow up with patients — without extra staff.
 - [AI Automation for Law Firms: Intake, Documents and Follow-Ups Without Extra Staff](https://rank-vai-creation.vercel.app/articles/ai-automation-for-law-firms-intake-documents-follow-ups/): A law firm's first impression is usually a missed call. Intake automation answers every enquiry, collects the details that matter, and books the consultation — while your lawyers stay in court, not on the phone.
 - [Technical SEO Audit Services: What a Real Audit Checks Before Any Fixes Begin](https://rank-vai-creation.vercel.app/articles/technical-seo-audit-services-what-a-real-audit-checks/): Your content can be excellent and your rankings can still fall. A technical SEO audit finds the invisible problems — crawl blocks, slow pages, broken structure — before a single word of content is rewritten.
 - [What to Ask Before You Hire a Web Development Agency](https://rank-vai-creation.vercel.app/articles/what-to-ask-before-you-hire-web-development-agency/): Hiring a web development agency? These are the questions that separate a partner who builds a website that sells from one who just delivers pages — ownership, speed, SEO, support and cost.
