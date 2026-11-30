@@ -15,6 +15,7 @@
 
 ## Articles
 
+- [Custom Software for Service Businesses: Replace Spreadsheets and Manual Work with One System](https://rank-vai-creation.vercel.app/articles/custom-software-for-service-businesses-replace-spreadsheets/): Spreadsheets, WhatsApp messages and memory keep a service business running — until they start costing hours every week. Here's how one custom system replaces the copying, the chasing and the forgotten follow-ups.
 - [Digital Marketing for Ecommerce Stores: Turn Browsers into Buyers Without a Big Budget](https://rank-vai-creation.vercel.app/articles/digital-marketing-for-ecommerce-stores-turn-browsers-into-buyers/): Most ecommerce stores do not have a traffic problem — they have a trust problem. How small online shops turn first-time visitors into repeat buyers with focused digital marketing.
 - [How to Train Your Team to Use AI Automation: A Practical 4-Week Plan for Small Business Owners](https://rank-vai-creation.vercel.app/articles/train-your-team-to-use-ai-automation-4-week-plan/): AI automation training for employees: a practical four-week plan that turns a tool your team ignores into a habit they rely on.
 - [WhatsApp Automation for Clinics: Appointment Reminders, Follow-Ups and Patient Messages Without Extra Staff](https://rank-vai-creation.vercel.app/articles/whatsapp-automation-for-clinics-appointment-reminders-follow-ups/): WhatsApp automation for clinics: confirm appointments, send reminders and follow up with patients — without extra staff.
