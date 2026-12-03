@@ -15,6 +15,7 @@
 
 ## Articles
 
+- [Facebook Comment Automation: Turn Every Comment into a Conversation — and a Customer](https://rank-vai-creation.vercel.app/articles/facebook-comment-automation-turn-comments-into-customers/): Facebook comment automation answers every comment in seconds and moves the conversation into Messenger — turning casual commenters into booked customers.
 - [SEO Services for Professional Services: How Lawyers, Accountants and Consultants Get Found on Google](https://rank-vai-creation.vercel.app/articles/seo-services-for-professional-services-lawyers-accountants-consultants/): SEO services for lawyers, accountants and consultants: rank higher on Google, win local clients and turn searches into booked consultations.
 - [AI Call Centre Automation for Small Business: Handle Every Call Without Hiring a Whole Team](https://rank-vai-creation.vercel.app/articles/ai-call-centre-automation-small-business-handle-every-call/): Every missed call is a lost customer. AI call centre automation answers, routes and logs every call for small businesses — without hiring a whole team.
 - [AI Chatbots for Hotels and Travel Businesses: Bookings, Guest Questions and Upsells on Autopilot](https://rank-vai-creation.vercel.app/articles/ai-chatbots-for-hotels-travel-bookings-guest-questions-upsells/): Guests message at midnight, ask the same questions every day, and book with whoever answers first.
