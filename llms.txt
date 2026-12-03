@@ -15,6 +15,7 @@
 
 ## Articles
 
+- [AI CRM Automation for Small Business: Turn Your CRM from a Graveyard into a Sales Machine](https://rank-vai-creation.vercel.app/articles/ai-crm-automation-small-business-sales-machine/): AI CRM automation turns a neglected CRM into a sales machine: capture, follow-up, pipeline hygiene and win-back — without hiring more staff.
 - [Facebook Comment Automation: Turn Every Comment into a Conversation — and a Customer](https://rank-vai-creation.vercel.app/articles/facebook-comment-automation-turn-comments-into-customers/): Facebook comment automation answers every comment in seconds and moves the conversation into Messenger — turning casual commenters into booked customers.
 - [SEO Services for Professional Services: How Lawyers, Accountants and Consultants Get Found on Google](https://rank-vai-creation.vercel.app/articles/seo-services-for-professional-services-lawyers-accountants-consultants/): SEO services for lawyers, accountants and consultants: rank higher on Google, win local clients and turn searches into booked consultations.
 - [AI Call Centre Automation for Small Business: Handle Every Call Without Hiring a Whole Team](https://rank-vai-creation.vercel.app/articles/ai-call-centre-automation-small-business-handle-every-call/): Every missed call is a lost customer. AI call centre automation answers, routes and logs every call for small businesses — without hiring a whole team.
