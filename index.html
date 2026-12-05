@@ -641,8 +641,8 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
       <div class="stat"><b>5</b><span>Team members, each a specialist</span></div>
       <div class="stat"><b>16</b><span>Nodes in our SEO audit workflow</span></div>
       <div class="stat"><b>100<em>/100</em></b><span>SEO score on our own site</span></div>
-      <div class="stat"><b>121</b><span>Live backlinks earned</span></div>
-      <div class="stat"><b>35</b><span>Articles published on our blog</span></div>
+      <div class="stat"><b>118</b><span>Live backlinks earned</span></div>
+      <div class="stat"><b>40</b><span>Articles published on our blog</span></div>
       <div class="stat"><b>6</b><span>Days a week Sohel teaches live AI automation classes</span></div>
     </div>
   </div>
@@ -770,7 +770,7 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
             <span class="cat">Content · SEO</span>
             <h3>The Rank <span class="vai-fix">Vai</span> Creation blog</h3>
             <p>Our own blog is the agency's proof of work: original articles on AI automation, SEO and WordPress, published on a steady schedule and audited every week by the same 16-node workflow described above.</p>
-            <div class="metrics"><span>40 articles</span><span>121 live backlinks</span><span>100/100 SEO score</span></div>
+            <div class="metrics"><span>40 articles</span><span>118 live backlinks</span><span>100/100 SEO score</span></div>
             <a class="case-link" href="https://rankvaicreation.blogspot.com/" target="_blank" rel="noopener">Read the blog →</a>
           </div>
         </article>
@@ -846,16 +846,10 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
           <div class="orb orb-e"></div>
           <div class="ring"></div>
           <div class="cal-card">
-            <div class="cal-head"><b>November 2026</b><span>Free consultation</span></div>
+            <div class="cal-head"><b id="calMonth"></b><span>Free consultation</span></div>
             <p class="cal-sub">Pick a day — we confirm on WhatsApp.</p>
             <div class="cal-week"><span>SU</span><span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span>SA</span></div>
-            <div class="cal-grid">
-              <span class="off" style="--i:0">25</span><span class="off" style="--i:1">26</span><span class="off" style="--i:2">27</span><span class="off" style="--i:3">28</span><span class="off" style="--i:4">29</span><span class="off" style="--i:5">30</span><span class="off" style="--i:6">31</span>
-              <span style="--i:7">1</span><span style="--i:8">2</span><span style="--i:9">3</span><span style="--i:10">4</span><span style="--i:11">5</span><span style="--i:12">6</span><span style="--i:13">7</span>
-              <span style="--i:14">8</span><span style="--i:15">9</span><span style="--i:16">10</span><span style="--i:17">11</span><span style="--i:18">12</span><span style="--i:19">13</span><span style="--i:20">14</span>
-              <span style="--i:21">15</span><span style="--i:22">16</span><span class="sel">17</span><span style="--i:24">18</span><span style="--i:25">19</span><span style="--i:26">20</span><span style="--i:27">21</span>
-              <span style="--i:28">22</span><span style="--i:29">23</span><span style="--i:30">24</span><span style="--i:31">25</span><span style="--i:32">26</span><span style="--i:33">27</span><span style="--i:34">28</span>
-            </div>
+            <div class="cal-grid" id="calGrid"></div>
             <div class="cal-foot">
               <a class="btn btn-grad btn-sm book-pulse" href="https://wa.me/8801307261565?text=Hello%20Rank%20Vai%20Creation%2C%20I%20would%20like%20to%20book%20a%20free%20consultation." target="_blank" rel="noopener" tabindex="-1">Book a free consultation</a>
               <span>Free consultation<br />on WhatsApp</span>
@@ -1243,7 +1237,7 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
       <div class="meta"><span class="cat" id="avCat"></span><span id="avDate"></span><span id="avRead"></span></div>
       <h2 id="avTitle"></h2>
       <p class="standfirst" id="avDesc"></p>
-      <div class="seo-box" aria-label="SEO details for this article">
+      <div class="seo-box" id="avSeoBox" aria-label="SEO details for this article" hidden>
         <h2>SEO details</h2>
         <dl>
           <div><dt>SEO title</dt><dd id="avSeoTitle"></dd></div>
@@ -1360,6 +1354,31 @@ var currentSlug = null;
 var currentView = "home";
 var articleReturn = "home";
 
+/* Consultation calendar: always renders the visitor's current month —
+   correct starting weekday, correct day count, previous-month filler
+   days (.off) and today highlighted (.sel). Nothing is hardcoded. */
+(function renderCalendar(){
+  var monthEl = document.getElementById("calMonth");
+  var grid = document.getElementById("calGrid");
+  if (!monthEl || !grid) return;
+  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var now = new Date();
+  var year = now.getFullYear(), month = now.getMonth(), today = now.getDate();
+  monthEl.textContent = MONTHS[month] + " " + year;
+  var firstDow = new Date(year, month, 1).getDay();
+  var daysInMonth = new Date(year, month + 1, 0).getDate();
+  var daysInPrev = new Date(year, month, 0).getDate();
+  var html = "", i = 0, d;
+  for (d = daysInPrev - firstDow + 1; d <= daysInPrev; d++){
+    html += '<span class="off" style="--i:' + (i++) + '">' + d + "</span>";
+  }
+  for (d = 1; d <= daysInMonth; d++){
+    if (d === today) html += '<span class="sel" style="--i:' + (i++) + '">' + d + "</span>";
+    else html += '<span style="--i:' + (i++) + '">' + d + "</span>";
+  }
+  grid.innerHTML = html;
+})();
+
 function makeArtCard(a, returnTo){
   var card = document.createElement("a");
   card.className = "art-card"; card.href = "/articles/" + a.slug + "/";
@@ -1473,6 +1492,10 @@ function openArticle(slug, push, returnTo){
   var kwRow = document.getElementById("avKwRow");
   if (a.keyword){ kwRow.style.display = ""; document.getElementById("avKeyword").textContent = a.keyword; }
   else kwRow.style.display = "none";
+  /* Show the SEO details box only when at least one of its three values
+     is present; keep it hidden while all three are empty. */
+  var seoBox = document.getElementById("avSeoBox");
+  seoBox.hidden = !((a.seoTitle && String(a.seoTitle).trim()) || (a.description && String(a.description).trim()) || (a.keyword && String(a.keyword).trim()));
   document.getElementById("avBody").innerHTML = a.html;
   var blog = document.getElementById("avBlogLink");
   if (a.blogUrl){ blog.style.display = ""; blog.href = a.blogUrl; } else { blog.style.display = "none"; }
