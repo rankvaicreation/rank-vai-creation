@@ -15,6 +15,7 @@
 
 ## Articles
 
+- [Real Estate Website Design: Property Listings That Turn Browsers into Buyers](https://rank-vai-creation.vercel.app/articles/real-estate-website-design-property-listings-turn-browsers-into-buyers/): How real estate agencies in the USA, UK, Canada and Australia turn property listings into booked viewings with a fast, search-friendly website.
 - [n8n Workflow Automation for Ecommerce Stores: Orders, Stock and Customer Messages That Run Themselves](https://rank-vai-creation.vercel.app/articles/n8n-workflow-automation-ecommerce-stores-orders-stock-messages/): How ecommerce stores in the USA, UK, Canada and Australia use n8n workflows to automate orders, stock and customer messages — without extra staff.
 - [AI Automation for Accounting Firms: Client Documents, Tax Season and Follow-Ups Without Extra Staff](https://rank-vai-creation.vercel.app/articles/ai-automation-for-accounting-firms-client-documents-tax-season/): How accounting firms in the USA, UK, Canada and Australia automate client documents, tax-season intake and follow-ups — without extra staff.
 - [SEO Services for Ecommerce Stores: How Product Pages Get Found on Google](https://rank-vai-creation.vercel.app/articles/seo-services-for-ecommerce-stores-product-pages-rank-and-sell/): Ecommerce SEO services that help product pages rank on Google, win clicks from ready buyers and turn search traffic into sales — without a big ad budget.
