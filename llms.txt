@@ -15,6 +15,7 @@
 
 ## Articles
 
+- [AI Chatbots That Qualify Leads: How Small Businesses Stop Wasting Sales Calls on the Wrong Prospects](https://rank-vai-creation.vercel.app/articles/ai-chatbots-that-qualify-leads-small-business-sales-calls/): A lead-qualification chatbot asks the right questions before your team picks up the phone, so sales calls go to real buyers instead of tyre-kickers.
 - [AI Implementation Services for Small Business: From First Pilot to Everyday Use](https://rank-vai-creation.vercel.app/articles/ai-implementation-services-small-business-first-pilot-to-everyday-use/): AI implementation services turn a small business pilot into everyday work. Readiness, pilot, rollout and training — what the service really covers.
 - [Real Estate Website Design: Property Listings That Turn Browsers into Buyers](https://rank-vai-creation.vercel.app/articles/real-estate-website-design-property-listings-turn-browsers-into-buyers/): How real estate agencies in the USA, UK, Canada and Australia turn property listings into booked viewings with a fast, search-friendly website.
 - [n8n Workflow Automation for Ecommerce Stores: Orders, Stock and Customer Messages That Run Themselves](https://rank-vai-creation.vercel.app/articles/n8n-workflow-automation-ecommerce-stores-orders-stock-messages/): How ecommerce stores in the USA, UK, Canada and Australia use n8n workflows to automate orders, stock and customer messages — without extra staff.
