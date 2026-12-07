@@ -15,6 +15,7 @@
 
 ## Articles
 
+- [How Much Does a Real Estate Chatbot Cost? Pricing, Setup and Monthly Fees Explained](https://rank-vai-creation.vercel.app/articles/how-much-does-a-real-estate-chatbot-cost-pricing-setup-fees/): A real estate chatbot costs $0 to around $500 a month off the shelf, or a one-off fee for a custom build. What each option really costs.
 - [AI Automation for HR and Recruitment: Screen Candidates, Schedule Interviews and Onboard New Hires Faster](https://rank-vai-creation.vercel.app/articles/ai-automation-for-hr-recruitment-screen-candidates-faster/): HR teams spend hours on CVs, scheduling and follow-ups. Here is how AI recruitment automation screens candidates and books interviews faster.
 - [AI Automation Training for Managers: How Leaders Learn to Spot Automation Opportunities](https://rank-vai-creation.vercel.app/articles/ai-automation-training-for-managers-spot-opportunities/): Managers who can spot automation opportunities save their teams hours every week. Here is what practical AI automation training for leaders covers.
 - [AI Chatbots That Qualify Leads: How Small Businesses Stop Wasting Sales Calls on the Wrong Prospects](https://rank-vai-creation.vercel.app/articles/ai-chatbots-that-qualify-leads-small-business-sales-calls/): A lead-qualification chatbot asks the right questions before your team picks up the phone, so sales calls go to real buyers instead of tyre-kickers.
