@@ -15,6 +15,7 @@
 
 ## Articles
 
+- [AI Automation Training for Managers: How Leaders Learn to Spot Automation Opportunities](https://rank-vai-creation.vercel.app/articles/ai-automation-training-for-managers-spot-opportunities/): Managers who can spot automation opportunities save their teams hours every week. Here is what practical AI automation training for leaders covers.
 - [AI Chatbots That Qualify Leads: How Small Businesses Stop Wasting Sales Calls on the Wrong Prospects](https://rank-vai-creation.vercel.app/articles/ai-chatbots-that-qualify-leads-small-business-sales-calls/): A lead-qualification chatbot asks the right questions before your team picks up the phone, so sales calls go to real buyers instead of tyre-kickers.
 - [AI Implementation Services for Small Business: From First Pilot to Everyday Use](https://rank-vai-creation.vercel.app/articles/ai-implementation-services-small-business-first-pilot-to-everyday-use/): AI implementation services turn a small business pilot into everyday work. Readiness, pilot, rollout and training — what the service really covers.
 - [Real Estate Website Design: Property Listings That Turn Browsers into Buyers](https://rank-vai-creation.vercel.app/articles/real-estate-website-design-property-listings-turn-browsers-into-buyers/): How real estate agencies in the USA, UK, Canada and Australia turn property listings into booked viewings with a fast, search-friendly website.
