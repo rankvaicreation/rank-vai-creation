@@ -408,7 +408,7 @@ nav.main a.btn-head:hover{background:var(--grad);color:#fff;transform:translateY
 .fchip:hover{border-color:var(--violet);color:var(--violet-deep)}
 .fchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .art-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.art-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;display:flex;flex-direction:column;gap:11px;text-align:left;cursor:pointer;width:100%;color:var(--ink);text-decoration:none;box-shadow:var(--shadow);transform-style:preserve-3d;animation:cardIn .5s cubic-bezier(.2,.7,.2,1) backwards}
+.art-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;display:flex;flex-direction:column;gap:11px;text-align:left;text-decoration:none;cursor:pointer;width:100%;color:var(--ink);text-decoration:none;box-shadow:var(--shadow);transform-style:preserve-3d;animation:cardIn .5s cubic-bezier(.2,.7,.2,1) backwards}
 .art-card:hover{border-color:var(--violet-mid)}
 @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 .art-card .art-photo{width:100%;height:auto;border-radius:14px;background:var(--surface2)}
@@ -419,15 +419,6 @@ nav.main a.btn-head:hover{background:var(--grad);color:#fff;transform:translateY
 .art-card p{margin:0;color:var(--ink2);font-size:14.5px;flex:1}
 .art-card .readmore{font-weight:800;color:var(--violet);font-size:14.5px}
 .art-empty{grid-column:1/-1;text-align:center;color:var(--ink2);padding:36px 0}
-.art-archive{margin-top:34px;border-top:1px solid var(--line)}
-.art-archive h3{font-size:21px;margin:26px 0 6px}
-.art-archive p{margin:0 0 8px;color:var(--ink2);font-size:15px}
-.art-archive ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
-.art-archive li{display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:13px 2px;border-top:1px solid var(--line)}
-.art-archive li a{color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;line-height:1.4}
-.art-archive li a:hover{color:var(--violet-deep)}
-.art-archive li span{color:var(--ink2);font-size:13px;font-weight:600;white-space:nowrap}
-@media (max-width:700px){.art-archive ul{grid-template-columns:1fr}}
 @media (max-width:980px){.art-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){.art-grid{grid-template-columns:1fr}}
 .view-all-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:26px}
@@ -1034,11 +1025,6 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
           <span class="readmore">Read the guide →</span>
         </a>
       </div>
-      <div class="art-archive">
-        <h3>Browse all articles</h3>
-        <p>Every article we have published, newest first — the full archive, with search and topic filters, is also on the Blog page.</p>
-        <ul id="homeArchiveList"></ul>
-      </div>
       <div class="view-all-row">
         <p>That is the latest 4 of <b id="homeArtTotal">49</b> articles. The full archive — with search and topic filters — is on the Blog page.</p>
         <a class="btn btn-dark" href="#blog" data-blog-link>View all articles <span class="arr">→</span></a>
@@ -1468,25 +1454,6 @@ function renderHomeGrid(){
   if (total) total.textContent = sortedArticles.length;
 }
 
-/* Homepage "Browse all articles": rendered from the same article data as
-   everything else, so it always lists every article, newest first, and a
-   new article appears here automatically — nothing is hardcoded. */
-var homeArchiveList = document.getElementById("homeArchiveList");
-function renderHomeArchive(){
-  if (!homeArchiveList) return;
-  homeArchiveList.innerHTML = "";
-  sortedArticles.forEach(function(a){
-    var li = document.createElement("li");
-    var link = document.createElement("a");
-    link.href = "/articles/" + a.slug + "/";
-    link.textContent = a.title;
-    var date = document.createElement("span");
-    date.textContent = a.date;
-    li.appendChild(link); li.appendChild(date);
-    homeArchiveList.appendChild(li);
-  });
-}
-
 /* Blog page: the full archive, with search, topic filter and Load more. */
 var activeCat = "All";
 var cats = ["All"];
@@ -1906,7 +1873,6 @@ reviewForm.addEventListener("submit", function(e){
 });
 
 renderHomeGrid();
-renderHomeArchive();
 renderBlogChips();
 renderBlogGrid();
 route();
