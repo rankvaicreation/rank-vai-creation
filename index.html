@@ -4,6 +4,34 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
+<script>
+  /* Redirect: the welcome post is not an article. Anyone who opens its
+     address — /articles/welcome-to-rank-vai-creation/ or the in-page
+     #article/welcome-to-rank-vai-creation route — lands on the homepage
+     instead. It is kept out of the article list on purpose, so the
+     archive stays at 95 articles. Runs before anything renders. */
+  (function(){
+    var WELCOME_SLUG = "welcome-to-rank-vai-creation";
+    try {
+      var path = window.location.pathname || "";
+      var hash = window.location.hash || "";
+      var search = window.location.search || "";
+      if (path.indexOf(WELCOME_SLUG) !== -1) {
+        var home = window.location.href.split("#")[0].split("?")[0];
+        var cut = home.indexOf("/articles/");
+        if (cut !== -1) home = home.slice(0, cut + 1);
+        else {
+          var scut = home.indexOf(WELCOME_SLUG);
+          if (scut !== -1) home = home.slice(0, scut);
+          if (home.charAt(home.length - 1) !== "/") home += "/";
+        }
+        window.location.replace(home);
+      } else if (hash.indexOf(WELCOME_SLUG) !== -1 || search.indexOf(WELCOME_SLUG) !== -1) {
+        window.history.replaceState(null, "", (window.location.pathname || "/") + "#top");
+      }
+    } catch (e) {}
+  })();
+</script>
 <meta name="description" content="AI automation agency in Mirpur, Kushtia — n8n workflows, AI chatbots and agents, SEO and WordPress websites for small businesses worldwide." />
 <link rel="canonical" href="https://rank-vai-creation.vercel.app/" />
 <meta property="og:title" content="Rank Vai Creation — AI Automation Agency in Bangladesh" />
@@ -36,7 +64,6 @@
       },
       "url": "https://rank-vai-creation.vercel.app/",
       "sameAs": [
-        "https://rankvaicreation.blogspot.com/",
         "https://www.facebook.com/SohelsAIAutomationLab"
       ]
     },
@@ -56,8 +83,58 @@
         "addressCountry": "Bangladesh"
       },
       "sameAs": [
-        "https://rankvaicreation.blogspot.com/",
         "https://www.facebook.com/SohelsAIAutomationLab"
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "bestRating": "5",
+        "worstRating": "1",
+        "reviewCount": "4"
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": { "@type": "Person", "name": "MD Khalil" },
+          "datePublished": "2026-12-09",
+          "reviewBody": "veri good",
+          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
+        },
+        {
+          "@type": "Review",
+          "author": { "@type": "Person", "name": "Mahabub Rahman" },
+          "datePublished": "2026-12-08",
+          "reviewBody": "Good service provider",
+          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
+        },
+        {
+          "@type": "Review",
+          "author": { "@type": "Person", "name": "Jn thin" },
+          "datePublished": "2026-12-08",
+          "reviewBody": "Good service",
+          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
+        },
+        {
+          "@type": "Review",
+          "author": { "@type": "Person", "name": "Helal Uddin" },
+          "datePublished": "2026-12-08",
+          "reviewBody": "He is a very good service proviter",
+          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "Rank Vai Creation services",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "item": { "@type": "Service", "name": "n8n Workflow Automation", "url": "https://rank-vai-creation.vercel.app/services/n8n-workflow-automation/", "provider": { "@id": "https://rank-vai-creation.vercel.app/#organization" } } },
+        { "@type": "ListItem", "position": 2, "item": { "@type": "Service", "name": "AI Chatbots & AI Agents", "url": "https://rank-vai-creation.vercel.app/services/ai-chatbots-and-ai-agents/", "provider": { "@id": "https://rank-vai-creation.vercel.app/#organization" } } },
+        { "@type": "ListItem", "position": 3, "item": { "@type": "Service", "name": "Facebook & WhatsApp Automation", "url": "https://rank-vai-creation.vercel.app/services/facebook-whatsapp-automation/", "provider": { "@id": "https://rank-vai-creation.vercel.app/#organization" } } },
+        { "@type": "ListItem", "position": 4, "item": { "@type": "Service", "name": "SEO Services", "url": "https://rank-vai-creation.vercel.app/services/seo-services/", "provider": { "@id": "https://rank-vai-creation.vercel.app/#organization" } } },
+        { "@type": "ListItem", "position": 5, "item": { "@type": "Service", "name": "Web Development — WordPress & Custom", "url": "https://rank-vai-creation.vercel.app/services/web-development/", "provider": { "@id": "https://rank-vai-creation.vercel.app/#organization" } } },
+        { "@type": "ListItem", "position": 6, "item": { "@type": "Service", "name": "Software Development", "url": "https://rank-vai-creation.vercel.app/services/software-development/", "provider": { "@id": "https://rank-vai-creation.vercel.app/#organization" } } },
+        { "@type": "ListItem", "position": 7, "item": { "@type": "Service", "name": "AI Automation Training", "url": "https://rank-vai-creation.vercel.app/services/ai-automation-training/", "provider": { "@id": "https://rank-vai-creation.vercel.app/#organization" } } },
+        { "@type": "ListItem", "position": 8, "item": { "@type": "Service", "name": "Digital Marketing", "url": "https://rank-vai-creation.vercel.app/services/digital-marketing/", "provider": { "@id": "https://rank-vai-creation.vercel.app/#organization" } } }
       ]
     }
   ]
@@ -284,8 +361,9 @@ nav.main a.btn-head:hover{background:var(--grad);color:#fff;transform:translateY
 
 /* reviews */
 .rev-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
-.rev-total{font-size:15.5px;font-weight:700;color:var(--ink2);margin:0 0 16px}
+.rev-total{font-size:15.5px;font-weight:700;color:var(--ink2);margin:0 0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:7px}
 .rev-total b{color:var(--ink);font-family:"Sora","Sora Fallback",sans-serif;font-size:19px}
+.rev-avg-stars{color:#E8A33D;font-size:18px;letter-spacing:2px;line-height:1}
 .rev-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .rev-empty{grid-column:1/-1;text-align:center;border:1.5px dashed var(--violet-mid);background:var(--violet-soft);border-radius:var(--r-lg);padding:36px 26px}
 .rev-empty-stars{font-size:30px;letter-spacing:6px;color:var(--violet-mid);line-height:1;margin-bottom:14px}
@@ -440,7 +518,7 @@ nav.main a.btn-head:hover{background:var(--grad);color:#fff;transform:translateY
 .art-hero .meta{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:14px}
 .art-hero .meta .cat{color:var(--violet)}
 .art-hero .meta span{color:var(--ink2)}
-.art-hero h1,.art-hero h2#avTitle{font-size:clamp(29px,4.6vw,44px);font-weight:800;margin-bottom:16px}
+.art-hero h1,.art-hero h2#avTitle,.art-hero h2#svTitle{font-size:clamp(29px,4.6vw,44px);font-weight:800;margin-bottom:16px}
 .art-hero .standfirst{font-size:18.5px;color:var(--ink2);margin:0 0 24px}
 .seo-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px;margin-bottom:34px;box-shadow:var(--shadow)}
 .seo-box h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);margin-bottom:12px;font-family:"Manrope","Manrope Fallback",sans-serif;font-weight:800}
@@ -469,6 +547,32 @@ nav.main a.btn-head:hover{background:var(--grad);color:#fff;transform:translateY
 .art-nav button:hover{border-color:var(--violet-mid);transform:translateY(-2px)}
 .art-nav button small{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--violet);margin-bottom:4px}
 .art-nav button b{font-size:15px;line-height:1.35;display:block}
+
+.svc-row h3 a.svc-title-link{color:inherit;text-decoration:none}
+.svc-row h3 a.svc-title-link:hover{color:var(--violet-deep)}
+.svc-row a.go{text-decoration:none}
+.svc-more{display:inline-block;margin-top:12px;font-weight:800;font-size:14.5px;color:var(--violet);text-decoration:none}
+.svc-more:hover{color:var(--violet-deep);text-decoration:underline}
+
+/* service view */
+#serviceView{display:none;background:var(--surface2);border-top:1px solid var(--line);min-height:60vh}
+.svc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.svc-includes{max-width:780px;margin:0 auto 8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:22px 24px;box-shadow:var(--shadow)}
+.svc-includes h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);margin:0 0 14px;font-family:"Manrope","Manrope Fallback",sans-serif;font-weight:800}
+.svc-checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 22px}
+.svc-checks li{font-size:15.5px;font-weight:600;display:flex;gap:9px;align-items:baseline}
+.svc-checks li::before{content:"✓";color:var(--violet);font-weight:800;flex:none}
+@media (max-width:620px){.svc-checks{grid-template-columns:1fr}}
+.svc-faq-wrap{max-width:880px;margin:44px auto 0}
+.svc-faq-wrap>h2{font-size:27px;font-weight:700;margin:0 0 18px;text-align:center}
+.svc-related{max-width:780px;margin:44px auto 0}
+.svc-related>h2{font-size:22px;margin:0 0 14px}
+.svc-rel-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc-rel{display:block;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-md);padding:14px 18px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:border-color .2s ease,transform .2s ease}
+.svc-rel:hover{border-color:var(--violet-mid);transform:translateY(-2px)}
+.svc-rel b{display:block;font-size:15.5px;font-family:"Sora","Sora Fallback",sans-serif}
+.svc-rel span{font-size:13.5px;color:var(--ink2)}
+@media (max-width:620px){.svc-rel-grid{grid-template-columns:1fr}}
 
 /* faq */
 .faq-list{max-width:880px;margin:0 auto}
@@ -664,7 +768,7 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
       <div class="stat"><b>16</b><span>Nodes in our SEO audit workflow</span></div>
       <div class="stat"><b>100<em>/100</em></b><span>SEO score on our own site</span></div>
       <div class="stat"><b>169</b><span>Live backlinks earned</span></div>
-      <div class="stat"><b>44</b><span>Articles published on our blog</span></div>
+      <div class="stat"><b>95</b><span>Articles published on our blog</span></div>
       <div class="stat"><b>6</b><span>Days a week Sohel teaches live AI automation classes</span></div>
     </div>
   </div>
@@ -681,74 +785,82 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
         <article class="svc-row">
           <span class="num">01</span>
           <div>
-            <h3>n8n Workflow Automation</h3>
+            <h3><a class="svc-title-link" href="/services/n8n-workflow-automation/">n8n Workflow Automation</a></h3>
             <p>Custom n8n workflows that move data between your apps, chase invoices, remind clients and keep records — running the same way at midnight, on weekends and on holidays.</p>
             <ul class="tags"><li>Lead follow-up</li><li>Invoice chasing</li><li>Reminders</li><li>Reports</li></ul>
+            <a class="svc-more" href="/services/n8n-workflow-automation/">See the full service page →</a>
           </div>
-          <span class="go" aria-hidden="true">→</span>
+          <a class="go" href="/services/n8n-workflow-automation/" aria-label="View the n8n Workflow Automation service page">→</a>
         </article>
         <article class="svc-row">
           <span class="num">02</span>
           <div>
-            <h3>AI Chatbots &amp; AI Agents</h3>
+            <h3><a class="svc-title-link" href="/services/ai-chatbots-and-ai-agents/">AI Chatbots &amp; AI Agents</a></h3>
             <p>Chatbots for your website, WhatsApp and Messenger that answer from your real business information, take bookings and orders, and hand over to a human when it matters.</p>
             <ul class="tags"><li>Website chat</li><li>WhatsApp bot</li><li>Messenger bot</li><li>AI email agent</li></ul>
+            <a class="svc-more" href="/services/ai-chatbots-and-ai-agents/">See the full service page →</a>
           </div>
-          <span class="go" aria-hidden="true">→</span>
+          <a class="go" href="/services/ai-chatbots-and-ai-agents/" aria-label="View the AI Chatbots and AI Agents service page">→</a>
         </article>
         <article class="svc-row">
           <span class="num">03</span>
           <div>
-            <h3>Facebook &amp; WhatsApp Automation</h3>
+            <h3><a class="svc-title-link" href="/services/facebook-whatsapp-automation/">Facebook &amp; WhatsApp Automation</a></h3>
             <p>Automatic replies, comment handling and lead capture on the channels your customers already use — so no enquiry sits unanswered while your team is busy or asleep.</p>
             <ul class="tags"><li>Auto-replies</li><li>Lead capture</li><li>Order updates</li><li>Review requests</li></ul>
+            <a class="svc-more" href="/services/facebook-whatsapp-automation/">See the full service page →</a>
           </div>
-          <span class="go" aria-hidden="true">→</span>
+          <a class="go" href="/services/facebook-whatsapp-automation/" aria-label="View the Facebook and WhatsApp Automation service page">→</a>
         </article>
         <article class="svc-row">
           <span class="num">04</span>
           <div>
-            <h3>SEO Services</h3>
+            <h3><a class="svc-title-link" href="/services/seo-services/">SEO Services</a></h3>
             <p>Technical SEO, keyword-led content and automated weekly audits, built on 10+ years of hands-on SEO work. Our own site is audited by a workflow we built — the same system can watch yours.</p>
             <ul class="tags"><li>SEO audits</li><li>Content strategy</li><li>Local SEO</li><li>Google Business Profile</li></ul>
+            <a class="svc-more" href="/services/seo-services/">See the full service page →</a>
           </div>
-          <span class="go" aria-hidden="true">→</span>
+          <a class="go" href="/services/seo-services/" aria-label="View the SEO Services page">→</a>
         </article>
         <article class="svc-row">
           <span class="num">05</span>
           <div>
-            <h3>Web Development — WordPress &amp; Custom</h3>
+            <h3><a class="svc-title-link" href="/services/web-development/">Web Development — WordPress &amp; Custom</a></h3>
             <p>Websites built the way your project actually needs. WordPress and WooCommerce when you need to move fast and edit the site yourself — or a fully custom website built with JavaScript, Laravel, PHP or Python when your project needs more than WordPress can do. Either way: fast loading, clear on phones, and built to turn visitors into enquiries.</p>
             <ul class="tags"><li>WordPress &amp; WooCommerce</li><li>JavaScript</li><li>Laravel</li><li>PHP</li><li>Python</li><li>Landing pages</li></ul>
+            <a class="svc-more" href="/services/web-development/">See the full service page →</a>
           </div>
-          <span class="go" aria-hidden="true">→</span>
+          <a class="go" href="/services/web-development/" aria-label="View the Web Development service page">→</a>
         </article>
         <article class="svc-row">
           <span class="num">06</span>
           <div>
-            <h3>Software Development</h3>
+            <h3><a class="svc-title-link" href="/services/software-development/">Software Development</a></h3>
             <p>Custom software built around how your business actually runs — web apps and dashboards that hold the information your team uses every day, instead of another spreadsheet passed around by hand. Planned with you first, then built and tested like everything else we ship.</p>
             <ul class="tags"><li>JavaScript</li><li>Laravel</li><li>PHP</li><li>Python</li><li>Web apps</li><li>Dashboards</li></ul>
+            <a class="svc-more" href="/services/software-development/">See the full service page →</a>
           </div>
-          <span class="go" aria-hidden="true">→</span>
+          <a class="go" href="/services/software-development/" aria-label="View the Software Development service page">→</a>
         </article>
         <article class="svc-row">
           <span class="num">07</span>
           <div>
-            <h3>AI Automation Training</h3>
+            <h3><a class="svc-title-link" href="/services/ai-automation-training/">AI Automation Training</a></h3>
             <p>Live AI automation classes in Bangla, taught by Sohel six days a week — real workflows explained node by node, the same systems we build for clients.</p>
             <ul class="tags"><li>Live batches</li><li>n8n from zero</li><li>AI agents</li><li>Class notes</li></ul>
+            <a class="svc-more" href="/services/ai-automation-training/">See the full service page →</a>
           </div>
-          <span class="go" aria-hidden="true">→</span>
+          <a class="go" href="/services/ai-automation-training/" aria-label="View the AI Automation Training service page">→</a>
         </article>
         <article class="svc-row">
           <span class="num">08</span>
           <div>
-            <h3>Digital Marketing</h3>
+            <h3><a class="svc-title-link" href="/services/digital-marketing/">Digital Marketing</a></h3>
             <p>The full digital marketing side of your business, handled in one place: advertising campaigns on Google and Facebook, and the creative work behind them — video editing, graphics design and content writing — so your ads, posts and pages all come from the same team.</p>
             <ul class="tags"><li>Google Ads</li><li>Facebook Ads</li><li>Video editing</li><li>Graphics design</li><li>Content writing</li></ul>
+            <a class="svc-more" href="/services/digital-marketing/">See the full service page →</a>
           </div>
-          <span class="go" aria-hidden="true">→</span>
+          <a class="go" href="/services/digital-marketing/" aria-label="View the Digital Marketing service page">→</a>
         </article>
       </div>
     </div>
@@ -792,8 +904,8 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
             <span class="cat">Content · SEO</span>
             <h3>The Rank <span class="vai-fix">Vai</span> Creation blog</h3>
             <p>Our own blog is the agency's proof of work: original articles on AI automation, SEO and WordPress, published on a steady schedule and audited every week by the same 16-node workflow described above.</p>
-            <div class="metrics"><span>52 articles</span><span>169 live backlinks</span><span>100/100 SEO score</span></div>
-            <a class="case-link" href="https://rankvaicreation.blogspot.com/" target="_blank" rel="noopener">Read the blog →</a>
+            <div class="metrics"><span>95 articles</span><span>169 live backlinks</span><span>100/100 SEO score</span></div>
+            <a class="case-link" href="#blog" data-blog-link>Read the blog →</a>
           </div>
         </article>
       </div>
@@ -810,13 +922,28 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
       </div>
       <div class="rev-layout">
         <div>
-          <p class="rev-total">Total reviews: <b id="reviewTotal">0</b></p>
+          <p class="rev-total"><span class="rev-avg-stars" id="reviewAvgStars" aria-hidden="true">★★★★★</span> <span><b id="reviewAvg">5.0</b> out of 5 · Total reviews: <b id="reviewTotal">4</b></span></p>
           <div class="rev-grid" id="reviewGrid">
-            <div class="rev-empty">
-              <div class="rev-empty-stars" aria-hidden="true">☆☆☆☆☆</div>
-              <h3>Be the first to share your experience</h3>
-              <p>No reviews have been published here yet. If we have worked together, use the form to tell other business owners how it went — your words help them decide.</p>
-            </div>
+            <article class="rev-card">
+              <div class="stars" aria-label="Rated 5 out of 5 stars">★★★★★</div>
+              <p>veri good</p>
+              <div class="who"><b>MD Khalil</b><span>Software Development</span></div>
+            </article>
+            <article class="rev-card">
+              <div class="stars" aria-label="Rated 5 out of 5 stars">★★★★★</div>
+              <p>Good service provider</p>
+              <div class="who"><b>Mahabub Rahman</b><span>Digital Marketing</span></div>
+            </article>
+            <article class="rev-card">
+              <div class="stars" aria-label="Rated 5 out of 5 stars">★★★★★</div>
+              <p>Good service</p>
+              <div class="who"><b>Jn thin</b><span>SEO Services</span></div>
+            </article>
+            <article class="rev-card">
+              <div class="stars" aria-label="Rated 5 out of 5 stars">★★★★★</div>
+              <p>He is a very good service proviter</p>
+              <div class="who"><b>Helal Uddin</b><span>AI Chatbots &amp; AI Agents</span></div>
+            </article>
           </div>
           <div class="rev-google">
             <span class="gstars" aria-hidden="true">★★★★★</span>
@@ -993,7 +1120,7 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
       <div class="sec-head">
         <span class="kicker">Insights</span>
         <h2>Learn it the way <span class="it acc">we build it</span></h2>
-        <p>Original articles written for this site — how we work, what we have learned, and how to tell whether automation is right for you. For step-by-step how-to guides, visit the <a href="https://rankvaicreation.blogspot.com/" target="_blank" rel="noopener">Rank Vai Creation blog</a>.</p>
+        <p>Original articles written for this site — how we work, what we have learned, and how to tell whether automation is right for you. For step-by-step how-to guides, visit the <a href="#blog" data-blog-link>Rank Vai Creation blog</a>.</p>
       </div>
       <p style="margin:-18px 0 22px;color:var(--ink2);font-size:15px;font-weight:600">Showing the <b style="color:var(--ink)">latest 4 articles</b> — newest first. Every article lives on the Blog page.</p>
       <div class="art-grid" id="artGrid">
@@ -1027,7 +1154,7 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
         </a>
       </div>
       <div class="view-all-row">
-        <p>That is the latest 4 of <b id="homeArtTotal">52</b> articles. The full archive — with search and topic filters — is on the Blog page.</p>
+        <p>That is the latest 4 of <b id="homeArtTotal">95</b> articles. The full archive — with search and topic filters — is on the Blog page.</p>
         <a class="btn btn-dark" href="#blog" data-blog-link>View all articles <span class="arr">→</span></a>
       </div>
     </div>
@@ -1298,13 +1425,51 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
       <div class="cta-row">
         <a class="btn btn-grad" href="#audit" data-home-link>Get a Free Audit <span class="arr">→</span></a>
         <a class="btn btn-white" href="https://wa.me/8801307261565?text=Hello%20Rank%20Vai%20Creation%2C%20I%20read%20your%20article%20and%20want%20to%20automate%20part%20of%20my%20business." target="_blank" rel="noopener">Chat on WhatsApp</a>
-        <a class="btn btn-ghost" id="avBlogLink" href="https://rankvaicreation.blogspot.com/" target="_blank" rel="noopener" style="color:#EDEAF6;border-color:rgba(237,234,246,.3);background:transparent">Read on our blog</a>
+        <a class="btn btn-ghost" id="avBlogLink" href="#blog" data-blog-link style="color:#EDEAF6;border-color:rgba(237,234,246,.3);background:transparent">Read on our blog</a>
       </div>
       <p class="cta-contact">WhatsApp: <a href="https://wa.me/8801307261565" target="_blank" rel="noopener">+8801307261565</a><br />Email: <a href="mailto:sohel.mirpur27@gmail.com" aria-label="Email Sohel Ahmed about automating part of your business">Email Sohel Ahmed</a></p>
     </div>
     <div class="art-nav">
       <button type="button" id="prevArt"><small>← Previous article</small><b></b></button>
       <button type="button" id="nextArt" style="text-align:right"><small>Next article →</small><b></b></button>
+    </div>
+  </div>
+</main>
+
+<!-- SERVICE VIEW — one dedicated page per service -->
+<main id="serviceView" aria-live="polite">
+  <div class="wrap" style="padding:44px 22px 72px">
+    <div class="art-hero">
+      <button class="backbtn" id="svcBackBtn" type="button">← All services</button>
+      <div class="meta"><span class="cat" id="svCat"></span><span id="svArea"></span></div>
+      <h2 id="svTitle"></h2>
+      <p class="standfirst" id="svDesc"></p>
+      <div class="svc-actions">
+        <a class="btn btn-grad" id="svWa" href="https://wa.me/8801307261565" target="_blank" rel="noopener">Ask about this service on WhatsApp <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="#audit" data-home-link>Get a Free Audit</a>
+      </div>
+    </div>
+    <div class="svc-includes">
+      <h2>What&rsquo;s included</h2>
+      <ul class="svc-checks" id="svIncludes"></ul>
+    </div>
+    <article class="prose" id="svBody"></article>
+    <div class="svc-faq-wrap">
+      <h2>Common questions</h2>
+      <div id="svFaq"></div>
+    </div>
+    <div class="art-cta">
+      <h2>Want this running in your business?</h2>
+      <p>Start with a free audit — send us your website or shop link and we will tell you the problems we find. Or tell us the task on WhatsApp and we will map the work for you — fixed plan, fixed quote.</p>
+      <div class="cta-row">
+        <a class="btn btn-grad" href="#audit" data-home-link>Get a Free Audit <span class="arr">→</span></a>
+        <a class="btn btn-white" href="https://wa.me/8801307261565?text=Hello%20Rank%20Vai%20Creation%2C%20I%20want%20to%20talk%20about%20one%20of%20your%20services." target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+      <p class="cta-contact">WhatsApp: <a href="https://wa.me/8801307261565" target="_blank" rel="noopener">+8801307261565</a><br />Email: <a href="mailto:sohel.mirpur27@gmail.com" aria-label="Email Sohel Ahmed about this service">Email Sohel Ahmed</a></p>
+    </div>
+    <div class="svc-related">
+      <h2>Other services</h2>
+      <div class="svc-rel-grid" id="svRelated"></div>
     </div>
   </div>
 </main>
@@ -1324,7 +1489,7 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
       <a href="#team" data-home-link>Team</a>
       <a href="#articles" data-home-link>Insights</a>
       <a href="#blog" data-blog-link>All Articles</a>
-      <a href="https://rankvaicreation.blogspot.com/" target="_blank" rel="noopener">Blog</a>
+      <a href="#blog" data-blog-link>Blog</a>
       <a href="https://www.facebook.com/SohelsAIAutomationLab" target="_blank" rel="noopener">Facebook Page</a>
       <a href="mailto:sohel.mirpur27@gmail.com" aria-label="Email Rank Vai Creation — footer navigation">Email</a>
     </nav>
@@ -1385,9 +1550,14 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
 <script>
 var HOME_TITLE = document.title;
 var HOME_DESC = "AI automation agency in Mirpur, Kushtia — n8n workflows, AI chatbots and agents, SEO and WordPress websites for small businesses worldwide.";
+/* The welcome post is not an article: it is excluded from the list
+   entirely (its address redirects to the homepage — see the redirect
+   in the <head> and in openArticle/route below), so the total stays
+   at 95 articles. */
+var WELCOME_SLUG = "welcome-to-rank-vai-creation";
 /* Articles arrive newest-first in the data file; sort by date descending
    anyway so the homepage always shows the true latest four. */
-var sortedArticles = ARTICLES.slice();
+var sortedArticles = ARTICLES.filter(function(a){ return a && a.slug !== WELCOME_SLUG; });
 sortedArticles.sort(function(x, y){
   return (Date.parse(y.date) || 0) - (Date.parse(x.date) || 0);
 });
@@ -1395,6 +1565,7 @@ sortedArticles.sort(function(x, y){
 var homeView = document.getElementById("homeView");
 var blogView = document.getElementById("blogView");
 var articleView = document.getElementById("articleView");
+var serviceView = document.getElementById("serviceView");
 var currentSlug = null;
 var currentView = "home";
 var articleReturn = "home";
@@ -1519,7 +1690,272 @@ function setMeta(title, desc){
 var BLOG_TITLE = "Blog — All Articles | Rank Vai Creation";
 var BLOG_DESC = "Every article from Rank Vai Creation: AI automation, n8n workflows, SEO and WordPress — searchable, filterable by topic, newest first.";
 
+/* Dedicated service pages: one page per service, each with its own SEO
+   title, meta description and full content, so searches like
+   "WhatsApp chatbot" or "SEO service in Kushtia" land on a page that is
+   actually about that service — not on a homepage that lists everything. */
+var SERVICES = [
+  {
+    slug: "n8n-workflow-automation",
+    name: "n8n Workflow Automation",
+    cat: "Automation",
+    area: "Built in your accounts · Works worldwide",
+    seoTitle: "n8n Workflow Automation Services | Rank Vai Creation",
+    desc: "Custom n8n workflow automation from Rank Vai Creation: lead follow-up, invoice chasing, reminders and automatic reports that connect the apps you already use — built in your accounts, tested live with real data and handed over documented.",
+    waText: "Hello Rank Vai Creation, I want to talk about n8n workflow automation for my business.",
+    includes: [
+      "Lead follow-up that never lets a new enquiry sit unanswered",
+      "Invoice chasing and payment reminders that send themselves",
+      "Client reminders on WhatsApp and email",
+      "Automatic reports delivered to Google Sheets and Gmail",
+      "Data moved between your CRM, forms, spreadsheets and inbox",
+      "Built in your accounts, tested with real data, documented at handover"
+    ],
+    body: "<h2>The work that eats your week</h2><p>Every business has the same hidden workload: copying enquiries from one app into another, chasing invoices that should have been paid last week, reminding clients about appointments, and building the same report by hand every Monday. None of it needs a person. An n8n workflow does it the same way every time — at midnight, on weekends and on holidays — and it never forgets.</p><h2>How we build it</h2><p>We start from the task you repeat most, map it node by node, and build the workflow inside your own accounts wherever possible — so the system is yours, not rented from us. n8n connects the tools you already have: Gmail, Google Sheets, WhatsApp, Facebook, your CRM or booking system. If a tool has an API or webhook, we can usually connect it; if not, our Python specialist can often bridge the gap. Every workflow is tested live with real data before handover, and documented so you can see exactly what it does.</p><h2>Proof: the workflow that audits our own site</h2><p>Our own SEO is watched by a 16-node n8n workflow we built ourselves. Every Monday at 9:00 AM it pulls keyword positions from Search Console, checks speed with PageSpeed, crawls the sitemap for broken links, and has an AI agent write the report. On its first full run it checked 8 URLs and found 0 broken links, at an average keyword position of 4.31. The same kind of system can watch your leads, your invoices or your inbox.</p>",
+    faq: [
+      { q: "How much does a workflow cost?", a: "It depends on how many apps are connected and how much custom logic is involved — a single lead follow-up workflow costs far less than a full multi-step system. We quote a fixed scope after a short chat, before any work starts, and the quote explains what drives the price, line by line." },
+      { q: "Do I need to change the tools I already use?", a: "Almost never. n8n connects the apps you already have — Gmail, Google Sheets, WhatsApp, Facebook, your CRM or booking system. If a tool has an API or webhook, we can usually connect it; if not, our Python specialist can often bridge the gap." },
+      { q: "Who owns the workflow once it is built?", a: "You do. Wherever possible we build in your accounts, test with your real data, and hand over documentation — the system keeps running for you, not for us." }
+    ]
+  },
+  {
+    slug: "ai-chatbots-agents",
+    name: "AI Chatbots & AI Agents",
+    cat: "AI Chatbots",
+    area: "Website · WhatsApp · Messenger",
+    seoTitle: "AI Chatbot Services — Website, WhatsApp & Messenger Chatbots | Rank Vai Creation",
+    desc: "AI chatbots and AI agents for your website, WhatsApp and Messenger that answer from your real business information, take bookings and orders, and hand over to a human when it matters. Built by Rank Vai Creation in Kushtia, for clients worldwide.",
+    waText: "Hello Rank Vai Creation, I want to talk about an AI chatbot for my business.",
+    includes: [
+      "Website chat that answers visitors while they are still deciding",
+      "WhatsApp chatbot for enquiries, bookings and orders",
+      "Messenger bot connected to your Facebook Page",
+      "AI email agent that drafts and handles routine replies",
+      "Bookings and orders taken inside the chat",
+      "Human handover with a summary, whenever a person is needed"
+    ],
+    body: "<h2>Answers in seconds — including at 2am</h2><p>Most enquiries are the same questions asked again and again: your hours, your prices, delivery, order status, how to book. A chatbot answers them instantly, in the channel the customer already chose, while the question is still warm. The customer does not wait until morning — and does not go to the competitor who replied first.</p><h2>Trained on your business, not the open internet</h2><p>Your bot answers from your real business information: your services, your prices, your policies, your delivery areas. It takes bookings and orders inside the chat, and it is set up to say so — and hand over — when a question goes beyond what it knows.</p><h2>A bot that knows when to step aside</h2><p>A chatbot does not replace your team; it replaces the repeat questions. Complaints and complex requests go to a human, with a summary of the conversation so far, so your team spends its time on the conversations that actually need a person.</p>",
+    faq: [
+      { q: "Will a chatbot replace my team?", a: "No — it replaces the repeat questions. The bot answers hours, prices, delivery and order status instantly, and hands complaints or complex requests to a human with a summary, so your team spends its time on conversations that actually need a person." },
+      { q: "What if the bot does not know an answer?", a: "Then it says so and hands the conversation to a human instead of guessing. The bot only answers from the business information we set it up with — your services, prices and policies." },
+      { q: "Which channel should I start with?", a: "Start where your customers already message you. For most small businesses that is WhatsApp or the website; we can add Messenger and an email agent on the same setup later." }
+    ]
+  },
+  {
+    slug: "facebook-whatsapp-automation",
+    name: "Facebook & WhatsApp Automation",
+    cat: "WhatsApp Chatbot",
+    area: "For businesses whose customers live on WhatsApp",
+    seoTitle: "WhatsApp Chatbot & Facebook Automation Services | Rank Vai Creation",
+    desc: "WhatsApp chatbot and Facebook automation for small businesses: instant auto-replies, comment handling and lead capture on the channels your customers already use — so no enquiry sits unanswered while your team is busy or asleep.",
+    waText: "Hello Rank Vai Creation, I want a WhatsApp chatbot / Facebook automation for my business.",
+    includes: [
+      "WhatsApp chatbot that answers enquiries and takes orders",
+      "Instant auto-replies on Messenger, day and night",
+      "Facebook Page comment handling, so questions get answered",
+      "Lead capture into a Google Sheet or your CRM — nothing lost in a chat thread",
+      "Order updates sent to customers automatically",
+      "Review requests sent after delivery, while the experience is fresh"
+    ],
+    body: "<h2>Your customers are already on WhatsApp</h2><p>For most small businesses, the sale does not start on a website form. It starts with a short WhatsApp message — “Is this still available?”, “What is the price?”, “Can you deliver tomorrow?” If that message waits three hours for a reply, the customer has usually bought somewhere else. A WhatsApp chatbot answers in seconds, takes the details, and starts the order — at 9pm exactly as well as at 9am.</p><h2>What gets automated</h2><p>The repeat work on your busiest channels: first replies on WhatsApp and Messenger, answers to the questions under your Facebook posts, order updates, and review requests after a delivery. Every enquiry is captured into a sheet or your CRM as it arrives, so a lead never depends on someone scrolling back through a chat thread.</p><h2>Fast replies that still sound like you</h2><p>The automation answers from your real business information — your prices, your hours, your delivery areas — in the tone your business uses. And when a conversation needs a person, it hands over to one, with the story so far attached.</p>",
+    faq: [
+      { q: "Do I need a WhatsApp Business account?", a: "A WhatsApp Business number is the right base for a chatbot, and we will tell you honestly what your current setup can and cannot do before anything is built. The automation connects to the channels you already use." },
+      { q: "What happens outside working hours?", a: "That is exactly when it earns its keep. The chatbot answers instantly while your team is busy or asleep, takes the customer's details, and your team picks up a captured lead in the morning instead of a missed one." },
+      { q: "Will it sound robotic to my customers?", a: "It answers from your real information in your business's tone, and it hands over to a human when a conversation needs one. Customers get a fast, correct answer first — which is what most of them wanted." }
+    ]
+  },
+  {
+    slug: "seo-services",
+    name: "SEO Services",
+    cat: "SEO",
+    area: "Kushtia, Bangladesh · Clients worldwide",
+    seoTitle: "SEO Service in Kushtia, Bangladesh | Rank Vai Creation",
+    desc: "SEO services in Kushtia and for clients worldwide: technical SEO, keyword-led content, local SEO and Google Business Profile — built on 10+ years of hands-on SEO work and checked every week by an automated audit workflow.",
+    waText: "Hello Rank Vai Creation, I want to talk about SEO services for my website.",
+    includes: [
+      "Technical SEO audit — problems found and listed in plain language",
+      "Keyword research and a content strategy built around it",
+      "Local SEO for Kushtia and Bangladesh searches",
+      "Google Business Profile setup and optimisation",
+      "On-page SEO for the pages that matter most",
+      "Weekly automated audit reports, so problems are caught early"
+    ],
+    body: "<h2>SEO built on 10+ years of doing it</h2><p>Rank Vai Creation grew out of more than a decade of hands-on SEO work, and that background shapes everything we build. Our SEO service starts with a technical audit of your site — speed, broken links, page structure, how Google sees each page — then keyword research, then content and on-page work aimed at the searches your customers actually make.</p><h2>কুষ্টিয়ার ব্যবসার জন্য লোকাল SEO</h2><p>আপনার দোকান বা সার্ভিস যদি কুষ্টিয়া, মিরপুর বা আশেপাশের এলাকার জন্য হয়, তাহলে লোকাল SEO-ই সবচেয়ে জরুরি। কেউ যখন Google-এ কাছের সার্ভিস খোঁজে, তখন আপনার ব্যবসা যেন সবার আগে দেখায় — এজন্য দরকার ঠিকমতো সাজানো Google Business Profile, সঠিক ঠিকানা ও ফোন নম্বর, আর এমন পেজ যা স্থানীয় খোঁজের সঙ্গে মেলে। আমরা এই কাজগুলো ধাপে ধাপে করে দিই, যাতে কাছের ক্রেতা প্রথমে আপনাকেই পায়।</p><h2>Our own site is the proof</h2><p>We hold our own website to the standard we sell: it scores 100/100 on SEO, carries 169 live backlinks, and is audited every week by a 16-node workflow we built — the run that checked 8 URLs found 0 broken links at an average keyword position of 4.31. The same weekly audit system can watch your site, so a broken page or a slipping keyword is caught in days, not months.</p>",
+    faq: [
+      { q: "How long does SEO take to show results?", a: "Honestly: SEO is measured in months, not days, and anyone who promises you the first position next week is guessing. What we can promise is the work itself done properly — technical problems fixed, the right keywords targeted, content built around them — and weekly automated audits so you can see the movement yourself." },
+      { q: "Do you only work with businesses in Kushtia?", a: "No. We are based in Mirpur, Kushtia and work remotely with clients across Bangladesh and worldwide — including the USA, UK, Canada and Australia. Local SEO for Kushtia businesses is one part of the service; the technical and content work is the same wherever you are." },
+      { q: "What do you need from me to start?", a: "Access to your website and Google accounts (Search Console and your Business Profile if you have one), and a short conversation about your business and your customers. We start with the free audit if you want to see the problems first." }
+    ]
+  },
+  {
+    slug: "web-development",
+    name: "Web Development — WordPress & Custom",
+    cat: "Web Development",
+    area: "WordPress · WooCommerce · Custom builds",
+    seoTitle: "WordPress & Custom Website Development Services | Rank Vai Creation",
+    desc: "Website development from Rank Vai Creation: WordPress and WooCommerce when you need to move fast and edit the site yourself, or fully custom websites in JavaScript, Laravel, PHP and Python — fast loading, clear on phones, built to turn visitors into enquiries.",
+    waText: "Hello Rank Vai Creation, I want to talk about building a website.",
+    includes: [
+      "WordPress and WooCommerce websites you can edit yourself",
+      "Fully custom websites in JavaScript, Laravel, PHP and Python",
+      "Landing pages built to turn visitors into enquiries",
+      "Speed and mobile optimisation — most of your visitors are on phones",
+      "Business, service and hospital websites with clear structure",
+      "Handover so you are not dependent on us for every small change"
+    ],
+    body: "<h2>WordPress or custom? An honest answer</h2><p>WordPress and WooCommerce are the right choice when you need to move fast, sell online, and edit pages yourself without calling a developer. A fully custom website — built with JavaScript, Laravel, PHP or Python — is the right choice when your project needs more than WordPress can do: unusual features, heavy integrations, or software-like behaviour. We build both, so the recommendation you get is based on your project, not on the only tool we happen to sell.</p><h2>Proof: websites for two hospitals</h2><p>We designed and built the public websites for <b>Salauddin Hospital</b> and <b>Lionabadal Hospital</b> — clear pages for departments, doctors and patient information, made to load fast and read easily on a phone. You can visit both from the homepage of this site and judge the work yourself.</p><h2>Built to turn visitors into enquiries</h2><p>Either way, the standard is the same: fast loading, clear on phones, and structured so a visitor can find your services, your proof and your contact button without hunting. A website that only looks good in a screenshot is not finished.</p>",
+    faq: [
+      { q: "WordPress or a custom website — which do I need?", a: "If you need to move fast, sell online and edit the site yourself, WordPress and WooCommerce usually win. If your project needs features WordPress cannot do well, a custom build in JavaScript, Laravel, PHP or Python is the honest answer. We will tell you which one fits — and why — before quoting." },
+      { q: "Can I edit the website myself afterwards?", a: "Yes — that is one of the main reasons clients choose WordPress. We hand the site over so you can change text, pages and products yourself; for custom builds we agree at the start what you will manage and what stays with us." },
+      { q: "How long does a website take?", a: "It depends on the size of the site and how much content is ready. The timeline is part of the fixed proposal you receive before any work starts — scope, pages and delivery date agreed in writing first." }
+    ]
+  },
+  {
+    slug: "software-development",
+    name: "Software Development",
+    cat: "Software",
+    area: "Web apps · Dashboards · Internal tools",
+    seoTitle: "Custom Software Development Services | Rank Vai Creation",
+    desc: "Custom software built around how your business actually runs: web apps and dashboards in JavaScript, Laravel, PHP and Python that hold the information your team uses every day — planned with you first, then built and tested.",
+    waText: "Hello Rank Vai Creation, I want to talk about custom software for my business.",
+    includes: [
+      "Web apps built around your actual process, not a generic template",
+      "Dashboards for the numbers and records your team checks daily",
+      "Internal tools that replace the spreadsheet passed around by hand",
+      "API integrations and custom Python steps where standard tools stop",
+      "Planned with you first — fixed scope and quote before building starts"
+    ],
+    body: "<h2>When a spreadsheet stops being enough</h2><p>Most businesses reach the same point: the real work lives in a spreadsheet that three people edit, a notebook, and somebody's memory. Custom software is what replaces that — a web app or dashboard that holds the information your team uses every day, in one place, built around how your business actually runs instead of how a generic tool thinks it should.</p><h2>How a software project runs</h2><p>The same way as everything else we ship. First a conversation about the process the software has to hold. Then a clear proposal: what will be built, what it connects to, and the timeline — a fixed scope and quote, agreed before any work starts. Then we build and test it like a system your team will depend on, with updates as we go, until it runs clean and is handed over to you.</p><h2>Built by the team behind the automations</h2><p>Our Python specialist writes the custom code inside our automation workflows — APIs, data cleaning, the steps no standard node can do. The software service is that same capability, aimed at a bigger target: the tool your whole team opens every morning.</p>",
+    faq: [
+      { q: "How is this different from a website?", a: "A website presents your business to visitors. Software runs part of your business for your team — records, dashboards, internal tools. If your team will log in and work inside it every day, it is software, and it is planned and priced differently from a website." },
+      { q: "What do you build with?", a: "JavaScript, Laravel, PHP and Python — chosen per project, based on what the software has to do and what it has to connect to. The stack is part of the proposal, with the reasoning in plain language." },
+      { q: "Where do we start?", a: "With the process, not the technology. Tell us the task or the records your team struggles with, and we will tell you honestly whether custom software is the answer — or whether a workflow or an existing tool would do the job for less." }
+    ]
+  },
+  {
+    slug: "ai-automation-training",
+    name: "AI Automation Training",
+    cat: "Training",
+    area: "Live classes in Bangla · 6 days a week",
+    seoTitle: "AI Automation Training — Live Classes in Bangla | Rank Vai Creation",
+    desc: "Live AI automation classes in Bangla with Sohel Ahmed, six days a week: learn n8n and AI agents by building real workflows, explained node by node — the same systems Rank Vai Creation builds for clients.",
+    waText: "Hello Rank Vai Creation, I want to know about the live AI automation classes.",
+    includes: [
+      "Live batches taught in Bangla by Sohel himself",
+      "n8n from zero — no previous automation experience assumed",
+      "Building AI agents and chatbots, step by step",
+      "Real workflows explained node by node, not just shown finished",
+      "Class notes from every session"
+    ],
+    body: "<h2>Learn it the way we build it</h2><p>These are not recorded lectures. Sohel teaches live AI automation classes six days a week, in Bangla, walking students through real workflows node by node — the same systems we build for clients. You see how each node is chosen, connected and tested, and where things usually break, because that is where the learning is.</p><h2>Who teaches</h2><p>Your teacher is the founder of this agency: Sohel Ahmed, AI Automation Specialist, who designs and builds the client systems himself during the day and teaches them in class. Teaching is not a side project here — it is why our client handovers are documented the way they are, and why the classes stay practical: every topic has to survive contact with a real business.</p><h2>What you will be able to do</h2><p>Start n8n from zero, connect the apps a business actually uses, build AI agents that answer, follow up and report — and understand your own workflows well enough to change them without help. Message us on WhatsApp for the current batch schedule and how to join.</p>",
+    faq: [
+      { q: "What language are the classes in?", a: "Bangla. Sohel teaches live in Bangla, six days a week, so nothing is lost between the concept and the explanation." },
+      { q: "I am a complete beginner. Can I join?", a: "Yes — the training starts n8n from zero and builds up to AI agents step by step. What you need is a real interest in automation; the workflows are explained node by node as they are built." },
+      { q: "When is the next batch, and how do I join?", a: "Batches run on a rolling schedule. Send us a WhatsApp message and we will tell you the current batch timing and how admission works." }
+    ]
+  },
+  {
+    slug: "digital-marketing",
+    name: "Digital Marketing",
+    cat: "Marketing",
+    area: "Ads · Video · Graphics · Content",
+    seoTitle: "Digital Marketing Services — Google Ads, Facebook Ads & Creative | Rank Vai Creation",
+    desc: "Digital marketing handled in one place: Google and Facebook ad campaigns plus the creative behind them — video editing, graphics design and content writing — from the same team that builds your website and automations.",
+    waText: "Hello Rank Vai Creation, I want to talk about digital marketing for my business.",
+    includes: [
+      "Google Ads campaigns aimed at people searching to buy",
+      "Facebook Ads campaigns aimed at the right audience",
+      "Video editing for ads, posts and product videos",
+      "Graphics design for campaigns and social posts",
+      "Content writing for pages, posts and ads",
+      "New leads connected straight into your follow-up automation"
+    ],
+    body: "<h2>Ads, creative and follow-up — one team</h2><p>Most businesses split their marketing across three strangers: one person runs the ads, another makes the graphics, a third writes the posts — and nobody owns the result. Our digital marketing service keeps it in one place: advertising campaigns on Google and Facebook, and the creative work behind them — video editing, graphics design and content writing — all from the same team that builds your website and your automations.</p><h2>The advantage of an automation agency doing your ads</h2><p>An ad is only the first half of a sale. The second half is what happens in the five minutes after someone clicks: the reply, the follow-up, the reminder. Because we also build n8n workflows and WhatsApp chatbots, the leads your ads produce can flow straight into automatic follow-up — answered in seconds, captured in a sheet, chased until they buy or say no. That connection is the part most ad services cannot offer.</p>",
+    faq: [
+      { q: "Google Ads or Facebook Ads — which should I start with?", a: "It depends on how your customers buy. Google Ads catches people already searching for what you sell; Facebook Ads puts your offer in front of the right audience before they search. In the free consultation we will tell you honestly which fits your business first." },
+      { q: "Do you make the ad creative too?", a: "Yes — video editing, graphics design and content writing are part of this service, so your ads, posts and pages all come from the same team and say the same thing." },
+      { q: "What budget do I need for ads?", a: "That depends on your market and your goal, and we would rather work it out with you than quote a number blind. Tell us what you sell and where, and we will suggest a starting budget that can actually be measured." }
+    ]
+  }
+];
+var SERVICES_BY_SLUG = {};
+SERVICES.forEach(function(s){ SERVICES_BY_SLUG[s.slug] = s; });
+var currentService = null;
+
+function openService(slug, push){
+  var s = SERVICES_BY_SLUG[slug];
+  if (!s) return;
+  currentService = slug;
+  currentSlug = null;
+  currentView = "service";
+  document.getElementById("svCat").textContent = s.cat;
+  document.getElementById("svArea").textContent = s.area;
+  document.getElementById("svTitle").textContent = s.name;
+  document.getElementById("svDesc").textContent = s.desc;
+  document.getElementById("svWa").href = "https://wa.me/8801307261565?text=" + encodeURIComponent(s.waText);
+  var inc = document.getElementById("svIncludes");
+  inc.innerHTML = "";
+  s.includes.forEach(function(item){
+    var li = document.createElement("li");
+    li.textContent = item;
+    inc.appendChild(li);
+  });
+  document.getElementById("svBody").innerHTML = s.body;
+  var faqBox = document.getElementById("svFaq");
+  faqBox.innerHTML = "";
+  s.faq.forEach(function(f){
+    var d = document.createElement("details");
+    d.className = "faq";
+    var sum = document.createElement("summary");
+    sum.textContent = f.q;
+    var ans = document.createElement("div");
+    ans.className = "ans";
+    var p = document.createElement("p");
+    p.textContent = f.a;
+    ans.appendChild(p);
+    d.appendChild(sum); d.appendChild(ans);
+    faqBox.appendChild(d);
+  });
+  var rel = document.getElementById("svRelated");
+  rel.innerHTML = "";
+  SERVICES.forEach(function(o){
+    if (o.slug === s.slug) return;
+    var a = document.createElement("a");
+    a.className = "svc-rel";
+    a.href = "#service/" + o.slug;
+    var b = document.createElement("b"); b.textContent = o.name;
+    var sp = document.createElement("span"); sp.textContent = o.cat + " — see the service page";
+    a.appendChild(b); a.appendChild(sp);
+    a.addEventListener("click", function(e){ e.preventDefault(); openService(o.slug, true); });
+    rel.appendChild(a);
+  });
+  homeView.style.display = "none";
+  blogView.style.display = "none";
+  articleView.style.display = "none";
+  serviceView.style.display = "block";
+  setMeta(s.seoTitle, s.desc);
+  if (push && location.hash !== "#service/" + slug) history.pushState(null, "", "#service/" + slug);
+  window.scrollTo(0, 0);
+  document.getElementById("mainNav").classList.remove("open");
+}
+document.getElementById("svcBackBtn").addEventListener("click", function(){
+  history.pushState(null, "", "#services");
+  showHome("#services");
+});
+document.querySelectorAll("[data-service-link]").forEach(function(el){
+  el.addEventListener("click", function(e){
+    e.preventDefault();
+    openService(el.getAttribute("data-service-link"), true);
+  });
+});
+
+function redirectWelcomeHome(){
+  try { history.replaceState(null, "", "#top"); } catch (e) {}
+  showHome(null);
+}
+
 function openArticle(slug, push, returnTo){
+  if (slug === WELCOME_SLUG){ redirectWelcomeHome(); return; }
   var idx = -1;
   for (var i = 0; i < sortedArticles.length; i++) if (sortedArticles[i].slug === slug) idx = i;
   if (idx === -1) return;
@@ -1543,7 +1979,7 @@ function openArticle(slug, push, returnTo){
   seoBox.hidden = !((a.seoTitle && String(a.seoTitle).trim()) || (a.description && String(a.description).trim()) || (a.keyword && String(a.keyword).trim()));
   document.getElementById("avBody").innerHTML = a.html;
   var blog = document.getElementById("avBlogLink");
-  if (a.blogUrl){ blog.style.display = ""; blog.href = a.blogUrl; } else { blog.style.display = "none"; }
+  blog.style.display = ""; blog.href = "#blog";
   var prev = sortedArticles[idx - 1], next = sortedArticles[idx + 1];
   var pb = document.getElementById("prevArt"), nb = document.getElementById("nextArt");
   if (prev){ pb.style.display = ""; pb.querySelector("b").textContent = prev.title; pb.onclick = function(){ openArticle(prev.slug, true); }; }
@@ -1552,6 +1988,7 @@ function openArticle(slug, push, returnTo){
   else nb.style.display = "none";
   homeView.style.display = "none";
   blogView.style.display = "none";
+  serviceView.style.display = "none";
   articleView.style.display = "block";
   setMeta(a.seoTitle, a.description);
   if (push && location.hash !== "#article/" + slug) history.pushState(null, "", "#article/" + slug);
@@ -1563,6 +2000,7 @@ function showHome(anchor){
   currentView = "home";
   articleView.style.display = "none";
   blogView.style.display = "none";
+  serviceView.style.display = "none";
   homeView.style.display = "";
   setMeta(HOME_TITLE, HOME_DESC);
   if (anchor){
@@ -1575,6 +2013,7 @@ function showBlog(push){
   currentView = "blog";
   articleView.style.display = "none";
   homeView.style.display = "none";
+  serviceView.style.display = "none";
   blogView.style.display = "block";
   setMeta(BLOG_TITLE, BLOG_DESC);
   if (push && location.hash !== "#blog") history.pushState(null, "", "#blog");
@@ -1612,9 +2051,19 @@ document.querySelectorAll("[data-home-link]").forEach(function(el){
   });
 });
 window.addEventListener("popstate", function(){ route(); });
+/* Any in-page link to the welcome post's address goes home, never to
+   an article view. */
+document.addEventListener("click", function(e){
+  var a = e.target && e.target.closest ? e.target.closest('a[href*="welcome-to-rank-vai-creation"]') : null;
+  if (!a) return;
+  e.preventDefault();
+  redirectWelcomeHome();
+});
 function route(){
   var h = location.hash || "";
+  if (h.indexOf(WELCOME_SLUG) !== -1 || (location.pathname || "").indexOf(WELCOME_SLUG) !== -1){ redirectWelcomeHome(); return; }
   if (h.indexOf("#article/") === 0){ openArticle(h.slice(9), false); }
+  else if (h.indexOf("#service/") === 0){ openService(h.slice(9), false); }
   else if (h === "#blog"){ if (currentView !== "blog") showBlog(false); }
   else if (currentView !== "home"){ showHome(h && h !== "#top" ? h : null); }
 }
@@ -1721,13 +2170,28 @@ document.getElementById("auditModalWa").addEventListener("click", function(e){
    client sends in is checked by Sohel first; only the ones he approves
    are returned by the feed and rendered here. The front page always
    shows at most four reviews, and the total count always shows the
-   full number of approved reviews. If the feed cannot be loaded, the
-   section keeps its empty state. */
+   full number of approved reviews.
+   Snapshot baked into the page (10 Dec 2026): the four approved reviews
+   below are also written directly in the HTML above and in the JSON-LD
+   in the <head>, so search engines, AI assistants and link previews —
+   anything that reads the page without running JavaScript — see the
+   real reviews and the real total (4), never "0". When the page loads,
+   the live feed is fetched and this snapshot is replaced with the
+   feed's current data, so a newly approved review updates the section
+   automatically on the next visit. If the feed cannot be loaded, the
+   baked snapshot stays on screen instead of an empty state. */
 var REVIEW_API_URL = "https://script.google.com/macros/s/AKfycby3m7SvYNPWIY3SfpZMUAuVOBY8j50OGVbOhF2-JrS8EyEzsUITYUL1nmn94LG8YhBD2w/exec";
-var CLIENT_REVIEWS = [];
-var CLIENT_REVIEW_TOTAL = 0;
+var CLIENT_REVIEWS = [
+  { name: "MD Khalil", service: "Software Development", rating: 5, body: "veri good" },
+  { name: "Mahabub Rahman", service: "Digital Marketing", rating: 5, body: "Good service provider" },
+  { name: "Jn thin", service: "SEO Services", rating: 5, body: "Good service" },
+  { name: "Helal Uddin", service: "AI Chatbots & AI Agents", rating: 5, body: "He is a very good service proviter" }
+];
+var CLIENT_REVIEW_TOTAL = 4;
 var reviewGrid = document.getElementById("reviewGrid");
 var reviewTotal = document.getElementById("reviewTotal");
+var reviewAvg = document.getElementById("reviewAvg");
+var reviewAvgStars = document.getElementById("reviewAvgStars");
 function reviewStarString(n){
   var s = "";
   for (var i = 1; i <= 5; i++) s += i <= n ? "★" : "☆";
@@ -1735,6 +2199,20 @@ function reviewStarString(n){
 }
 function renderReviews(){
   reviewTotal.textContent = CLIENT_REVIEW_TOTAL;
+  /* Average rating, recomputed from the full approved list every time
+     the reviews render — so the summary line stays correct when the
+     live feed brings in a newly approved review. */
+  if (reviewAvg && CLIENT_REVIEWS.length){
+    var ratingSum = 0;
+    CLIENT_REVIEWS.forEach(function(r){ ratingSum += r.rating; });
+    var avg = ratingSum / CLIENT_REVIEWS.length;
+    reviewAvg.textContent = avg.toFixed(1);
+    if (reviewAvgStars) reviewAvgStars.textContent = reviewStarString(Math.round(avg));
+  }
+  /* Never show a "Total reviews: 0" line — while the count is zero the
+     line is hidden entirely; it appears only when there are reviews. */
+  var revTotalLine = reviewTotal.closest ? reviewTotal.closest(".rev-total") : reviewTotal.parentElement;
+  if (revTotalLine) revTotalLine.style.display = CLIENT_REVIEW_TOTAL > 0 ? "" : "none";
   reviewGrid.innerHTML = "";
   if (!CLIENT_REVIEWS.length){
     var empty = document.createElement("div");
@@ -1884,7 +2362,7 @@ route();
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Gentle scroll reveal */
-  var revealEls = document.querySelectorAll(".sec-head, .svc-row, .case-card, .member, .step, .stat, .faq, .c-card, .form-card, .founder-card, .cta-panel, .start-step, .stage");
+  var revealEls = document.querySelectorAll(".sec-head, .case-card, .member, .step, .stat, .faq, .c-card, .form-card, .founder-card, .cta-panel, .start-step, .stage");
   if (!reduce && "IntersectionObserver" in window){
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
