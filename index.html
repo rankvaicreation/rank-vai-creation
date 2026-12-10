@@ -1278,8 +1278,12 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
         </div>
         <div class="form-card">
           <h3 id="request-free-service">Request a free service</h3>
-          <p>Fill this in and the button opens WhatsApp with your request already written — just press send there. The services listed above are free.</p>
+          <p>Fill this in and choose WhatsApp or email — your request is already written, just press send there. The services listed above are free.</p>
           <form id="auditForm" toolname="request_free_audit" tooldescription="Request a free service from Rank Vai Creation: a free website audit, a free e-commerce audit, a small AI automation workflow JSON, small free help, or a custom AI automation project.">
+            <div class="field" id="aServiceField" style="display:none">
+              <label for="aService">Service you want</label>
+              <input id="aService" type="text" readonly />
+            </div>
             <div class="field">
               <label for="aName">Your name</label>
               <input id="aName" type="text" placeholder="e.g. Rahim Uddin" autocomplete="name" required toolparamdescription="Your full name" />
@@ -1308,6 +1312,7 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
             </div>
             <div class="form-actions">
               <button type="submit" class="btn btn-grad">Request free service on WhatsApp</button>
+              <button type="button" id="auditEmailBtn" class="btn btn-white">Send by email</button>
             </div>
             <p class="form-note">Nothing is sent from this page itself — WhatsApp opens with the message ready, and you choose whether to send it. You can also <a href="mailto:sohel.mirpur27@gmail.com" aria-label="Email Sohel Ahmed about a free service">email us</a> instead.</p>
           </form>
@@ -2088,20 +2093,51 @@ document.getElementById("enquiryForm").addEventListener("submit", function(e){
   window.open("https://wa.me/8801307261565?text=" + encodeURIComponent(text), "_blank", "noopener");
 });
 
+/* Samples page pre-fill: ?service=<name> shows which sample the buyer came from. */
+var auditServiceName = "";
+try {
+  var auditServiceParam = new URLSearchParams(window.location.search).get("service");
+  if (auditServiceParam) auditServiceName = auditServiceParam.trim();
+} catch (e) { auditServiceName = ""; }
+if (auditServiceName) {
+  var aServiceField = document.getElementById("aServiceField");
+  var aServiceInput = document.getElementById("aService");
+  if (aServiceField && aServiceInput) {
+    aServiceInput.value = auditServiceName;
+    aServiceField.style.display = "";
+  }
+}
+function auditFormValues(){
+  return {
+    name: document.getElementById("aName").value.trim(),
+    contact: document.getElementById("aContact").value.trim(),
+    type: document.getElementById("aType").value,
+    link: document.getElementById("aLink").value.trim(),
+    problem: document.getElementById("aProblem").value.trim()
+  };
+}
+function auditFormMessage(v){
+  var text = "Hello Rank Vai Creation, I would like a free service.\n";
+  text += "Name: " + v.name + "\n";
+  text += "My WhatsApp / email: " + v.contact + "\n";
+  text += "I want: " + v.type;
+  if (auditServiceName) text += "\nService: " + auditServiceName;
+  if (v.link) text += "\nLink: " + v.link;
+  if (v.problem) text += "\nWhat I need help with: " + v.problem;
+  return text;
+}
 document.getElementById("auditForm").addEventListener("submit", function(e){
   e.preventDefault();
-  var name = document.getElementById("aName").value.trim();
-  var contact = document.getElementById("aContact").value.trim();
-  var type = document.getElementById("aType").value;
-  var link = document.getElementById("aLink").value.trim();
-  var problem = document.getElementById("aProblem").value.trim();
-  var text = "Hello Rank Vai Creation, I would like a free service.\n";
-  text += "Name: " + name + "\n";
-  text += "My WhatsApp / email: " + contact + "\n";
-  text += "I want: " + type;
-  if (link) text += "\nLink: " + link;
-  if (problem) text += "\nWhat I need help with: " + problem;
-  window.open("https://wa.me/8801307261565?text=" + encodeURIComponent(text), "_blank", "noopener");
+  var v = auditFormValues();
+  window.open("https://wa.me/8801307261565?text=" + encodeURIComponent(auditFormMessage(v)), "_blank", "noopener");
+});
+document.getElementById("auditEmailBtn").addEventListener("click", function(){
+  var form = document.getElementById("auditForm");
+  if (!form.checkValidity()){ form.reportValidity(); return; }
+  var v = auditFormValues();
+  var subject = "Free service request: " + v.type;
+  if (auditServiceName) subject += " — " + auditServiceName;
+  window.location.href = "mailto:sohel.mirpur27@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(auditFormMessage(v));
 });
 
 /* Free Audit modal: every Free Audit button on the site opens this popup form.
