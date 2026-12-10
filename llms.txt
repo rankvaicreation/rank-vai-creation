@@ -15,6 +15,7 @@
 
 ## Articles
 
+- [Mobile App Development for Small Business: When an App Earns Its Keep — and When It Doesn't](https://rank-vai-creation.vercel.app/articles/mobile-app-development-for-small-business-when-an-app-earns-its-keep/): Does your small business need a mobile app? See when an app earns its keep, when a website is enough, and how to choose the right developer.
 - [WhatsApp Chatbot for Real Estate Agents: Answer Buyers Where They Already Chat](https://rank-vai-creation.vercel.app/articles/whatsapp-chatbot-for-real-estate-agents-answer-buyers-instantly/): Buyers message on WhatsApp first. A WhatsApp chatbot answers in seconds, qualifies the buyer and books the viewing — while the agent is out showing homes.
 - [Digital Marketing for Local Service Businesses: How Plumbers, Electricians and Cleaners Get Found — and Booked](https://rank-vai-creation.vercel.app/articles/digital-marketing-for-local-service-businesses-get-found-and-booked/): How plumbers, electricians and cleaners get found first when a neighbour searches — profile, reviews, a booking-ready website and local ads.
 - [Real Estate Chatbot vs Live Chat: Which Wins More Viewings for Agents?](https://rank-vai-creation.vercel.app/articles/real-estate-chatbot-vs-live-chat-which-wins-more-viewings/): Chatbot or live chat — which books more viewings for real estate agents? An honest side-by-side on speed, qualification and booking.
