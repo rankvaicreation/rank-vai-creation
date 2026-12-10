@@ -13,6 +13,10 @@
 - [AI Automation Training](https://rank-vai-creation.vercel.app/services/ai-automation-training/): Live AI automation classes in Bangla, taught by Sohel six days a week — real workflows explained node by node, the same systems we build for clients.
 - [Digital Marketing](https://rank-vai-creation.vercel.app/services/digital-marketing/): Google and Facebook ads plus the creative work behind them — video, graphics and content writing — from one team.
 
+## Blog
+
+- [Blog](https://rank-vai-creation.vercel.app/blog/): All 95 articles — AI automation, n8n workflows, chatbots, SEO and website growth.
+
 ## Articles
 
 - [Mobile App Development for Small Business: When an App Earns Its Keep — and When It Doesn't](https://rank-vai-creation.vercel.app/articles/mobile-app-development-for-small-business-when-an-app-earns-its-keep/): Does your small business need a mobile app? See when an app earns its keep, when a website is enough, and how to choose the right developer.
