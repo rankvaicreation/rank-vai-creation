@@ -4,14 +4,14 @@
 
 ## Services
 
-- n8n Workflow Automation
-- AI Chatbots & AI Agents
-- Facebook & WhatsApp Automation
-- SEO Services
-- Web Development (WordPress & Custom)
-- Software Development
-- AI Automation Training
-- Digital Marketing
+- [n8n Workflow Automation](https://rank-vai-creation.vercel.app/services/n8n-workflow-automation/): Custom n8n workflows that move data between your apps, chase invoices and remind clients — running the same way at midnight, weekends and holidays.
+- [AI Chatbots & AI Agents](https://rank-vai-creation.vercel.app/services/ai-chatbots-and-ai-agents/): A WhatsApp chatbot that answers customers in seconds, takes bookings and orders, and hands over to a human when it matters.
+- [Facebook & WhatsApp Automation](https://rank-vai-creation.vercel.app/services/facebook-whatsapp-automation/): Automatic replies, comment handling and lead capture on Facebook and WhatsApp — so no enquiry sits unanswered while your team is busy or asleep.
+- [SEO Services](https://rank-vai-creation.vercel.app/services/seo-services/): SEO services built on 10+ years of hands-on work: technical SEO, keyword-led content and automated weekly audits from our 16-node workflow.
+- [Web Development — WordPress & Custom](https://rank-vai-creation.vercel.app/services/web-development/): WordPress and WooCommerce when you need to move fast — or a fully custom site in JavaScript, Laravel, PHP or Python. Fast, clear on phones.
+- [Software Development](https://rank-vai-creation.vercel.app/services/software-development/): Custom software built around how your business runs — web apps and dashboards, instead of another spreadsheet passed around by hand.
+- [AI Automation Training](https://rank-vai-creation.vercel.app/services/ai-automation-training/): Live AI automation classes in Bangla, taught by Sohel six days a week — real workflows explained node by node, the same systems we build for clients.
+- [Digital Marketing](https://rank-vai-creation.vercel.app/services/digital-marketing/): Google and Facebook ads plus the creative work behind them — video, graphics and content writing — from one team.
 
 ## Articles
 
