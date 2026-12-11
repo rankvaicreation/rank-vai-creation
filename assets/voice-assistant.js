@@ -87,7 +87,7 @@
 
   var btn = document.createElement("button");
   btn.id = "rvc-va-btn";
-  btn.innerHTML = '<video id="rvc-va-face" src="/assets/assistant-avatar.mp4" poster="/assets/assistant-avatar.webp" muted loop playsinline preload="metadata" aria-label="Rank Vai Creation Agency Assistant" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #fff;flex:none;background:#fff"></video><span style="text-align:left;line-height:1.25"><span style="display:block;font-size:13px;font-weight:700">Rank Vai Creation Agency Assistant</span><span style="display:block;font-size:12px;font-weight:600;opacity:.92">&#128222; Talk for free</span></span>';
+  btn.innerHTML = '<video id="rvc-va-face" src="/assets/assistant-avatar.mp4" poster="/assets/assistant-avatar.webp" muted loop playsinline preload="metadata" aria-label="Rank Vai Creation Agency Assistant" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #fff;flex:none;background:#fff"></video><span style="text-align:left;line-height:1.25"><span style="display:block;font-size:13px;font-weight:700">Rank Vai Creation Agency Assistant</span><span style="display:block;font-size:12px;font-weight:600;opacity:.92"><span id="rvc-va-calllabel">&#128222; Talk for free</span></span></span>';
   btn.setAttribute("aria-label", "Call the voice assistant");
   document.body.appendChild(btn);
 
@@ -313,6 +313,8 @@
   function startCall(lang) {
     currentLang = lang;
     btn.classList.add("calling");
+    var cl = document.getElementById("rvc-va-calllabel");
+    if (cl) cl.textContent = "🔴 Live — tap to end call";
     setBubble("Connecting…");
     $("rvc-va-transcript").innerHTML = "";
     $("rvc-va-pages").innerHTML = "";
