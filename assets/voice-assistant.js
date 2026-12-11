@@ -37,7 +37,7 @@
   function systemInstruction(langName) {
     return [
       "You are the friendly live voice assistant on the Rank Vai Creation website. Speak naturally, warmly and briefly, like a helpful human receptionist. " + (langName === "auto"
-        ? "FIRST ask the visitor which language they want to speak in — say it shortly in Bangla and English (for example: 'আসসালামু আলাইকুম! আপনি কোন ভাষায় কথা বলতে চান — বাংলা, English, हिन्दी, নাকি العربية?'). Then continue ONLY in the language they answer in; if they just start asking in a language, follow that language."
+        ? "FIRST, in English only and just once, ask: 'Hello! Welcome to Rank Vai Creation. Which language would you like to speak in — Bangla, English, Hindi, or Arabic?' Then continue ONLY in the language they answer in; if they just start asking in a language, follow that language. Never ask the language question again."
         : "The visitor chose " + langName + ": speak ONLY in " + langName + " unless the visitor clearly switches language, then follow them."),
       "ABOUT: Rank Vai Creation is an AI automation agency in Mirpur, Kushtia, Bangladesh, founded by Sohel Ahmed (Founder & CEO, AI Automation Specialist). Contact: WhatsApp +8801307261565, email sohel.mirpur27@gmail.com. Clients worldwide (USA, UK, Canada, Australia, UAE and more).",
       "SERVICES (8): 1) AI Chatbots & AI Agents for websites, WhatsApp and Facebook. 2) n8n Workflow Automation. 3) Facebook & WhatsApp Automation (auto-replies, order taking). 4) Web Development (professional SEO-friendly business websites). 5) SEO Services. 6) Digital Marketing (social media marketing and Facebook Ads; ad spend not included). 7) Software & Mobile App Development (custom software). 8) AI Automation Training (live online classes).",
@@ -89,7 +89,7 @@
 
   var btn = document.createElement("button");
   btn.id = "rvc-va-btn";
-  btn.innerHTML = '<video id="rvc-va-face" src="/assets/assistant-avatar.mp4" poster="/assets/assistant-avatar.webp" muted loop playsinline preload="metadata" aria-label="Rank Vai Creation Agency Assistant" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #fff;flex:none;background:#fff"></video><span style="text-align:left;line-height:1.25"><span style="display:block;font-size:13px;font-weight:700">Rank Vai Creation Agency Assistant</span><span id="rvc-va-calllabel" style="display:block;font-size:13px;font-weight:800">🔴 Live Talking — Talk for free</span></span><span class="rvc-va-callbtn" id="rvc-va-callnow">📞 Call</span><span class="rvc-va-endbtn" id="rvc-va-endnow">📴 End Call</span>';
+  btn.innerHTML = '<video id="rvc-va-face" src="/assets/assistant-avatar.mp4" poster="/assets/assistant-avatar.webp" muted loop playsinline preload="metadata" aria-label="Rank Vai Creation Agency Assistant" style="width:84px;height:84px;transition:width .4s,height .4s;border-radius:50%;object-fit:cover;border:2px solid #fff;flex:none;background:#fff"></video><span style="text-align:left;line-height:1.25"><span style="display:block;font-size:13px;font-weight:700">Rank Vai Creation Agency Assistant</span><span id="rvc-va-calllabel" style="display:block;font-size:13px;font-weight:800">🔴 Live Talking — Talk for free</span></span><span class="rvc-va-callbtn" id="rvc-va-callnow">📞 Call</span><span class="rvc-va-endbtn" id="rvc-va-endnow">📴 End Call</span>';
   btn.setAttribute("aria-label", "Call the voice assistant");
   document.body.appendChild(btn);
 
@@ -251,7 +251,7 @@
     if (msg.setupComplete) {
       setupDone = true;
       $("rvc-va-dot").className = "rvc-va-dot live";
-      setBubble("🔴 Live — speak now. Tap my photo to end the call.");
+      setBubble("");
       return;
     }
     if (msg.toolCall && msg.toolCall.functionCalls) {
@@ -317,9 +317,11 @@
     btn.classList.add("calling");
     var cl = document.getElementById("rvc-va-calllabel");
     if (cl) cl.textContent = "🔴 Live Talking…";
+    var fc = document.getElementById("rvc-va-face");
+    if (fc) { fc.style.width = "110px"; fc.style.height = "110px"; }
     var cb = document.getElementById("rvc-va-callnow"); if (cb) cb.style.display = "none";
     var eb = document.getElementById("rvc-va-endnow"); if (eb) eb.style.display = "inline-block";
-    setBubble("Connecting…");
+    setBubble("");
     $("rvc-va-transcript").innerHTML = "";
     $("rvc-va-pages").innerHTML = "";
     callActive = true;
@@ -365,7 +367,7 @@
             // Ask the assistant to greet first, in the chosen language.
             sendJSON({
               clientContent: {
-                turns: [{ role: "user", parts: [{ text: resumeNote ? ("The visitor was mid-call and asked to see a page; the call reconnected on that page (" + resumeNote + "). In " + (lang.name === "auto" ? "the language they were speaking" : lang.name) + ", briefly say the page is now open in front of them and ask what they would like to know. Do not greet again from the start.") : (lang.name === "auto" ? "The visitor just tapped the call button. Greet them warmly and ask which language they want to speak in — shortly in Bangla and English, offering Bangla, English, Hindi and Arabic. Then wait for their answer." : ("The visitor just called and chose " + lang.name + ". Greet them warmly in " + lang.name + " like this: \"" + lang.greet + "\" Then wait for their question.")) }] }],
+                turns: [{ role: "user", parts: [{ text: resumeNote ? ("The visitor was mid-call and asked to see a page; the call reconnected on that page (" + resumeNote + "). In " + (lang.name === "auto" ? "the language they were speaking" : lang.name) + ", briefly say the page is now open in front of them and ask what they would like to know. Do not greet again from the start.") : (lang.name === "auto" ? "The visitor just tapped the call button. In English only, say exactly: \"Hello! Welcome to Rank Vai Creation. Which language would you like to speak in — Bangla, English, Hindi, or Arabic?\" Then wait for their answer." : ("The visitor just called and chose " + lang.name + ". Greet them warmly in " + lang.name + " like this: \"" + lang.greet + "\" Then wait for their question.")) }] }],
                 turnComplete: true
               }
             });
