@@ -137,7 +137,7 @@
   /* ---------- Call ---------- */
   var ws = null, micStream = null, micCtx = null, micNode = null, playCtx = null;
   var playAt = 0, sources = [], callActive = false, setupDone = false;
-  var aiLine = null, meLine = null;
+  var aiLine = null, meLine = null, currentLang = LANGS[0], resumeNote = null;
 
   function b64encode(buf) {
     var bytes = new Uint8Array(buf), s = "";
@@ -189,14 +189,18 @@
     a.textContent = "Open: " + p.label;
     pagesEl.innerHTML = "";
     pagesEl.appendChild(a);
-    // Same-page anchors scroll in place so the call is not dropped;
-    // other pages open in a new tab for the same reason.
+    // Same-page anchors scroll in place. Other internal pages navigate in
+    // the SAME tab (window.open from a websocket callback is popup-blocked)
+    // and the call auto-resumes on the new page via sessionStorage.
     if (p.url.indexOf("/#") === 0 && (location.pathname === "/" || location.pathname === "/index.html")) {
       var el = document.querySelector(p.url.slice(1));
       if (el) el.scrollIntoView({ behavior: "smooth" });
-    } else {
-      window.open(p.url, "_blank", "noopener");
+    } else if (p.url.indexOf("/") === 0) {
+      try { sessionStorage.setItem("rvc-va-resume", JSON.stringify({ lang: currentLang.code, page: p.label })); } catch (e) {}
+      a.textContent = "Opening: " + p.label + " …";
+      setTimeout(function () { location.href = p.url; }, 2200);
     }
+    // External links (WhatsApp) stay as the big button above for the visitor to tap.
     return p.label;
   }
 
@@ -210,7 +214,7 @@
     if (msg.toolCall && msg.toolCall.functionCalls) {
       var responses = msg.toolCall.functionCalls.map(function (fc) {
         var label = openPage((fc.args && fc.args.page) || "home");
-        return { id: fc.id, name: fc.name, response: { result: "Opened " + label + " for the visitor (new tab, call continues)." } };
+        return { id: fc.id, name: fc.name, response: { result: "Opening " + label + " for the visitor now; the page will appear in front of them and the call reconnects there automatically. Tell them it is opening." } };
       });
       sendJSON({ toolResponse: { functionResponses: responses } });
       return;
@@ -266,6 +270,7 @@
   }
 
   function startCall(lang) {
+    currentLang = lang;
     show("call");
     $("rvc-va-status").textContent = "Connecting…";
     $("rvc-va-transcript").innerHTML = "";
@@ -313,7 +318,7 @@
             // Ask the assistant to greet first, in the chosen language.
             sendJSON({
               clientContent: {
-                turns: [{ role: "user", parts: [{ text: "The visitor just called and chose " + lang.name + ". Greet them warmly in " + lang.name + " like this: \"" + lang.greet + "\" Then wait for their question." }] }],
+                turns: [{ role: "user", parts: [{ text: resumeNote ? ("The visitor was mid-call and asked to see a page; the call reconnected on that page (" + resumeNote + "). In " + lang.name + ", briefly say the page is now open in front of them and ask what they would like to know. Do not greet again from the start.") : ("The visitor just called and chose " + lang.name + ". Greet them warmly in " + lang.name + " like this: \"" + lang.greet + "\" Then wait for their question.") }] }],
                 turnComplete: true
               }
             });
@@ -364,6 +369,16 @@
     input.value = "";
     sendJSON({ clientContent: { turns: [{ role: "user", parts: [{ text: text }] }], turnComplete: true } });
   }
+  try {
+    var resume = JSON.parse(sessionStorage.getItem("rvc-va-resume") || "null");
+    if (resume) {
+      sessionStorage.removeItem("rvc-va-resume");
+      resumeNote = resume.page || "the page they asked for";
+      var rl = LANGS.filter(function (l) { return l.code === resume.lang; })[0] || LANGS[0];
+      panel.classList.add("open"); btn.style.display = "none";
+      startCall(rl);
+    }
+  } catch (e) {}
   $("rvc-va-send").onclick = sendText;
   $("rvc-va-text").addEventListener("keydown", function (e) { if (e.key === "Enter") sendText(); });
 })();
