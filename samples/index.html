@@ -48,6 +48,16 @@ main{padding:36px 0 8px}.chip{display:inline-block;background:var(--violet-soft)
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}footer a{color:var(--muted)}
 .cat{grid-column:1/-1;font-family:Sora,system-ui,sans-serif;font-size:22px;font-weight:700;margin:22px 0 0}.cat span{color:var(--muted);font-size:14px;font-weight:400}.cat-first{margin-top:0}
 .sample-card[hidden]{display:none}
+.finder{margin:0 0 28px}
+#agent-search{width:100%;padding:13px 18px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:16px;outline:none}
+#agent-search:focus{border-color:var(--violet);box-shadow:0 0 0 3px var(--violet-soft)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.flt{border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;font-size:13.5px;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer}
+.flt:hover{background:var(--violet-soft)}
+.flt.active{background:var(--violet);border-color:var(--violet);color:#fff}
+.found{margin:14px 0 0;color:var(--muted);font-size:14.5px}
+.found b{color:var(--violet-deep)}
+.found button{background:none;border:none;color:var(--violet);font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;text-decoration:underline;padding:0}
 .pager{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:6px 0 36px}
 .pg-label{width:100%;text-align:center;color:var(--muted);font-size:14px;margin-bottom:2px}
 .pg-btn{min-width:40px;height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
@@ -65,6 +75,11 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
 <h1>Sample AI Agents</h1>
 <p class="lede">See what I can build for your business — sample projects I customize for clients.</p>
 <p class="honest">Demo videos created by Rank Vai Creation.</p>
+<div class="finder">
+<input id="agent-search" type="search" placeholder="Search AI agents - try 'chatbot', 'SEO', 'voice', 'RAG'..." aria-label="Search AI agents">
+<div class="filters" id="cat-filters" role="group" aria-label="Filter by category"></div>
+<p class="found" id="found-line" hidden></p>
+</div>
 <div class="sample-grid">
 <h2 class="cat cat-first">Starter AI Agents <span>— 17 samples</span></h2>
 <div class="sample-card" data-page="1"><div class="sample-icon">🎧</div><h2>AI Blog to Podcast Agent</h2><video controls playsinline preload="metadata" style="display:block;width:230px;max-width:65%;margin:0 auto 14px;border-radius:12px" src="/samples/videos/ai-blog-to-podcast-agent.mp4"></video><p style="text-align:center;font-size:13px;color:var(--muted);margin:-6px 0 10px">▶ Watch demo — 28 seconds</p><p>Paste in a blog post link and get a ready-to-listen podcast episode back — the agent reads the post, writes a short spoken summary, and turns it into audio.</p><p class="fits"><b>Best for:</b> bloggers, podcasters.</p><a class="btn" href="/?service=AI%20Blog%20to%20Podcast%20Agent#request-free-service">Get this for your business →</a></div>
@@ -238,6 +253,12 @@ var total=24, cur=1;
 var label=document.getElementById('pg-label');
 var prev=document.getElementById('pg-prev'), next=document.getElementById('pg-next');
 var nums=Array.prototype.slice.call(document.querySelectorAll('.pg-num'));
+var pager=document.querySelector('.pager');
+var search=document.getElementById('agent-search');
+var found=document.getElementById('found-line');
+var filters=document.getElementById('cat-filters');
+var activeCat='all';
+function catName(h){var t='';for(var i=0;i<h.childNodes.length;i++){if(h.childNodes[i].nodeType===3){t+=h.childNodes[i].textContent;}}return t.replace(/—/g,'-').replace(/\s+/g,' ').trim();}
 function catCards(h){var out=[],el=h.nextElementSibling;while(el&&!(el.classList&&el.classList.contains('cat'))){if(el.classList&&el.classList.contains('sample-card'))out.push(el);el=el.nextElementSibling;}return out;}
 function show(n){
   cur=Math.max(1,Math.min(total,n));
@@ -251,6 +272,41 @@ function go(n){show(n);grid.scrollIntoView({behavior:'smooth',block:'start'});}
 prev.addEventListener('click',function(){go(cur-1);});
 next.addEventListener('click',function(){go(cur+1);});
 nums.forEach(function(b){b.addEventListener('click',function(){go(+b.getAttribute('data-page'));});});
+var SHORT={'Starter AI Agents':'Starter','Advanced AI Agents - Single Agents':'Single Agents','Advanced AI Agents - Multi-Agent Apps':'Multi-Agent Apps','Advanced AI Agents - Agent Teams':'Agent Teams','Autonomous Game-Playing Agents':'Game-Playing','Advanced LLM Apps':'LLM Apps','Voice AI Agents':'Voice','MCP AI Agents':'MCP','RAG Tutorials':'RAG','Agent Skills':'Agent Skills','Always-on Agents':'Always-on','Generative UI Agents':'Generative UI','AI Agent Framework Crash Courses':'Crash Courses','Plugins':'Plugins'};
+cats.forEach(function(h){var n=catName(h);catCards(h).forEach(function(c){c.setAttribute('data-cat',n);});});
+function mkBtn(label,cat,count){var b=document.createElement('button');b.type='button';b.className='flt'+(cat===activeCat?' active':'');b.setAttribute('data-cat',cat);b.textContent=label+' ('+count+')';b.addEventListener('click',function(){activeCat=cat;Array.prototype.forEach.call(filters.querySelectorAll('.flt'),function(x){x.classList.toggle('active',x===b);});apply();});filters.appendChild(b);}
+mkBtn('All','all',cards.length);
+cats.forEach(function(h){var n=catName(h);mkBtn(SHORT[n]||n,n,catCards(h).length);});
+function isFiltering(){return search.value.trim()!==''||activeCat!=='all';}
+function clearAll(){search.value='';activeCat='all';Array.prototype.forEach.call(filters.querySelectorAll('.flt'),function(x){x.classList.toggle('active',x.getAttribute('data-cat')==='all');});apply();search.focus();}
+function apply(){
+  var q=search.value.trim().toLowerCase();
+  var n=0;
+  cards.forEach(function(c){
+    var hay=(c.textContent+' '+(c.getAttribute('data-cat')||'')).toLowerCase();
+    var ok=true;
+    if(q&&hay.indexOf(q)===-1)ok=false;
+    if(activeCat!=='all'&&c.getAttribute('data-cat')!==activeCat)ok=false;
+    c.hidden=!ok;
+    if(ok)n++;
+  });
+  cats.forEach(function(h){h.hidden=!catCards(h).some(function(c){return !c.hidden;});});
+  if(isFiltering()){
+    pager.style.display='none';
+    found.hidden=false;
+    found.innerHTML=n>0?('Found <b>'+n+'</b> agent'+(n===1?'':'s')+'. '):'No agents match that search. ';
+    var cb=document.createElement('button');
+    cb.type='button';cb.textContent='Clear search & filters';
+    cb.addEventListener('click',clearAll);
+    found.appendChild(cb);
+  }else{
+    pager.style.display='';
+    found.hidden=true;
+    found.innerHTML='';
+    show(cur);
+  }
+}
+search.addEventListener('input',apply);
 show(1);
 })();
 </script>
