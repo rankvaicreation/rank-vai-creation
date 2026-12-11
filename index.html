@@ -325,6 +325,26 @@ nav.main a.btn-head:hover{background:var(--grad);color:#fff;transform:translateY
 @media (max-width:980px){.stats{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
 
+/* sample agents highlight */
+.samples-hl{padding:56px 0 8px}
+.samples-panel{position:relative;overflow:hidden;background:linear-gradient(115deg,var(--violet-deep) 0%,var(--violet) 55%,#9333EA 100%);border-radius:var(--r-lg);color:#fff;padding:clamp(30px,5vw,54px);box-shadow:var(--lift);display:grid;grid-template-columns:1.35fr .65fr;gap:26px 44px;align-items:center}
+.samples-panel::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;top:-210px;right:-110px;background:radial-gradient(circle,rgba(240,171,252,.55) 0%,rgba(240,171,252,0) 68%);pointer-events:none}
+.samples-panel>*{position:relative;z-index:1}
+.samples-panel .kicker{background:rgba(255,255,255,.16);color:#fff}
+.samples-panel h2{font-size:clamp(29px,4.2vw,43px);font-weight:800;margin-bottom:14px}
+.samples-panel h2 .it{font-size:1.06em;color:#F0ABFC}
+.samples-panel p{margin:0 0 18px;color:rgba(255,255,255,.88);font-size:17px;max-width:38em}
+.samples-panel p b{color:#fff}
+.samples-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 24px;padding:0}
+.samples-chips li{list-style:none;font-size:13px;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;padding:6px 13px;border-radius:999px}
+.samples-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.samples-ctas .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.samples-ctas .btn-ghost:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.1)}
+.samples-big{text-align:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:var(--r-md);padding:30px 18px}
+.samples-big b{display:block;font-family:"Sora","Sora Fallback",sans-serif;font-weight:800;font-size:clamp(58px,8vw,88px);line-height:1;letter-spacing:-.02em}
+.samples-big span{display:block;margin-top:10px;font-size:14.5px;font-weight:700;color:rgba(255,255,255,.9);line-height:1.5}
+@media (max-width:860px){.samples-panel{grid-template-columns:1fr}.samples-big{order:-1;padding:22px 16px}}
+
 /* services */
 .svc-list{border-top:1px solid var(--line)}
 .svc-row{display:grid;grid-template-columns:76px 1fr auto;gap:8px 26px;align-items:center;padding:30px 14px;border-bottom:1px solid var(--line);border-radius:14px;transition:background .2s ease,padding .2s ease}
@@ -771,6 +791,34 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
       <div class="stat"><b>194</b><span>Live backlinks earned</span></div>
       <div class="stat"><b>98</b><span>Articles published on our blog</span></div>
       <div class="stat"><b>6</b><span>Days a week Sohel teaches live AI automation classes</span></div>
+    </div>
+  </div>
+
+  <!-- SAMPLE AI AGENTS HIGHLIGHT -->
+  <div class="wrap samples-hl">
+    <div class="samples-panel">
+      <div>
+        <span class="kicker">Sample AI Agents</span>
+        <h2>See <span class="it">142 sample AI agents</span> before you buy</h2>
+        <p>Every sample comes with a short <b>English demo video</b>, so you can watch what each agent does instead of guessing. These are <b>sample demos</b> — pick the one closest to your need and we customise it for your business. We offer all these AI agent services — and if you need something else, tell us what you want. We will build it for you, just the way you want it.</p>
+        <ul class="samples-chips">
+          <li>Chatbots &amp; customer support</li>
+          <li>Voice AI agents</li>
+          <li>RAG &amp; document search</li>
+          <li>Multi-agent apps &amp; agent teams</li>
+          <li>MCP agents</li>
+          <li>Always-on agents</li>
+          <li>Generative UI</li>
+        </ul>
+        <div class="samples-ctas">
+          <a class="btn btn-white" href="/samples/">See all 142 sample agents <span class="arr">→</span></a>
+          <a class="btn btn-ghost" href="/samples/">Watch the demos</a>
+        </div>
+      </div>
+      <div class="samples-big" aria-label="142 sample AI agents with demo videos">
+        <b>142</b>
+        <span>sample AI agents<br />each with an English demo video</span>
+      </div>
     </div>
   </div>
 
