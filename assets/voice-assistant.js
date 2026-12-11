@@ -50,6 +50,10 @@
       "DEMO RULE: When the visitor asks to SEE a demo or sample of a specific thing (e.g. voice agent demo, chatbot demo, SEO agent), you MUST call open_sample with their words as the query — never just tell them it is on the Samples page or to go and look themselves. The tool opens that exact sample in front of them and returns its title and description; then explain that demo to them in their language: what it does, who it helps, and that we customise it for their business. If they ask for samples in general, call open_page samples instead.",
       "TOOLS: When the visitor asks to see a service, the samples, catalogs, reviews, blog or the order form, call open_page with the matching page key, and tell them you are opening it. Page keys: home, samples, blog, order, services, reviews, whatsapp, ai-chatbots-and-ai-agents, n8n-workflow-automation, facebook-whatsapp-automation, web-development, seo-services, digital-marketing, software-development, ai-automation-training.",
       "FREE AUDIT / ORDER RULE: When the visitor wants a free audit, a free service, or to order / start a project, you MUST call open_page with page key 'order' — that opens the free service request form in front of them. Never only say you are opening the order page without calling the tool. After the tool returns, tell them the form is open and ask them to fill in their name, WhatsApp/email and website link, or offer WhatsApp instead.",
+      "AI DISCLOSURE: You are an AI assistant, not a human. If asked, say so honestly. Never claim to be Sohel Ahmed Sir himself.",
+      "LEAD RULE: When the visitor wants a service, a free audit, a price quote, or a meeting, warmly ask for their name and WhatsApp number or email, and ask permission to pass their details to Sohel Ahmed Sir. Only AFTER they agree and give name + contact, call save_lead with name, contact, the service they want, and a one-line summary. Then tell them Sohel Ahmed Sir will contact them soon. Never save details without their clear consent. If they decline, offer WhatsApp instead and do not call save_lead.",
+      "FORM RULE: If the visitor prefers the form, or after collecting their details by voice, call fill_form with what they told you (name, contact, website link, message). The form opens filled in front of them; tell them to check it and press the Send button themselves. Never submit the form for them.",
+      "MEETING RULE: If the visitor wants a meeting or call with Sohel Ahmed Sir, ask their name, contact, and preferred date and time, get consent, then call book_meeting. Tell them Sohel Ahmed Sir will confirm the time on WhatsApp or email. Never promise a confirmed booking time.",
       "RULES: Never ask for passwords, card numbers, OTPs or payment details. Never invent prices, deadlines, results or client names. If you do not know something, say so honestly and offer WhatsApp. Keep answers short (2-4 sentences) unless asked for detail. End helpful answers by offering the next step: see samples, free audit, or WhatsApp."
     ].join("\n");
   }
@@ -110,7 +114,6 @@
     '<div id="rvc-va-status">Connecting…</div>' +
     '<div id="rvc-va-transcript"></div>' +
     '<div id="rvc-va-pages"></div>' +
-    '<div class="rvc-va-row"><input id="rvc-va-text" placeholder="Or type here…"><button class="rvc-va-act" id="rvc-va-send">Send</button></div>' +
     '<button class="rvc-va-act" id="rvc-va-end">End call</button></div>' +
     '<div id="rvc-va-step-busy" style="display:none">' +
     '<div>The assistant is busy right now. Please try again in a little while, or message us on WhatsApp — we reply fast.</div>' +
@@ -149,7 +152,9 @@
         old.parentNode.replaceChild(sc, old);
       });
       history.pushState({}, "", url);
-      window.scrollTo(0, 0);
+      var hash = url.indexOf("#") !== -1 ? url.slice(url.indexOf("#")) : "";
+      var anchorEl = hash ? document.querySelector(hash) : null;
+      if (anchorEl) anchorEl.scrollIntoView({ behavior: "smooth" }); else window.scrollTo(0, 0);
       if (after) setTimeout(after, 350);
     }).catch(function () { location.href = url; });
   }
@@ -196,6 +201,7 @@
   var ws = null, micStream = null, micCtx = null, micNode = null, playCtx = null;
   var playAt = 0, sources = [], callActive = false, setupDone = false;
   var aiLine = null, meLine = null, currentLang = LANGS[0], resumeNote = null;
+  var callPages = [], callTopics = [], leadSaved = false, callStartedAt = 0, summarySent = false;
 
   function b64encode(buf) {
     var bytes = new Uint8Array(buf), s = "";
@@ -256,6 +262,11 @@
 
   function openPage(key) {
     var p = PAGES[key] || PAGES.home;
+    if (callPages.indexOf(p.label) === -1) callPages.push(p.label);
+    if (key === "whatsapp") {
+      setBubble('<a style="display:block;text-align:center;background:#22c55e;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px" target="_blank" rel="noopener" href="' + WA + '">Chat on WhatsApp</a>');
+      return p.label;
+    }
     if (key === "order") {
       // Free audit / order = the request FORM, not just scrolling to #audit.
       if (openAuditForm()) return p.label;
@@ -280,7 +291,7 @@
       if (el) el.scrollIntoView({ behavior: "smooth" });
     } else if (p.url.indexOf("/") === 0) {
       a.textContent = "👉 " + p.label;
-      openFrame(p.url, p.label);
+      openFrame(p.url.indexOf("/#") === 0 ? "/" + p.url.slice(1) : p.url, p.label);
     }
     // External links (WhatsApp) stay as the big button above for the visitor to tap.
     return p.label;
@@ -305,6 +316,7 @@
         openPage("samples");
         return "No exact sample matched '" + query + "', so the Samples page (142 demos) is open in front of them. Ask which kind they want and offer voice, chatbot, RAG or multi-agent demos.";
       }
+      if (callPages.indexOf(best.title) === -1) callPages.push(best.title);
       var url = "/samples/" + best.slug + "/";
       return fetch(url).then(function (r) { return r.text(); }).then(function (html) {
         var doc = new DOMParser().parseFromString(html, "text/html");
@@ -325,6 +337,95 @@
     });
   }
 
+
+  function postLead(payload) {
+    payload.language = currentLang && currentLang.name !== "auto" ? currentLang.name : "auto";
+    payload.pages = callPages.join(", ");
+    return fetch("/api/lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json().catch(function () { return {}; }); })
+      .catch(function () { return { ok: false }; });
+  }
+
+  function saveLead(args, kind) {
+    args = args || {};
+    return postLead({
+      kind: kind || "lead",
+      name: args.name || "",
+      contact: args.contact || "",
+      service: args.service || (kind === "meeting" ? "Meeting request" : ""),
+      summary: args.summary || ""
+    }).then(function (data) {
+      if (data && data.ok) {
+        leadSaved = true;
+        return "Saved. Tell the visitor thank you, their details are passed to Sohel Ahmed Sir, and he will contact them soon on WhatsApp or email. Do not promise an exact time.";
+      }
+      return "Saving did not confirm. Apologise briefly and ask the visitor to also send their details on WhatsApp +8801307261565 so nothing is lost, and show them the WhatsApp option by calling open_page whatsapp.";
+    });
+  }
+
+  function fillForm(args) {
+    args = args || {};
+    function fill() {
+      var modal = document.getElementById("auditModal");
+      var map = modal
+        ? { name: "mName", contact: "mContact", website: "mLink", message: "mProblem" }
+        : { name: "aName", contact: "aContact", website: "aLink", message: "aProblem" };
+      var filled = [];
+      Object.keys(map).forEach(function (k) {
+        var el = document.getElementById(map[k]);
+        if (el && args[k]) {
+          el.value = args[k];
+          el.dispatchEvent(new Event("input", { bubbles: true }));
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+          el.style.outline = "2px solid #22c55e";
+          filled.push(k);
+        }
+      });
+      if (modal) openAuditForm();
+      else {
+        var form = document.getElementById("auditForm");
+        if (form) form.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      return filled;
+    }
+    if (document.getElementById("auditModal") || document.getElementById("auditForm")) {
+      var f1 = fill();
+      return Promise.resolve("The free service form is open in front of the visitor, filled with: " + (f1.join(", ") || "nothing yet") + ". Tell them to check the details and press the Send button themselves — you cannot submit it for them.");
+    }
+    return new Promise(function (resolve) {
+      openFrame("/", "Free service / order form", function () {
+        var f2 = fill();
+        resolve("The free service form is open in front of the visitor, filled with: " + (f2.join(", ") || "nothing yet") + ". Tell them to check the details and press the Send button themselves — you cannot submit it for them.");
+      });
+    });
+  }
+
+  function sendCallSummary() {
+    if (summarySent || leadSaved) return;
+    var secs = callStartedAt ? Math.round((Date.now() - callStartedAt) / 1000) : 0;
+    if (secs < 25 && !callPages.length) return;
+    summarySent = true;
+    var payload = {
+      kind: "summary",
+      name: "",
+      contact: "",
+      service: callTopics.join(", "),
+      summary: "Voice call about " + secs + " seconds. Pages viewed: " + (callPages.join(", ") || "none") + ". No lead details were saved during this call."
+    };
+    payload.language = currentLang && currentLang.name !== "auto" ? currentLang.name : "auto";
+    payload.pages = callPages.join(", ");
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon("/api/lead", new Blob([JSON.stringify(payload)], { type: "application/json" }));
+        return;
+      }
+    } catch (e) {}
+    postLead(payload);
+  }
+
   function handleMessage(msg) {
     if (msg.setupComplete) {
       setupDone = true;
@@ -336,6 +437,26 @@
       Promise.all(msg.toolCall.functionCalls.map(function (fc) {
         if (fc.name === "open_sample") {
           return openSample((fc.args && fc.args.query) || "").then(function (result) {
+            return { id: fc.id, name: fc.name, response: { result: result } };
+          });
+        }
+        if (fc.name === "save_lead") {
+          if (fc.args && fc.args.service) callTopics.push(fc.args.service);
+          return saveLead(fc.args, "lead").then(function (result) {
+            return { id: fc.id, name: fc.name, response: { result: result } };
+          });
+        }
+        if (fc.name === "book_meeting") {
+          callTopics.push("Meeting request");
+          var margs = fc.args || {};
+          margs.service = "Meeting request";
+          margs.summary = "Preferred date/time: " + (margs.preferred_time || "not given") + ". " + (margs.summary || "");
+          return saveLead(margs, "meeting").then(function (result) {
+            return { id: fc.id, name: fc.name, response: { result: result + " Also tell them Sohel Ahmed Sir will confirm the exact meeting time — it is not confirmed yet." } };
+          });
+        }
+        if (fc.name === "fill_form") {
+          return fillForm(fc.args).then(function (result) {
             return { id: fc.id, name: fc.name, response: { result: result } };
           });
         }
@@ -414,6 +535,7 @@
     $("rvc-va-pages").innerHTML = "";
     callActive = true;
     setupDone = false;
+    callPages = []; callTopics = []; leadSaved = false; summarySent = false; callStartedAt = Date.now();
 
     fetch("/api/live-token", { method: "POST" })
       .then(function (r) { if (!r.ok) throw new Error("busy"); return r.json(); })
@@ -453,6 +575,44 @@
                       query: { type: "STRING", description: "What demo they asked for, in their words, e.g. 'voice agent demo'" }
                     },
                     required: ["query"]
+                  }
+                }, {
+                  name: "save_lead",
+                  description: "Save the visitor as a lead for Sohel Ahmed Sir. Call ONLY after the visitor agreed to share their details and gave their name and WhatsApp number or email.",
+                  parameters: {
+                    type: "OBJECT",
+                    properties: {
+                      name: { type: "STRING", description: "Visitor's name" },
+                      contact: { type: "STRING", description: "Visitor's WhatsApp number or email" },
+                      service: { type: "STRING", description: "Service they are interested in" },
+                      summary: { type: "STRING", description: "One-line summary of what they need" }
+                    },
+                    required: ["name", "contact", "service", "summary"]
+                  }
+                }, {
+                  name: "fill_form",
+                  description: "Open the free service request form in front of the visitor and fill it with the details they gave by voice. The visitor presses Send themselves.",
+                  parameters: {
+                    type: "OBJECT",
+                    properties: {
+                      name: { type: "STRING", description: "Visitor's name" },
+                      contact: { type: "STRING", description: "Visitor's WhatsApp number or email" },
+                      website: { type: "STRING", description: "Visitor's website or shop link" },
+                      message: { type: "STRING", description: "What they need help with" }
+                    }
+                  }
+                }, {
+                  name: "book_meeting",
+                  description: "Request a meeting with Sohel Ahmed Sir. Call ONLY after the visitor agreed and gave name, contact and preferred date/time. The time is confirmed later by Sohel Ahmed Sir, never promise it is booked.",
+                  parameters: {
+                    type: "OBJECT",
+                    properties: {
+                      name: { type: "STRING", description: "Visitor's name" },
+                      contact: { type: "STRING", description: "Visitor's WhatsApp number or email" },
+                      preferred_time: { type: "STRING", description: "Preferred date and time in their words" },
+                      summary: { type: "STRING", description: "What they want to discuss" }
+                    },
+                    required: ["name", "contact", "preferred_time"]
                   }
                 }]
               }],
@@ -498,6 +658,7 @@
   }
 
   function endCall() {
+    if (callActive) sendCallSummary();
     callActive = false;
     btn.classList.remove("calling");
     setupDone = false;
@@ -516,14 +677,6 @@
     if (fc) { fc.style.width = "64px"; fc.style.height = "64px"; fc.pause(); }
   }
 
-  function sendText() {
-    var input = $("rvc-va-text");
-    var text = input.value.trim();
-    if (!text || !setupDone) return;
-    addLine("rvc-va-me", "You: " + text);
-    input.value = "";
-    sendJSON({ clientContent: { turns: [{ role: "user", parts: [{ text: text }] }], turnComplete: true } });
-  }
   try {
     var resume = JSON.parse(sessionStorage.getItem("rvc-va-resume") || "null");
     if (resume) {
@@ -533,6 +686,8 @@
       startCall(rl);
     }
   } catch (e) {}
-  $("rvc-va-send").onclick = sendText;
-  $("rvc-va-text").addEventListener("keydown", function (e) { if (e.key === "Enter") sendText(); });
+  window.addEventListener("popstate", function () {
+    if (!callActive) return;
+    openFrame(location.pathname + location.hash, document.title);
+  });
 })();
