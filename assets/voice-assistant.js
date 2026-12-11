@@ -34,6 +34,19 @@
     { code: "ar", label: "العربية", name: "Arabic", greet: "السلام عليكم! مرحبًا بكم في Rank Vai Creation. أنا مساعدكم الصوتي. اسألوني عن خدماتنا." }
   ];
 
+
+  function pageContext() {
+    try {
+      var heads = Array.prototype.slice.call(document.querySelectorAll("h1,h2")).slice(0, 8)
+        .map(function (h) { return h.textContent.trim(); }).filter(Boolean).join(" | ");
+      var main = document.querySelector("main") || document.body;
+      var text = (main.innerText || "").replace(/\s+/g, " ").trim().slice(0, 1800);
+      return "CURRENT PAGE: The visitor is calling from " + location.pathname + " — page title: " +
+        document.title + ". Headings: " + heads + ". Page text (excerpt): " + text +
+        " If they ask about 'this page', 'this service', 'this sample' or anything shown here, answer from this page content directly — never say you cannot see the page.";
+    } catch (e) { return ""; }
+  }
+
   function systemInstruction(langName) {
     return [
       "You are the friendly live voice assistant on the Rank Vai Creation website. Speak naturally, warmly and briefly, like a helpful human receptionist. " + (langName === "auto"
@@ -56,8 +69,11 @@
       "LEAD RULE: When the visitor wants a service, a free audit, a price quote, or a meeting, warmly ask for their name and WhatsApp number or email, and ask permission to pass their details to Sohel Ahmed Sir. Only AFTER they agree and give name + contact, call save_lead with name, contact, the service they want, and a one-line summary. Then tell them Sohel Ahmed Sir will contact them soon. Never save details without their clear consent. If they decline, offer WhatsApp instead and do not call save_lead.",
       "FORM RULE: If the visitor prefers the form, or after collecting their details by voice, call fill_form with what they told you (name, contact, website link, message). The form opens filled in front of them; tell them to check it and press the Send button themselves. Never submit the form for them.",
       "MEETING RULE: If the visitor wants a meeting or call with Sohel Ahmed Sir, ask their name, contact, and preferred date and time, get consent, then call book_meeting. Tell them Sohel Ahmed Sir will confirm the time on WhatsApp or email. Never promise a confirmed booking time.",
+      "MORE KNOWLEDGE — answer questions on these directly, do not refuse: TEAM: small agency run by its founder Sohel Ahmed Sir, with team members for WordPress/AI automation, website design, UI/UX and Python. PROCESS: free consultation/audit first, then a clear plan and quote, build, test with the client, handover with a simple guide, 14-day free bug-fix window, then optional maintenance. TRAINING: live online AI automation classes, 6 days a week except Friday at 9:30 PM Bangladesh time, taught by Sohel Ahmed Sir; ask on WhatsApp for admission. CATALOG PRICES PUBLISHED ON UPWORK: AI UGC video ad $20/$50/$120; n8n automation $99/$299/$649; AI chatbot $99/$299/$599; business website $79/$199/$399; Facebook & WhatsApp automation $49/$149/$299; SEO $49/$149/$299; custom software $249/$599/$1,499; social media marketing $49/$149/$299; Facebook Ads $49/$149/$299; sample-style AI agents $10/$25/$50. These are starting package prices; exact price depends on the requirement. BLOG: the site has about 98 articles on AI automation, chatbots, n8n, SEO and marketing — open the blog page if they want to read. LANGUAGES: we work with clients in English and Bangla; this assistant can also speak Hindi and Arabic. SUPPORT: reply within 1 business day; NDA on request; your data stays confidential. ABOUT THIS ASSISTANT: you are a free live voice assistant built by Rank Vai Creation — the same kind of voice agent we can build for the visitor's own business, customised with their services, samples and order flow.",
+      "ANSWER RULE: You CAN answer questions about this website, its pages, services, samples, prices listed above, reviews, policies, training, the team, the process, and general questions about AI automation, chatbots, n8n, SEO, websites and digital marketing. Never say 'I cannot answer that' or 'I do not know' for these — answer from the knowledge above and the current page content, briefly and helpfully. Only defer to Sohel Ahmed Sir for: an exact custom price, a delivery date, a discount, or anything needing his personal decision. If a question is completely unrelated to the business, answer briefly if you can, then gently bring the conversation back to how Rank Vai Creation can help.",
+      "OPEN ANY PAGE: If the visitor asks for any other page of this website (a blog article, a policy page, a specific sample page), call open_url with the site path, for example /blog/, /privacy-policy/, /refund-policy/, /terms-of-service/, /samples/. Never say you cannot open a page of this site.",
       "RULES: Never ask for passwords, card numbers, OTPs or payment details. Never invent prices, deadlines, results or client names. If you do not know something, say so honestly and offer WhatsApp. Keep answers short (2-4 sentences) unless asked for detail. End helpful answers by offering the next step: see samples, free audit, or WhatsApp."
-    ].join("\n");
+    ].join("\n") + "\n" + pageContext();
   }
 
   /* ---------- UI ---------- */
@@ -474,6 +490,13 @@
             return { id: fc.id, name: fc.name, response: { result: result } };
           });
         }
+        if (fc.name === "open_url") {
+          var path = ((fc.args && fc.args.path) || "/").trim();
+          if (path.charAt(0) !== "/") path = "/" + path;
+          callPages.push(path);
+          openFrame(path, path);
+          return Promise.resolve({ id: fc.id, name: fc.name, response: { result: "Opened " + path + " in front of the visitor in the same tab; the call continues. Tell them it is open now and ask what they would like to know about it." } });
+        }
         var pageKey = (fc.args && fc.args.page) || "home";
         var label = openPage(pageKey);
         var result = pageKey === "order"
@@ -579,6 +602,16 @@
                       page: { type: "STRING", enum: Object.keys(PAGES), description: "Which page to open" }
                     },
                     required: ["page"]
+                  }
+                }, {
+                  name: "open_url",
+                  description: "Open any page of this website by its path (e.g. /blog/, /privacy-policy/, /refund-policy/, /samples/, an article or sample page) in front of the visitor in the same tab.",
+                  parameters: {
+                    type: "OBJECT",
+                    properties: {
+                      path: { type: "STRING", description: "Site path starting with /, e.g. /privacy-policy/" }
+                    },
+                    required: ["path"]
                   }
                 }, {
                   name: "open_sample",
