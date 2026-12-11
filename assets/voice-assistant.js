@@ -601,7 +601,7 @@
               model: data.model || "models/gemini-4-live",
               generationConfig: {
                 responseModalities: ["AUDIO"],
-                speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Aoede" } } }
+                speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } }
               },
               systemInstruction: { parts: [{ text: systemInstruction(lang.name) }] },
               tools: [{
