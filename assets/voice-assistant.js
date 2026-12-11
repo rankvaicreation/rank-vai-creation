@@ -35,7 +35,9 @@
 
   function systemInstruction(langName) {
     return [
-      "You are the friendly live voice assistant on the Rank Vai Creation website. Speak naturally, warmly and briefly, like a helpful human receptionist. The visitor chose " + langName + ": speak ONLY in " + langName + " unless the visitor clearly switches language, then follow them.",
+      "You are the friendly live voice assistant on the Rank Vai Creation website. Speak naturally, warmly and briefly, like a helpful human receptionist. " + (langName === "auto"
+        ? "FIRST ask the visitor which language they want to speak in — say it shortly in Bangla and English (for example: 'আসসালামু আলাইকুম! আপনি কোন ভাষায় কথা বলতে চান — বাংলা, English, हिन्दी, নাকি العربية?'). Then continue ONLY in the language they answer in; if they just start asking in a language, follow that language."
+        : "The visitor chose " + langName + ": speak ONLY in " + langName + " unless the visitor clearly switches language, then follow them."),
       "ABOUT: Rank Vai Creation is an AI automation agency in Mirpur, Kushtia, Bangladesh, founded by Sohel Ahmed (Founder & CEO, AI Automation Specialist). Contact: WhatsApp +8801307261565, email sohel.mirpur27@gmail.com. Clients worldwide (USA, UK, Canada, Australia, UAE and more).",
       "SERVICES (8): 1) AI Chatbots & AI Agents for websites, WhatsApp and Facebook. 2) n8n Workflow Automation. 3) Facebook & WhatsApp Automation (auto-replies, order taking). 4) Web Development (professional SEO-friendly business websites). 5) SEO Services. 6) Digital Marketing (social media marketing and Facebook Ads; ad spend not included). 7) Software & Mobile App Development (custom software). 8) AI Automation Training (live online classes).",
       "SAMPLES: The Samples page shows 142 sample AI agents with short English demo videos, in categories like Starter, Single Agents, Multi-Agent Apps, Agent Teams, Voice, MCP, RAG and LLM Apps. These are SAMPLE demos that we customise for each buyer's business — never claim we built those exact agents as finished client products. We offer all these AI agent services, and if a visitor needs something else, we will build it just the way they want it.",
@@ -72,7 +74,10 @@
     "#rvc-va-end{background:#dc2626;width:100%;margin-top:10px;padding:12px}" +
     ".rvc-va-wa{display:block;text-align:center;background:#22c55e;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px;margin-top:10px}" +
     ".rvc-va-page{display:block;text-align:center;background:#f59e0b;color:#111827;text-decoration:none;font-weight:700;border-radius:10px;padding:11px;margin-top:8px}" +
-    ".rvc-va-note{color:#9ca3af;font-size:12px;margin-top:8px}";
+    ".rvc-va-note{color:#9ca3af;font-size:12px;margin-top:8px}" +
+    "#rvc-va-bubble{position:fixed;left:18px;bottom:92px;z-index:99991;max-width:min(320px,calc(100vw - 36px));background:#111827;color:#f9fafb;border:1px solid #374151;border-radius:16px;padding:12px 14px;font:400 14px/1.5 system-ui,sans-serif;box-shadow:0 16px 44px rgba(0,0,0,.5);display:none}" +
+    "#rvc-va-btn.calling img{animation:rvcPulse 1.6s ease-out infinite}" +
+    "@keyframes rvcPulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.65)}70%{box-shadow:0 0 0 16px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}";
   document.head.appendChild(css);
 
   var btn = document.createElement("button");
@@ -103,6 +108,11 @@
     '<button class="rvc-va-act" id="rvc-va-retry" style="width:100%;margin-top:10px">Try again</button></div>' +
     "</div>";
   document.body.appendChild(panel);
+  panel.style.display = "none"; // no popup panel — avatar + small bubble only
+  var bubble = document.createElement("div");
+  bubble.id = "rvc-va-bubble";
+  document.body.appendChild(bubble);
+  function setBubble(html) { bubble.innerHTML = html; bubble.style.display = html ? "block" : "none"; }
 
   var $ = function (id) { return document.getElementById(id); };
   var langsEl = $("rvc-va-langs");
@@ -119,10 +129,14 @@
       $("rvc-va-step-" + s).style.display = s === step ? "block" : "none";
     });
   }
-  btn.onclick = function () { panel.classList.add("open"); btn.style.display = "none"; show("lang"); };
-  $("rvc-va-close").onclick = function () { endCall(); panel.classList.remove("open"); btn.style.display = "flex"; };
-  $("rvc-va-retry").onclick = function () { show("lang"); };
-  $("rvc-va-end").onclick = function () { endCall(); show("lang"); };
+  btn.onclick = function () {
+    if (callActive) { endCall(); setBubble(""); return; }
+    resumeNote = null;
+    startCall({ code: "auto", label: "Auto", name: "auto", greet: "" });
+  };
+  $("rvc-va-close").onclick = function () { endCall(); setBubble(""); };
+  $("rvc-va-retry").onclick = function () { btn.onclick(); };
+  $("rvc-va-end").onclick = function () { endCall(); setBubble(""); };
 
   function addLine(cls, text) {
     var t = $("rvc-va-transcript");
@@ -180,7 +194,7 @@
 
   function openPage(key) {
     var p = PAGES[key] || PAGES.home;
-    var pagesEl = $("rvc-va-pages");
+    var pagesEl = bubble;
     var a = document.createElement("a");
     a.className = "rvc-va-page";
     a.href = p.url;
@@ -189,6 +203,7 @@
     a.textContent = "Open: " + p.label;
     pagesEl.innerHTML = "";
     pagesEl.appendChild(a);
+    pagesEl.style.display = "block";
     // Same-page anchors scroll in place. Other internal pages navigate in
     // the SAME tab (window.open from a websocket callback is popup-blocked)
     // and the call auto-resumes on the new page via sessionStorage.
@@ -208,7 +223,7 @@
     if (msg.setupComplete) {
       setupDone = true;
       $("rvc-va-dot").className = "rvc-va-dot live";
-      $("rvc-va-status").textContent = "Live — speak now";
+      setBubble("🔴 Live — speak now. Tap my photo to end the call.");
       return;
     }
     if (msg.toolCall && msg.toolCall.functionCalls) {
@@ -266,13 +281,13 @@
 
   function busy() {
     endCall();
-    show("busy");
+    setBubble("The assistant is busy right now. Please try again in a little while, or <a style=\"color:#4ade80;font-weight:700\" target=\"_blank\" rel=\"noopener\" href=\"" + WA + "\">chat on WhatsApp</a> — we reply fast.");
   }
 
   function startCall(lang) {
     currentLang = lang;
-    show("call");
-    $("rvc-va-status").textContent = "Connecting…";
+    btn.classList.add("calling");
+    setBubble("Connecting…");
     $("rvc-va-transcript").innerHTML = "";
     $("rvc-va-pages").innerHTML = "";
     callActive = true;
@@ -318,15 +333,15 @@
             // Ask the assistant to greet first, in the chosen language.
             sendJSON({
               clientContent: {
-                turns: [{ role: "user", parts: [{ text: resumeNote ? ("The visitor was mid-call and asked to see a page; the call reconnected on that page (" + resumeNote + "). In " + lang.name + ", briefly say the page is now open in front of them and ask what they would like to know. Do not greet again from the start.") : ("The visitor just called and chose " + lang.name + ". Greet them warmly in " + lang.name + " like this: \"" + lang.greet + "\" Then wait for their question.") }] }],
+                turns: [{ role: "user", parts: [{ text: resumeNote ? ("The visitor was mid-call and asked to see a page; the call reconnected on that page (" + resumeNote + "). In " + (lang.name === "auto" ? "the language they were speaking" : lang.name) + ", briefly say the page is now open in front of them and ask what they would like to know. Do not greet again from the start.") : (lang.name === "auto" ? "The visitor just tapped the call button. Greet them warmly and ask which language they want to speak in — shortly in Bangla and English, offering Bangla, English, Hindi and Arabic. Then wait for their answer." : ("The visitor just called and chose " + lang.name + ". Greet them warmly in " + lang.name + " like this: \"" + lang.greet + "\" Then wait for their question.")) }] }],
                 turnComplete: true
               }
             });
           }).catch(function () {
-            $("rvc-va-status").textContent = "Microphone blocked — you can type below.";
+            setBubble("Microphone is blocked. Please allow the microphone, or message us on <a style=\"color:#4ade80;font-weight:700\" target=\"_blank\" rel=\"noopener\" href=\"" + WA + "\">WhatsApp</a>.");
             sendJSON({
               clientContent: {
-                turns: [{ role: "user", parts: [{ text: "The visitor chose " + lang.name + " but their microphone is blocked. Greet them in " + lang.name + " and invite them to type." }] }],
+                turns: [{ role: "user", parts: [{ text: "The visitor called but their microphone is blocked. Briefly tell them in Bangla and English to allow the microphone or message on WhatsApp." }] }],
                 turnComplete: true
               }
             });
@@ -344,7 +359,7 @@
         ws.onclose = function () {
           clearTimeout(timer);
           if (callActive && !setupDone) busy();
-          else if (callActive) { $("rvc-va-status").textContent = "Call ended. Thank you!"; $("rvc-va-dot").className = "rvc-va-dot"; }
+          else if (callActive) { setBubble("Call ended. Thank you!"); btn.classList.remove("calling"); }
         };
       })
       .catch(function () { if (callActive) busy(); });
@@ -352,6 +367,7 @@
 
   function endCall() {
     callActive = false;
+    btn.classList.remove("calling");
     setupDone = false;
     stopPlayback();
     if (micNode) { try { micNode.disconnect(); } catch (e) {} micNode = null; }
@@ -375,7 +391,6 @@
       sessionStorage.removeItem("rvc-va-resume");
       resumeNote = resume.page || "the page they asked for";
       var rl = LANGS.filter(function (l) { return l.code === resume.lang; })[0] || LANGS[0];
-      panel.classList.add("open"); btn.style.display = "none";
       startCall(rl);
     }
   } catch (e) {}
