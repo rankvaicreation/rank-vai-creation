@@ -13,6 +13,15 @@
 - [AI Automation Training](https://rank-vai-creation.vercel.app/services/ai-automation-training/): Live AI automation classes in Bangla, taught by Sohel six days a week — real workflows explained node by node, the same systems we build for clients.
 - [Digital Marketing](https://rank-vai-creation.vercel.app/services/digital-marketing/): Google and Facebook ads plus the creative work behind them — video, graphics and content writing — from one team.
 
+## Trust & policies
+
+- [Privacy Policy](https://rank-vai-creation.vercel.app/privacy-policy/): How Rank Vai Creation collects, uses and protects your information when you contact us or work with us.
+- [Terms of Service](https://rank-vai-creation.vercel.app/terms-of-service/): The terms that apply when you use Rank Vai Creation's free services or hire us for a project.
+- [Refund Policy](https://rank-vai-creation.vercel.app/refund-policy/): When refunds apply at Rank Vai Creation, how to request one, and how marketplace orders are handled.
+- [Data Security & Confidentiality](https://rank-vai-creation.vercel.app/data-security-and-confidentiality/): How Rank Vai Creation protects your business information, credentials and customer data while we work with you.
+- [Client Onboarding Process](https://rank-vai-creation.vercel.app/client-onboarding-process/): Exactly what happens from your first message to handover when you start a project with Rank Vai Creation.
+- [Maintenance & Support Policy](https://rank-vai-creation.vercel.app/maintenance-and-support/): What support is included after handover, what ongoing maintenance covers, and response times.
+
 ## Blog
 
 - [Blog](https://rank-vai-creation.vercel.app/blog/): All 98 articles — AI automation, n8n workflows, chatbots, SEO and website growth.
