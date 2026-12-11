@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomous RAG — Sample AI Agent | Rank Vai Creation</title>
+<meta name="description" content="Upload your PDFs and ask questions — it searches your documents and the web by itself, combines both, and gives you a complete answer, with no…">
+<link rel="canonical" href="https://rank-vai-creation.vercel.app/samples/autonomous-rag/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Autonomous RAG — Sample AI Agent | Rank Vai Creation">
+<meta property="og:description" content="Upload your PDFs and ask questions — it searches your documents and the web by itself, combines both, and gives you a complete answer, with no…">
+<meta property="og:url" content="https://rank-vai-creation.vercel.app/samples/autonomous-rag/">
+<meta property="og:site_name" content="Rank Vai Creation">
+<meta property="og:image" content="https://rank-vai-creation.vercel.app/images/hero-team-office.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Autonomous RAG — Sample AI Agent | Rank Vai Creation">
+<meta name="twitter:description" content="Upload your PDFs and ask questions — it searches your documents and the web by itself, combines both, and gives you a complete answer, with no…">
+<meta name="twitter:image" content="https://rank-vai-creation.vercel.app/images/hero-team-office.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Autonomous RAG", "description": "Upload your PDFs and ask questions — it searches your documents and the web by itself, combines both, and gives you a complete answer, with no…", "url": "https://rank-vai-creation.vercel.app/samples/autonomous-rag/", "isPartOf": {"@type": "WebSite", "name": "Rank Vai Creation", "url": "https://rank-vai-creation.vercel.app"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rank-vai-creation.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Samples", "item": "https://rank-vai-creation.vercel.app/samples/"}, {"@type": "ListItem", "position": 3, "name": "Autonomous RAG", "item": "https://rank-vai-creation.vercel.app/samples/autonomous-rag/"}]}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-124NK78K0Z"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-124NK78K0Z');</script>
+<style>
+:root{--bg:#FAF8F3;--ink:#121218;--line:#E6DFD2;--surface:#FFFFFF;--violet:#6D28D9;--violet-deep:#4C1D95;--violet-soft:#F0EAFB;--muted:#5B5B66}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}
+a{color:var(--violet)}header{background:var(--surface);border-bottom:1px solid var(--line)}.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 0}.brand{font-family:Sora,system-ui,sans-serif;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}.brand span{color:var(--violet)}}nav a{margin-left:18px;color:var(--ink);text-decoration:none;font-size:14px}nav a:hover{color:var(--violet)}nav a.active{color:var(--violet);font-weight:700}
+main{padding:36px 0 8px}.crumbs{color:var(--muted);font-size:14px;margin:0 0 6px}.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--violet)}
+.chip{display:inline-block;background:var(--violet-soft);color:var(--violet-deep);font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}h1{font-family:Sora,system-ui,sans-serif;font-size:clamp(28px,5vw,40px);line-height:1.2;margin:12px 0 8px}.lede{font-size:18px;color:#33333d}
+.demo{margin:28px 0}.demo video{width:100%;max-width:360px;display:block;margin:0 auto;border-radius:12px}.demo figcaption{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+.body h2{font-family:Sora,system-ui,sans-serif;font-size:24px;line-height:1.3;margin:36px 0 12px}.body p{margin:0 0 16px}.body ul{margin:0 0 16px;padding-left:22px}.body li{margin-bottom:8px}
+.note{background:var(--violet-soft);border:1px solid #DDD0F5;border-radius:12px;padding:16px 20px;font-size:15.5px;margin:22px 0 30px}
+.related{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:0 0 36px}.related h2{font-family:Sora,system-ui,sans-serif;font-size:18px;margin:0 0 10px}.related ul{margin:0;padding-left:20px}.related li{margin-bottom:8px}
+.author{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin:36px 0}.author img{width:64px;height:64px;border-radius:50%;object-fit:cover}.author b{display:block}.author span{color:var(--muted);font-size:14px}
+.cta{background:var(--violet-deep);color:#fff;border-radius:12px;padding:28px;margin:0 0 36px}.cta h2{font-family:Sora,system-ui,sans-serif;margin:0 0 8px;font-size:22px}.cta p{margin:0 0 16px;opacity:.9}.cta a{display:inline-block;background:#fff;color:var(--violet-deep);font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px;margin:0 10px 8px 0}
+.backlink{margin:0 0 36px}footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap topbar"><a class="brand" href="/">Rank Vai <span>Creation</span></a><nav><a href="/">Home</a><a href="/#services">Services</a><a href="/samples/" class="active">Samples</a><a href="/blog/">Blog</a><a href="mailto:sohel.mirpur27@gmail.com">Contact</a></nav></div></header>
+<main><div class="wrap">
+<p class="crumbs"><a href="/">Home</a> / <a href="/samples/">Samples</a> / Autonomous RAG</p>
+<span class="chip">RAG Tutorials</span>
+<h1>Autonomous RAG</h1>
+<p class="lede">Upload your PDFs and ask questions — it searches your documents and the web by itself, combines both, and gives you a complete answer, with no hand-holding.</p>
+<p class="note">This is a sample AI agent — Rank Vai Creation customises it for your business. The demo video was created by Rank Vai Creation.</p>
+<div class="body">
+<figure class="demo" id="demo"><video controls playsinline preload="metadata" src="/samples/videos/autonomous-rag.mp4"></video><figcaption>Demo video — about 23 seconds. Demo video created by Rank Vai Creation.</figcaption></figure>
+<h2 id="features">Features</h2>
+<ul>
+<li>Upload your PDFs and ask questions.</li><li>It searches your documents and the web by itself, combines both.</li><li>Gives you a complete answer, with no hand-holding.</li><li>Offered as a sample — Rank Vai Creation customises it for your business before delivery.</li>
+</ul>
+<h2 id="benefits">Benefits</h2>
+<ul>
+<li>It searches your documents and the web by itself, combines both, and gives you a complete answer, with no hand-holding.</li><li>You start from a working sample — not a blank build — customised for your business before it goes live.</li>
+</ul>
+<h2 id="technology">Technology</h2>
+<p>This sample is a tutorial — it walks through building a retrieval-augmented generation (RAG) agent: your documents are indexed, the agent retrieves the relevant passages, and the language model answers from them, so answers stay grounded in your own material.</p>
+<p>The exact model, tools and hosting are agreed with you when the sample is customised for your business — no fixed stack is promised on this page.</p>
+</div>
+<div class="cta" id="order"><h2>Get this for your business</h2><p>This is a sample. Rank Vai Creation customises it for your business before delivery — tell us what you want and we will build it for you, just the way you want it. No fixed price is listed here — pricing is quoted for your business.</p><a href="/?service=Autonomous%20RAG#request-free-service">Get this for your business →</a><a href="https://wa.me/8801307261565?text=Hello%20Rank%20Vai%20Creation%2C%20I%20would%20like%20this%20AI%20agent%20for%20my%20business%3A%20Autonomous%20RAG." target="_blank" rel="noopener">Chat on WhatsApp</a><a href="mailto:sohel.mirpur27@gmail.com?subject=Order%3A%20Autonomous%20RAG&amp;body=Hello%2C%20I%20would%20like%20this%20AI%20agent%20for%20my%20business%3A%20Autonomous%20RAG.%20Please%20tell%20me%20the%20next%20step.">Send by email</a></div>
+<div class="related"><h2>More samples like this</h2><ul><li><a href="/samples/agentic-rag-gemma-embeddings/">Agentic RAG with Gemma Embeddings</a></li><li><a href="/samples/agentic-rag-gpt5/">Agentic RAG with GPT-5</a></li><li><a href="/samples/agentic-rag-math-agent/">Agentic RAG Math Agent</a></li></ul></div>
+<div class="author"><img src="/assets/sohel-studio-portrait.webp" alt="Sohel Ahmed"><div><b>Sohel Ahmed</b><span>Founder &amp; CEO, Rank Vai Creation — AI Automation Agency, Mirpur, Kushtia, Bangladesh</span></div></div>
+<p class="backlink"><a href="/samples/">← Back to all samples</a></p>
+</div></main>
+<footer><div class="wrap">Rank Vai Creation — AI Automation Agency, Mirpur, Kushtia, Bangladesh. &copy; 2026. <a href="/">Home</a> &middot; <a href="/#services">Services</a> &middot; <a href="/samples/">Samples</a> &middot; <a href="/blog/">Blog</a></div></footer>
+</body>
+</html>
