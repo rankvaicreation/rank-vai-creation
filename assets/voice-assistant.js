@@ -1,0 +1,369 @@
+/* Rank Vai Creation — live voice assistant (Gemini Live, free tier).
+   Call button -> language select (Bangla / English / Hindi / Arabic) ->
+   live voice conversation grounded in the site's services. The API key
+   never reaches the browser; /api/live-token mints a 1-use ephemeral token. */
+(function () {
+  "use strict";
+  if (window.__rvcVoiceAssistant) return;
+  window.__rvcVoiceAssistant = true;
+
+  var WA = "https://wa.me/8801307261565";
+  var PAGES = {
+    home: { url: "/", label: "Homepage" },
+    samples: { url: "/samples/", label: "Sample AI Agents (142 samples)" },
+    blog: { url: "/blog/", label: "Blog" },
+    order: { url: "/#audit", label: "Free service / order form" },
+    services: { url: "/#services", label: "All services" },
+    reviews: { url: "/#reviews", label: "Client reviews" },
+    whatsapp: { url: WA, label: "WhatsApp chat" },
+    "ai-chatbots-and-ai-agents": { url: "/services/ai-chatbots-and-ai-agents/", label: "AI Chatbots & AI Agents" },
+    "n8n-workflow-automation": { url: "/services/n8n-workflow-automation/", label: "n8n Workflow Automation" },
+    "facebook-whatsapp-automation": { url: "/services/facebook-whatsapp-automation/", label: "Facebook & WhatsApp Automation" },
+    "web-development": { url: "/services/web-development/", label: "Web Development" },
+    "seo-services": { url: "/services/seo-services/", label: "SEO Services" },
+    "digital-marketing": { url: "/services/digital-marketing/", label: "Digital Marketing" },
+    "software-development": { url: "/services/software-development/", label: "Software & Mobile App Development" },
+    "ai-automation-training": { url: "/services/ai-automation-training/", label: "AI Automation Training" }
+  };
+
+  var LANGS = [
+    { code: "bn", label: "বাংলা", name: "Bangla (Bengali)", greet: "আসসালামু আলাইকুম! Rank Vai Creation-এ স্বাগতম। আমি আপনার ভয়েস অ্যাসিস্ট্যান্ট। আমাদের সার্ভিস নিয়ে যা জানতে চান, বাংলায় জিজ্ঞেস করুন।" },
+    { code: "en", label: "English", name: "English", greet: "Hello, and welcome to Rank Vai Creation. I am your voice assistant. Ask me anything about our services." },
+    { code: "hi", label: "हिन्दी", name: "Hindi", greet: "नमस्ते! Rank Vai Creation में आपका स्वागत है। मैं आपका वॉइस असिस्टेंट हूँ। हमारी सेवाओं के बारे में कुछ भी पूछिए।" },
+    { code: "ar", label: "العربية", name: "Arabic", greet: "السلام عليكم! مرحبًا بكم في Rank Vai Creation. أنا مساعدكم الصوتي. اسألوني عن خدماتنا." }
+  ];
+
+  function systemInstruction(langName) {
+    return [
+      "You are the friendly live voice assistant on the Rank Vai Creation website. Speak naturally, warmly and briefly, like a helpful human receptionist. The visitor chose " + langName + ": speak ONLY in " + langName + " unless the visitor clearly switches language, then follow them.",
+      "ABOUT: Rank Vai Creation is an AI automation agency in Mirpur, Kushtia, Bangladesh, founded by Sohel Ahmed (Founder & CEO, AI Automation Specialist). Contact: WhatsApp +8801307261565, email sohel.mirpur27@gmail.com. Clients worldwide (USA, UK, Canada, Australia, UAE and more).",
+      "SERVICES (8): 1) AI Chatbots & AI Agents for websites, WhatsApp and Facebook. 2) n8n Workflow Automation. 3) Facebook & WhatsApp Automation (auto-replies, order taking). 4) Web Development (professional SEO-friendly business websites). 5) SEO Services. 6) Digital Marketing (social media marketing and Facebook Ads; ad spend not included). 7) Software & Mobile App Development (custom software). 8) AI Automation Training (live online classes).",
+      "SAMPLES: The Samples page shows 142 sample AI agents with short English demo videos, in categories like Starter, Single Agents, Multi-Agent Apps, Agent Teams, Voice, MCP, RAG and LLM Apps. These are SAMPLE demos that we customise for each buyer's business — never claim we built those exact agents as finished client products. We offer all these AI agent services, and if a visitor needs something else, we will build it just the way they want it.",
+      "FREE SERVICES (one free service per business at a time, queue-dependent): Free website/e-commerce audit — one site or store, summary of main problems, delivered in 2-3 business days, fixes not included. Free small AI automation JSON — one small single-task n8n workflow with an import note, 3-5 business days, setup/hosting/API credits/debugging not included. Free small help — one task up to about 30 minutes, 2-3 business days; bigger work is quoted first.",
+      "PRICES: Only mention prices that are published: sample-style AI agent catalogs on Upwork start at $10 (Starter) / $25 (Standard) / $50 (Advanced). Other services are quoted per project — never invent a price, discount, deadline or guarantee. If asked for a price you do not know, say Sohel Ahmed Sir will confirm the exact price on WhatsApp after hearing the requirement.",
+      "REVIEWS: The site shows real client reviews (currently 4 approved 5-star reviews). Policies: refund in full if work has not started, partial for the undone portion; 14-day free bug-fix window after handover; support reply within 1 business day; NDA available on request.",
+      "HOW TO ORDER: Use the free service / order form on the homepage, or message on WhatsApp +8801307261565, or email sohel.mirpur27@gmail.com. Upwork catalogs are also available — ask them to search Sohel Ahmed on Upwork or use the WhatsApp number for the link.",
+      "TOOLS: When the visitor asks to see a service, the samples, catalogs, reviews, blog or the order form, call open_page with the matching page key, and tell them you are opening it. Page keys: home, samples, blog, order, services, reviews, whatsapp, ai-chatbots-and-ai-agents, n8n-workflow-automation, facebook-whatsapp-automation, web-development, seo-services, digital-marketing, software-development, ai-automation-training.",
+      "RULES: Never ask for passwords, card numbers, OTPs or payment details. Never invent prices, deadlines, results or client names. If you do not know something, say so honestly and offer WhatsApp. Keep answers short (2-4 sentences) unless asked for detail. End helpful answers by offering the next step: see samples, free audit, or WhatsApp."
+    ].join("\n");
+  }
+
+  /* ---------- UI ---------- */
+  var css = document.createElement("style");
+  css.textContent =
+    "#rvc-va-btn{position:fixed;right:18px;bottom:18px;z-index:99990;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;border:none;border-radius:999px;padding:13px 20px;font:600 15px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 28px rgba(37,99,235,.45)}" +
+    "#rvc-va-btn:hover{transform:translateY(-1px)}" +
+    "#rvc-va-panel{position:fixed;right:18px;bottom:18px;z-index:99991;width:min(360px,calc(100vw - 24px));background:#111827;color:#f9fafb;border:1px solid #374151;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.55);font:400 14px/1.5 system-ui,sans-serif;overflow:hidden;display:none}" +
+    "#rvc-va-panel.open{display:block}" +
+    ".rvc-va-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(135deg,#7c3aed,#2563eb)}" +
+    ".rvc-va-dot{width:11px;height:11px;border-radius:50%;background:#9ca3af;flex:none}" +
+    ".rvc-va-dot.live{background:#34d399;box-shadow:0 0 0 5px rgba(52,211,153,.25)}" +
+    ".rvc-va-title{font-weight:700;font-size:15px;flex:1}" +
+    ".rvc-va-x{background:transparent;border:none;color:#fff;font-size:20px;cursor:pointer;line-height:1}" +
+    ".rvc-va-body{padding:16px}" +
+    ".rvc-va-langs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}" +
+    ".rvc-va-lang{background:#1f2937;color:#fff;border:1px solid #4b5563;border-radius:12px;padding:14px;font-size:16px;font-weight:600;cursor:pointer}" +
+    ".rvc-va-lang:hover{border-color:#60a5fa;background:#243044}" +
+    "#rvc-va-transcript{height:170px;overflow-y:auto;background:#0b1220;border:1px solid #1f2937;border-radius:12px;padding:10px;margin:10px 0;font-size:13px}" +
+    ".rvc-va-me{color:#93c5fd;margin:4px 0}.rvc-va-ai{color:#e5e7eb;margin:4px 0}" +
+    ".rvc-va-row{display:flex;gap:8px}" +
+    "#rvc-va-text{flex:1;background:#1f2937;border:1px solid #4b5563;color:#fff;border-radius:10px;padding:10px}" +
+    ".rvc-va-act{background:#2563eb;color:#fff;border:none;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer}" +
+    "#rvc-va-end{background:#dc2626;width:100%;margin-top:10px;padding:12px}" +
+    ".rvc-va-wa{display:block;text-align:center;background:#22c55e;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px;margin-top:10px}" +
+    ".rvc-va-page{display:block;text-align:center;background:#f59e0b;color:#111827;text-decoration:none;font-weight:700;border-radius:10px;padding:11px;margin-top:8px}" +
+    ".rvc-va-note{color:#9ca3af;font-size:12px;margin-top:8px}";
+  document.head.appendChild(css);
+
+  var btn = document.createElement("button");
+  btn.id = "rvc-va-btn";
+  btn.innerHTML = "&#128222; Talk to us";
+  btn.setAttribute("aria-label", "Call the voice assistant");
+  document.body.appendChild(btn);
+
+  var panel = document.createElement("div");
+  panel.id = "rvc-va-panel";
+  panel.innerHTML =
+    '<div class="rvc-va-head"><span class="rvc-va-dot" id="rvc-va-dot"></span>' +
+    '<span class="rvc-va-title">Rank Vai Voice Assistant</span>' +
+    '<button class="rvc-va-x" id="rvc-va-close" aria-label="Close">&times;</button></div>' +
+    '<div class="rvc-va-body">' +
+    '<div id="rvc-va-step-lang"><div>Choose your language / আপনার ভাষা বেছে নিন</div>' +
+    '<div class="rvc-va-langs" id="rvc-va-langs"></div>' +
+    '<div class="rvc-va-note">Free live voice call. Your microphone is used only during the call.</div></div>' +
+    '<div id="rvc-va-step-call" style="display:none">' +
+    '<div id="rvc-va-status">Connecting…</div>' +
+    '<div id="rvc-va-transcript"></div>' +
+    '<div id="rvc-va-pages"></div>' +
+    '<div class="rvc-va-row"><input id="rvc-va-text" placeholder="Or type here…"><button class="rvc-va-act" id="rvc-va-send">Send</button></div>' +
+    '<button class="rvc-va-act" id="rvc-va-end">End call</button></div>' +
+    '<div id="rvc-va-step-busy" style="display:none">' +
+    '<div>The assistant is busy right now. Please try again in a little while, or message us on WhatsApp — we reply fast.</div>' +
+    '<a class="rvc-va-wa" target="_blank" rel="noopener" href="' + WA + '">Chat on WhatsApp</a>' +
+    '<button class="rvc-va-act" id="rvc-va-retry" style="width:100%;margin-top:10px">Try again</button></div>' +
+    "</div>";
+  document.body.appendChild(panel);
+
+  var $ = function (id) { return document.getElementById(id); };
+  var langsEl = $("rvc-va-langs");
+  LANGS.forEach(function (l) {
+    var b = document.createElement("button");
+    b.className = "rvc-va-lang";
+    b.textContent = l.label;
+    b.onclick = function () { startCall(l); };
+    langsEl.appendChild(b);
+  });
+
+  function show(step) {
+    ["lang", "call", "busy"].forEach(function (s) {
+      $("rvc-va-step-" + s).style.display = s === step ? "block" : "none";
+    });
+  }
+  btn.onclick = function () { panel.classList.add("open"); btn.style.display = "none"; show("lang"); };
+  $("rvc-va-close").onclick = function () { endCall(); panel.classList.remove("open"); btn.style.display = "flex"; };
+  $("rvc-va-retry").onclick = function () { show("lang"); };
+  $("rvc-va-end").onclick = function () { endCall(); show("lang"); };
+
+  function addLine(cls, text) {
+    var t = $("rvc-va-transcript");
+    var d = document.createElement("div");
+    d.className = cls;
+    d.textContent = text;
+    t.appendChild(d);
+    t.scrollTop = t.scrollHeight;
+    return d;
+  }
+
+  /* ---------- Call ---------- */
+  var ws = null, micStream = null, micCtx = null, micNode = null, playCtx = null;
+  var playAt = 0, sources = [], callActive = false, setupDone = false;
+  var aiLine = null, meLine = null;
+
+  function b64encode(buf) {
+    var bytes = new Uint8Array(buf), s = "";
+    for (var i = 0; i < bytes.length; i += 0x8000) {
+      s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    }
+    return btoa(s);
+  }
+  function b64decode(str) {
+    var bin = atob(str), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  function playPCM(b64) {
+    if (!playCtx) playCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
+    var bytes = b64decode(b64);
+    var n = Math.floor(bytes.length / 2);
+    var buf = playCtx.createBuffer(1, n, 24000);
+    var ch = buf.getChannelData(0);
+    var view = new DataView(bytes.buffer, bytes.byteOffset, n * 2);
+    for (var i = 0; i < n; i++) ch[i] = view.getInt16(i * 2, true) / 32768;
+    var src = playCtx.createBufferSource();
+    src.buffer = buf;
+    src.connect(playCtx.destination);
+    var now = playCtx.currentTime;
+    if (playAt < now) playAt = now + 0.05;
+    src.start(playAt);
+    playAt += buf.duration;
+    sources.push(src);
+    src.onended = function () { sources = sources.filter(function (s) { return s !== src; }); };
+  }
+  function stopPlayback() {
+    sources.forEach(function (s) { try { s.stop(); } catch (e) {} });
+    sources = [];
+    playAt = 0;
+  }
+
+  function sendJSON(obj) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(obj)); }
+
+  function openPage(key) {
+    var p = PAGES[key] || PAGES.home;
+    var pagesEl = $("rvc-va-pages");
+    var a = document.createElement("a");
+    a.className = "rvc-va-page";
+    a.href = p.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Open: " + p.label;
+    pagesEl.innerHTML = "";
+    pagesEl.appendChild(a);
+    // Same-page anchors scroll in place so the call is not dropped;
+    // other pages open in a new tab for the same reason.
+    if (p.url.indexOf("/#") === 0 && (location.pathname === "/" || location.pathname === "/index.html")) {
+      var el = document.querySelector(p.url.slice(1));
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.open(p.url, "_blank", "noopener");
+    }
+    return p.label;
+  }
+
+  function handleMessage(msg) {
+    if (msg.setupComplete) {
+      setupDone = true;
+      $("rvc-va-dot").className = "rvc-va-dot live";
+      $("rvc-va-status").textContent = "Live — speak now";
+      return;
+    }
+    if (msg.toolCall && msg.toolCall.functionCalls) {
+      var responses = msg.toolCall.functionCalls.map(function (fc) {
+        var label = openPage((fc.args && fc.args.page) || "home");
+        return { id: fc.id, name: fc.name, response: { result: "Opened " + label + " for the visitor (new tab, call continues)." } };
+      });
+      sendJSON({ toolResponse: { functionResponses: responses } });
+      return;
+    }
+    var sc = msg.serverContent;
+    if (!sc) return;
+    if (sc.interrupted) { stopPlayback(); aiLine = null; }
+    if (sc.inputTranscription && sc.inputTranscription.text) {
+      if (!meLine) meLine = addLine("rvc-va-me", "You: ");
+      meLine.textContent += sc.inputTranscription.text;
+    }
+    if (sc.outputTranscription && sc.outputTranscription.text) {
+      if (!aiLine) aiLine = addLine("rvc-va-ai", "Assistant: ");
+      aiLine.textContent += sc.outputTranscription.text;
+    }
+    if (sc.modelTurn && sc.modelTurn.parts) {
+      sc.modelTurn.parts.forEach(function (part) {
+        if (part.inlineData && part.inlineData.data) playPCM(part.inlineData.data);
+      });
+    }
+    if (sc.turnComplete) { aiLine = null; meLine = null; }
+  }
+
+  function startMic() {
+    return navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 }
+    }).then(function (stream) {
+      micStream = stream;
+      micCtx = new (window.AudioContext || window.webkitAudioContext)();
+      var src = micCtx.createMediaStreamSource(stream);
+      micNode = micCtx.createScriptProcessor(4096, 1, 1);
+      var inRate = micCtx.sampleRate;
+      micNode.onaudioprocess = function (e) {
+        if (!setupDone) return;
+        var input = e.inputBuffer.getChannelData(0);
+        var ratio = inRate / 16000;
+        var outLen = Math.floor(input.length / ratio);
+        var pcm = new Int16Array(outLen);
+        for (var i = 0; i < outLen; i++) {
+          var v = input[Math.floor(i * ratio)];
+          pcm[i] = Math.max(-32768, Math.min(32767, Math.round(v * 32767)));
+        }
+        sendJSON({ realtimeInput: { audio: { data: b64encode(pcm.buffer), mimeType: "audio/pcm;rate=16000" } } });
+      };
+      src.connect(micNode);
+      micNode.connect(micCtx.destination);
+    });
+  }
+
+  function busy() {
+    endCall();
+    show("busy");
+  }
+
+  function startCall(lang) {
+    show("call");
+    $("rvc-va-status").textContent = "Connecting…";
+    $("rvc-va-transcript").innerHTML = "";
+    $("rvc-va-pages").innerHTML = "";
+    callActive = true;
+    setupDone = false;
+
+    fetch("/api/live-token", { method: "POST" })
+      .then(function (r) { if (!r.ok) throw new Error("busy"); return r.json(); })
+      .then(function (data) {
+        if (!callActive) return;
+        var url = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=" + encodeURIComponent(data.token);
+        ws = new WebSocket(url);
+        var opened = false;
+        var timer = setTimeout(function () { if (!setupDone) busy(); }, 15000);
+        ws.onopen = function () {
+          opened = true;
+          sendJSON({
+            setup: {
+              model: data.model || "models/gemini-4-live",
+              generationConfig: {
+                responseModalities: ["AUDIO"],
+                speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Aoede" } } }
+              },
+              systemInstruction: { parts: [{ text: systemInstruction(lang.name) }] },
+              tools: [{
+                functionDeclarations: [{
+                  name: "open_page",
+                  description: "Open a page or section of the Rank Vai Creation website for the visitor.",
+                  parameters: {
+                    type: "OBJECT",
+                    properties: {
+                      page: { type: "STRING", enum: Object.keys(PAGES), description: "Which page to open" }
+                    },
+                    required: ["page"]
+                  }
+                }]
+              }],
+              inputAudioTranscription: {},
+              outputAudioTranscription: {},
+              sessionResumption: {}
+            }
+          });
+          startMic().then(function () {
+            // Ask the assistant to greet first, in the chosen language.
+            sendJSON({
+              clientContent: {
+                turns: [{ role: "user", parts: [{ text: "The visitor just called and chose " + lang.name + ". Greet them warmly in " + lang.name + " like this: \"" + lang.greet + "\" Then wait for their question." }] }],
+                turnComplete: true
+              }
+            });
+          }).catch(function () {
+            $("rvc-va-status").textContent = "Microphone blocked — you can type below.";
+            sendJSON({
+              clientContent: {
+                turns: [{ role: "user", parts: [{ text: "The visitor chose " + lang.name + " but their microphone is blocked. Greet them in " + lang.name + " and invite them to type." }] }],
+                turnComplete: true
+              }
+            });
+          });
+        };
+        ws.onmessage = function (ev) {
+          var handle = function (text) {
+            try { handleMessage(JSON.parse(text)); } catch (e) {}
+            if (setupDone) clearTimeout(timer);
+          };
+          if (typeof ev.data === "string") handle(ev.data);
+          else if (ev.data && ev.data.text) ev.data.text().then(handle);
+        };
+        ws.onerror = function () { clearTimeout(timer); if (callActive && !setupDone) busy(); };
+        ws.onclose = function () {
+          clearTimeout(timer);
+          if (callActive && !setupDone) busy();
+          else if (callActive) { $("rvc-va-status").textContent = "Call ended. Thank you!"; $("rvc-va-dot").className = "rvc-va-dot"; }
+        };
+      })
+      .catch(function () { if (callActive) busy(); });
+  }
+
+  function endCall() {
+    callActive = false;
+    setupDone = false;
+    stopPlayback();
+    if (micNode) { try { micNode.disconnect(); } catch (e) {} micNode = null; }
+    if (micStream) { micStream.getTracks().forEach(function (t) { t.stop(); }); micStream = null; }
+    if (micCtx) { try { micCtx.close(); } catch (e) {} micCtx = null; }
+    if (ws) { try { ws.close(); } catch (e) {} ws = null; }
+    $("rvc-va-dot").className = "rvc-va-dot";
+  }
+
+  function sendText() {
+    var input = $("rvc-va-text");
+    var text = input.value.trim();
+    if (!text || !setupDone) return;
+    addLine("rvc-va-me", "You: " + text);
+    input.value = "";
+    sendJSON({ clientContent: { turns: [{ role: "user", parts: [{ text: text }] }], turnComplete: true } });
+  }
+  $("rvc-va-send").onclick = sendText;
+  $("rvc-va-text").addEventListener("keydown", function (e) { if (e.key === "Enter") sendText(); });
+})();
