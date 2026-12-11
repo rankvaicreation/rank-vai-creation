@@ -32,7 +32,7 @@ module.exports = async (req, res) => {
   }
   const key = process.env.GEMINI_API_KEY;
   if (!key) {
-    return res.status(503).json({ error: "busy" });
+    return res.status(503).json({ error: "busy", reason: "no_key" });
   }
   const now = Date.now();
   const body = {
@@ -60,7 +60,7 @@ module.exports = async (req, res) => {
       }
     );
     if (!r.ok) {
-      return res.status(503).json({ error: "busy" });
+      return res.status(503).json({ error: "busy", upstream: r.status });
     }
     const data = await r.json();
     if (!data || !data.name) {
