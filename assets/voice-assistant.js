@@ -28,7 +28,7 @@
   };
 
   var LANGS = [
-    { code: "bn", label: "বাংলা", name: "Bangla (Bengali)", greet: "আসসালামু আলাইকুম! Rank Vai Creation-এ স্বাগতম। আমি আপনার ভয়েস অ্যাসিস্ট্যান্ট। আমাদের সার্ভিস নিয়ে যা জানতে চান, বাংলায় জিজ্ঞেস করুন।" },
+    { code: "bn", label: "বাংলা", name: "Bangla (Bengali)", greet: "Rank Vai Creation-এ আপনাকে স্বাগতম। আমি আপনার ভয়েস অ্যাসিস্ট্যান্ট। আমাদের সার্ভিস নিয়ে যা জানতে চান, বাংলায় জিজ্ঞেস করুন।" },
     { code: "en", label: "English", name: "English", greet: "Hello, and welcome to Rank Vai Creation. I am your voice assistant. Ask me anything about our services." },
     { code: "hi", label: "हिन्दी", name: "Hindi", greet: "नमस्ते! Rank Vai Creation में आपका स्वागत है। मैं आपका वॉइस असिस्टेंट हूँ। हमारी सेवाओं के बारे में कुछ भी पूछिए।" },
     { code: "ar", label: "العربية", name: "Arabic", greet: "السلام عليكم! مرحبًا بكم في Rank Vai Creation. أنا مساعدكم الصوتي. اسألوني عن خدماتنا." }
@@ -46,6 +46,8 @@
       "PRICES: Only mention prices that are published: sample-style AI agent catalogs on Upwork start at $10 (Starter) / $25 (Standard) / $50 (Advanced). Other services are quoted per project — never invent a price, discount, deadline or guarantee. If asked for a price you do not know, say Sohel Ahmed Sir will confirm the exact price on WhatsApp after hearing the requirement.",
       "REVIEWS: The site shows real client reviews (currently 4 approved 5-star reviews). Policies: refund in full if work has not started, partial for the undone portion; 14-day free bug-fix window after handover; support reply within 1 business day; NDA available on request.",
       "HOW TO ORDER: Use the free service / order form on the homepage, or message on WhatsApp +8801307261565, or email sohel.mirpur27@gmail.com. Upwork catalogs are also available — ask them to search Sohel Ahmed on Upwork or use the WhatsApp number for the link.",
+      "GREETING RULE: In Bangla NEVER say নমস্কার or নমস্তে. When the visitor chooses Bangla, begin with exactly: Rank Vai Creation-এ আপনাকে স্বাগতম। — then continue talking. Same in the auto flow: once they answer Bangla, say that exact line first, then continue in Bangla.",
+      "DEMO RULE: When the visitor asks to SEE a demo or sample of a specific thing (e.g. voice agent demo, chatbot demo, SEO agent), you MUST call open_sample with their words as the query — never just tell them it is on the Samples page or to go and look themselves. The tool opens that exact sample in front of them and returns its title and description; then explain that demo to them in their language: what it does, who it helps, and that we customise it for their business. If they ask for samples in general, call open_page samples instead.",
       "TOOLS: When the visitor asks to see a service, the samples, catalogs, reviews, blog or the order form, call open_page with the matching page key, and tell them you are opening it. Page keys: home, samples, blog, order, services, reviews, whatsapp, ai-chatbots-and-ai-agents, n8n-workflow-automation, facebook-whatsapp-automation, web-development, seo-services, digital-marketing, software-development, ai-automation-training.",
       "RULES: Never ask for passwords, card numbers, OTPs or payment details. Never invent prices, deadlines, results or client names. If you do not know something, say so honestly and offer WhatsApp. Keep answers short (2-4 sentences) unless asked for detail. End helpful answers by offering the next step: see samples, free audit, or WhatsApp."
     ].join("\n");
@@ -175,6 +177,8 @@
   $("rvc-va-close").onclick = function () { endCall(); setBubble(""); };
   $("rvc-va-retry").onclick = function () { btn.onclick(); };
   $("rvc-va-end").onclick = function () { endCall(); setBubble(""); };
+  document.getElementById("rvc-va-endnow").onclick = function (e) { e.stopPropagation(); endCall(); setBubble(""); };
+  document.getElementById("rvc-va-callnow").onclick = function (e) { e.stopPropagation(); if (!callActive) btn.onclick(); };
 
   function addLine(cls, text) {
     var t = $("rvc-va-transcript");
@@ -261,6 +265,45 @@
     return p.label;
   }
 
+  var samplesIndex = null;
+  function openSample(query) {
+    var load = samplesIndex ? Promise.resolve(samplesIndex)
+      : fetch("/assets/samples-index.json").then(function (r) { return r.json(); }).then(function (d) { samplesIndex = d; return d; });
+    return load.then(function (items) {
+      var words = String(query).toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(function (w) {
+        return w.length > 2 && ["demo", "sample", "show", "the", "agent", "agents"].indexOf(w) === -1;
+      });
+      var best = null, bestScore = -1;
+      items.forEach(function (it) {
+        var hay = (it.slug.replace(/-/g, " ") + " " + it.title.toLowerCase());
+        var score = 0;
+        words.forEach(function (w) { if (hay.indexOf(w) !== -1) score += w.length; });
+        if (score > bestScore) { bestScore = score; best = it; }
+      });
+      if (!best || bestScore <= 0) {
+        openPage("samples");
+        return "No exact sample matched '" + query + "', so the Samples page (142 demos) is open in front of them. Ask which kind they want and offer voice, chatbot, RAG or multi-agent demos.";
+      }
+      var url = "/samples/" + best.slug + "/";
+      return fetch(url).then(function (r) { return r.text(); }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var desc = "";
+        var meta = doc.querySelector('meta[name="description"]');
+        if (meta) desc = meta.getAttribute("content") || "";
+        if (!desc) { var p = doc.querySelector("p"); if (p) desc = p.textContent.trim(); }
+        openFrame(url, best.title);
+        setTimeout(function () {
+          var v = document.querySelector("video:not(#rvc-va-face)");
+          if (v) { v.muted = true; v.controls = true; v.play().catch(function () {}); v.scrollIntoView({ behavior: "smooth", block: "center" }); }
+        }, 900);
+        return "Opened the '" + best.title + "' demo in front of the visitor in the same tab and started its demo video (muted, with controls); the call continues. Description: " + desc.slice(0, 600) + " Now explain this demo to them in their language — what it does, who it helps — and remind them it is a sample we customise for their business.";
+      });
+    }).catch(function () {
+      openPage("samples");
+      return "The Samples page is open in front of them. Tell them the demos are there and ask which one they want.";
+    });
+  }
+
   function handleMessage(msg) {
     if (msg.setupComplete) {
       setupDone = true;
@@ -269,11 +312,17 @@
       return;
     }
     if (msg.toolCall && msg.toolCall.functionCalls) {
-      var responses = msg.toolCall.functionCalls.map(function (fc) {
+      Promise.all(msg.toolCall.functionCalls.map(function (fc) {
+        if (fc.name === "open_sample") {
+          return openSample((fc.args && fc.args.query) || "").then(function (result) {
+            return { id: fc.id, name: fc.name, response: { result: result } };
+          });
+        }
         var label = openPage((fc.args && fc.args.page) || "home");
-        return { id: fc.id, name: fc.name, response: { result: "Opened " + label + " in front of the visitor in the same tab; the call continues without disconnecting. Tell them it is open now." } };
+        return Promise.resolve({ id: fc.id, name: fc.name, response: { result: "Opened " + label + " in front of the visitor in the same tab; the call continues without disconnecting. Tell them it is open now." } });
+      })).then(function (responses) {
+        sendJSON({ toolResponse: { functionResponses: responses } });
       });
-      sendJSON({ toolResponse: { functionResponses: responses } });
       return;
     }
     var sc = msg.serverContent;
@@ -370,6 +419,16 @@
                     },
                     required: ["page"]
                   }
+                }, {
+                  name: "open_sample",
+                  description: "Find and open the specific sample AI agent demo the visitor asked for (e.g. voice agent, chatbot, RAG) in front of them in the same tab, and return its title and description so you can explain it.",
+                  parameters: {
+                    type: "OBJECT",
+                    properties: {
+                      query: { type: "STRING", description: "What demo they asked for, in their words, e.g. 'voice agent demo'" }
+                    },
+                    required: ["query"]
+                  }
                 }]
               }],
               inputAudioTranscription: {},
@@ -422,7 +481,14 @@
     if (micStream) { micStream.getTracks().forEach(function (t) { t.stop(); }); micStream = null; }
     if (micCtx) { try { micCtx.close(); } catch (e) {} micCtx = null; }
     if (ws) { try { ws.close(); } catch (e) {} ws = null; }
+    if (playCtx) { try { playCtx.close(); } catch (e) {} playCtx = null; }
     $("rvc-va-dot").className = "rvc-va-dot";
+    var cl = document.getElementById("rvc-va-calllabel");
+    if (cl) cl.textContent = "🔴 Live Talking — Talk for free";
+    var cb = document.getElementById("rvc-va-callnow"); if (cb) cb.style.display = "inline-block";
+    var eb = document.getElementById("rvc-va-endnow"); if (eb) eb.style.display = "none";
+    var fc = document.getElementById("rvc-va-face");
+    if (fc) { fc.style.width = "64px"; fc.style.height = "64px"; fc.pause(); }
   }
 
   function sendText() {
