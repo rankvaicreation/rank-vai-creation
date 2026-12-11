@@ -54,8 +54,10 @@
   /* ---------- UI ---------- */
   var css = document.createElement("style");
   css.textContent =
-    "#rvc-va-btn{position:fixed;left:18px;bottom:18px;z-index:99990;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;border:none;border-radius:999px;padding:8px 18px 8px 8px;font:600 15px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 28px rgba(37,99,235,.45)}" +
+    "#rvc-va-btn{position:fixed;left:18px;bottom:18px;z-index:99990;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;border:none;border-radius:999px;padding:8px 18px 8px 8px;font:600 15px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 28px rgba(37,99,235,.45)}" +
     "#rvc-va-btn:hover{transform:translateY(-1px)}" +
+    ".rvc-va-callbtn{background:#16a34a;color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 16px;font:700 14px system-ui,sans-serif;cursor:pointer;white-space:nowrap}" +
+    ".rvc-va-endbtn{background:#dc2626;color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 16px;font:700 14px system-ui,sans-serif;cursor:pointer;white-space:nowrap;display:none}" +
     "#rvc-va-panel{position:fixed;left:18px;bottom:18px;z-index:99991;width:min(360px,calc(100vw - 24px));background:#111827;color:#f9fafb;border:1px solid #374151;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.55);font:400 14px/1.5 system-ui,sans-serif;overflow:hidden;display:none}" +
     "#rvc-va-panel.open{display:block}" +
     ".rvc-va-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(135deg,#7c3aed,#2563eb)}" +
@@ -87,7 +89,7 @@
 
   var btn = document.createElement("button");
   btn.id = "rvc-va-btn";
-  btn.innerHTML = '<video id="rvc-va-face" src="/assets/assistant-avatar.mp4" poster="/assets/assistant-avatar.webp" muted loop playsinline preload="metadata" aria-label="Rank Vai Creation Agency Assistant" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #fff;flex:none;background:#fff"></video><span style="text-align:left;line-height:1.25"><span style="display:block;font-size:13px;font-weight:700">Rank Vai Creation Agency Assistant</span><span style="display:block;font-size:12px;font-weight:600;opacity:.92"><span id="rvc-va-calllabel">&#128222; Talk for free</span></span></span>';
+  btn.innerHTML = '<video id="rvc-va-face" src="/assets/assistant-avatar.mp4" poster="/assets/assistant-avatar.webp" muted loop playsinline preload="metadata" aria-label="Rank Vai Creation Agency Assistant" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #fff;flex:none;background:#fff"></video><span style="text-align:left;line-height:1.25"><span style="display:block;font-size:13px;font-weight:700">Rank Vai Creation Agency Assistant</span><span id="rvc-va-calllabel" style="display:block;font-size:13px;font-weight:800">🔴 Live Talking — Talk for free</span></span><span class="rvc-va-callbtn" id="rvc-va-callnow">📞 Call</span><span class="rvc-va-endbtn" id="rvc-va-endnow">📴 End Call</span>';
   btn.setAttribute("aria-label", "Call the voice assistant");
   document.body.appendChild(btn);
 
@@ -314,7 +316,9 @@
     currentLang = lang;
     btn.classList.add("calling");
     var cl = document.getElementById("rvc-va-calllabel");
-    if (cl) cl.textContent = "🔴 Live — tap to end call";
+    if (cl) cl.textContent = "🔴 Live Talking…";
+    var cb = document.getElementById("rvc-va-callnow"); if (cb) cb.style.display = "none";
+    var eb = document.getElementById("rvc-va-endnow"); if (eb) eb.style.display = "inline-block";
     setBubble("Connecting…");
     $("rvc-va-transcript").innerHTML = "";
     $("rvc-va-pages").innerHTML = "";
