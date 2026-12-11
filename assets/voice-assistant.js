@@ -76,13 +76,13 @@
     ".rvc-va-page{display:block;text-align:center;background:#f59e0b;color:#111827;text-decoration:none;font-weight:700;border-radius:10px;padding:11px;margin-top:8px}" +
     ".rvc-va-note{color:#9ca3af;font-size:12px;margin-top:8px}" +
     "#rvc-va-bubble{position:fixed;left:18px;bottom:92px;z-index:99991;max-width:min(320px,calc(100vw - 36px));background:#111827;color:#f9fafb;border:1px solid #374151;border-radius:16px;padding:12px 14px;font:400 14px/1.5 system-ui,sans-serif;box-shadow:0 16px 44px rgba(0,0,0,.5);display:none}" +
-    "#rvc-va-btn.calling img{animation:rvcPulse 1.6s ease-out infinite}" +
+    "#rvc-va-btn.calling video{animation:rvcPulse 1.6s ease-out infinite}" +
     "@keyframes rvcPulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.65)}70%{box-shadow:0 0 0 16px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}";
   document.head.appendChild(css);
 
   var btn = document.createElement("button");
   btn.id = "rvc-va-btn";
-  btn.innerHTML = '<img src="/assets/assistant-avatar.webp" alt="Rank Vai Creation Agency Assistant" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #fff;flex:none"><span style="text-align:left;line-height:1.25"><span style="display:block;font-size:13px;font-weight:700">Rank Vai Creation Agency Assistant</span><span style="display:block;font-size:12px;font-weight:600;opacity:.92">&#128222; Talk for free</span></span>';
+  btn.innerHTML = '<video id="rvc-va-face" src="/assets/assistant-avatar.mp4" poster="/assets/assistant-avatar.webp" muted loop playsinline preload="metadata" aria-label="Rank Vai Creation Agency Assistant" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #fff;flex:none;background:#fff"></video><span style="text-align:left;line-height:1.25"><span style="display:block;font-size:13px;font-weight:700">Rank Vai Creation Agency Assistant</span><span style="display:block;font-size:12px;font-weight:600;opacity:.92">&#128222; Talk for free</span></span>';
   btn.setAttribute("aria-label", "Call the voice assistant");
   document.body.appendChild(btn);
 
@@ -180,11 +180,17 @@
     var now = playCtx.currentTime;
     if (playAt < now) playAt = now + 0.05;
     src.start(playAt);
+    var face = document.getElementById("rvc-va-face");
+    if (face && face.paused) face.play().catch(function () {});
     playAt += buf.duration;
     sources.push(src);
-    src.onended = function () { sources = sources.filter(function (s) { return s !== src; }); };
+    src.onended = function () {
+      sources = sources.filter(function (s) { return s !== src; });
+      if (!sources.length) { var f = document.getElementById("rvc-va-face"); if (f) f.pause(); }
+    };
   }
   function stopPlayback() {
+    var f0 = document.getElementById("rvc-va-face"); if (f0) f0.pause();
     sources.forEach(function (s) { try { s.stop(); } catch (e) {} });
     sources = [];
     playAt = 0;
