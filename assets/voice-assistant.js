@@ -77,7 +77,11 @@
     ".rvc-va-note{color:#9ca3af;font-size:12px;margin-top:8px}" +
     "#rvc-va-bubble{position:fixed;left:18px;bottom:92px;z-index:99991;max-width:min(320px,calc(100vw - 36px));background:#111827;color:#f9fafb;border:1px solid #374151;border-radius:16px;padding:12px 14px;font:400 14px/1.5 system-ui,sans-serif;box-shadow:0 16px 44px rgba(0,0,0,.5);display:none}" +
     "#rvc-va-btn.calling video{animation:rvcPulse 1.6s ease-out infinite}" +
-    "@keyframes rvcPulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.65)}70%{box-shadow:0 0 0 16px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}";
+    "@keyframes rvcPulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.65)}70%{box-shadow:0 0 0 16px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}" +
+    "#rvc-va-frame{position:fixed;inset:0;z-index:99980;background:#fff;display:none;flex-direction:column}" +
+    "#rvc-va-framebar{display:flex;align-items:center;gap:10px;background:#111827;color:#fff;padding:10px 14px;font:600 14px system-ui,sans-serif}" +
+    "#rvc-va-framebar button{margin-left:auto;background:#2563eb;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}" +
+    "#rvc-va-iframe{flex:1;width:100%;border:none}";
   document.head.appendChild(css);
 
   var btn = document.createElement("button");
@@ -113,6 +117,21 @@
   bubble.id = "rvc-va-bubble";
   document.body.appendChild(bubble);
   function setBubble(html) { bubble.innerHTML = html; bubble.style.display = html ? "block" : "none"; }
+  // Pages open in a full-screen frame in the SAME tab so the call never drops.
+  var frame = document.createElement("div");
+  frame.id = "rvc-va-frame";
+  frame.innerHTML = '<div id="rvc-va-framebar"><span id="rvc-va-frametitle"></span><button id="rvc-va-frameclose" type="button">✕ Close / বন্ধ করুন</button></div><iframe id="rvc-va-iframe" title="Rank Vai Creation page"></iframe>';
+  document.body.appendChild(frame);
+  function openFrame(url, label) {
+    document.getElementById("rvc-va-frametitle").textContent = label;
+    document.getElementById("rvc-va-iframe").src = url;
+    frame.style.display = "flex";
+  }
+  function closeFrame() {
+    frame.style.display = "none";
+    document.getElementById("rvc-va-iframe").src = "about:blank";
+  }
+  document.getElementById("rvc-va-frameclose").onclick = closeFrame;
 
   var $ = function (id) { return document.getElementById(id); };
   var langsEl = $("rvc-va-langs");
@@ -214,12 +233,12 @@
     // the SAME tab (window.open from a websocket callback is popup-blocked)
     // and the call auto-resumes on the new page via sessionStorage.
     if (p.url.indexOf("/#") === 0 && (location.pathname === "/" || location.pathname === "/index.html")) {
+      closeFrame();
       var el = document.querySelector(p.url.slice(1));
       if (el) el.scrollIntoView({ behavior: "smooth" });
     } else if (p.url.indexOf("/") === 0) {
-      try { sessionStorage.setItem("rvc-va-resume", JSON.stringify({ lang: currentLang.code, page: p.label })); } catch (e) {}
-      a.textContent = "Opening: " + p.label + " …";
-      setTimeout(function () { location.href = p.url; }, 2200);
+      a.textContent = "👉 " + p.label;
+      openFrame(p.url, p.label);
     }
     // External links (WhatsApp) stay as the big button above for the visitor to tap.
     return p.label;
@@ -235,7 +254,7 @@
     if (msg.toolCall && msg.toolCall.functionCalls) {
       var responses = msg.toolCall.functionCalls.map(function (fc) {
         var label = openPage((fc.args && fc.args.page) || "home");
-        return { id: fc.id, name: fc.name, response: { result: "Opening " + label + " for the visitor now; the page will appear in front of them and the call reconnects there automatically. Tell them it is opening." } };
+        return { id: fc.id, name: fc.name, response: { result: "Opened " + label + " in front of the visitor in the same tab; the call continues without disconnecting. Tell them it is open now." } };
       });
       sendJSON({ toolResponse: { functionResponses: responses } });
       return;
