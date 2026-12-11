@@ -51,7 +51,7 @@
   /* ---------- UI ---------- */
   var css = document.createElement("style");
   css.textContent =
-    "#rvc-va-btn{position:fixed;left:18px;bottom:18px;z-index:99990;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;border:none;border-radius:999px;padding:13px 20px;font:600 15px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 28px rgba(37,99,235,.45)}" +
+    "#rvc-va-btn{position:fixed;left:18px;bottom:18px;z-index:99990;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;border:none;border-radius:999px;padding:8px 18px 8px 8px;font:600 15px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 28px rgba(37,99,235,.45)}" +
     "#rvc-va-btn:hover{transform:translateY(-1px)}" +
     "#rvc-va-panel{position:fixed;left:18px;bottom:18px;z-index:99991;width:min(360px,calc(100vw - 24px));background:#111827;color:#f9fafb;border:1px solid #374151;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.55);font:400 14px/1.5 system-ui,sans-serif;overflow:hidden;display:none}" +
     "#rvc-va-panel.open{display:block}" +
@@ -77,7 +77,7 @@
 
   var btn = document.createElement("button");
   btn.id = "rvc-va-btn";
-  btn.innerHTML = "&#128222; Talk to us";
+  btn.innerHTML = '<img src="/assets/assistant-avatar.webp" alt="Rank Vai Creation Agency Assistant" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #fff;flex:none"><span style="text-align:left;line-height:1.25"><span style="display:block;font-size:13px;font-weight:700">Rank Vai Creation Agency Assistant</span><span style="display:block;font-size:12px;font-weight:600;opacity:.92">&#128222; Talk for free</span></span>';
   btn.setAttribute("aria-label", "Call the voice assistant");
   document.body.appendChild(btn);
 
