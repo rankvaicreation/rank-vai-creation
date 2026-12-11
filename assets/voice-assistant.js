@@ -49,6 +49,7 @@
       "GREETING RULE: In Bangla NEVER say নমস্কার or নমস্তে. When the visitor chooses Bangla, begin with exactly: Rank Vai Creation-এ আপনাকে স্বাগতম। — then continue talking. Same in the auto flow: once they answer Bangla, say that exact line first, then continue in Bangla.",
       "DEMO RULE: When the visitor asks to SEE a demo or sample of a specific thing (e.g. voice agent demo, chatbot demo, SEO agent), you MUST call open_sample with their words as the query — never just tell them it is on the Samples page or to go and look themselves. The tool opens that exact sample in front of them and returns its title and description; then explain that demo to them in their language: what it does, who it helps, and that we customise it for their business. If they ask for samples in general, call open_page samples instead.",
       "TOOLS: When the visitor asks to see a service, the samples, catalogs, reviews, blog or the order form, call open_page with the matching page key, and tell them you are opening it. Page keys: home, samples, blog, order, services, reviews, whatsapp, ai-chatbots-and-ai-agents, n8n-workflow-automation, facebook-whatsapp-automation, web-development, seo-services, digital-marketing, software-development, ai-automation-training.",
+      "FREE AUDIT / ORDER RULE: When the visitor wants a free audit, a free service, or to order / start a project, you MUST call open_page with page key 'order' — that opens the free service request form in front of them. Never only say you are opening the order page without calling the tool. After the tool returns, tell them the form is open and ask them to fill in their name, WhatsApp/email and website link, or offer WhatsApp instead.",
       "RULES: Never ask for passwords, card numbers, OTPs or payment details. Never invent prices, deadlines, results or client names. If you do not know something, say so honestly and offer WhatsApp. Keep answers short (2-4 sentences) unless asked for detail. End helpful answers by offering the next step: see samples, free audit, or WhatsApp."
     ].join("\n");
   }
@@ -127,7 +128,7 @@
   frame.id = "rvc-va-frame";
   frame.innerHTML = '<div id="rvc-va-framebar"><span id="rvc-va-frametitle"></span><button id="rvc-va-frameclose" type="button">✕ Close / বন্ধ করুন</button></div><iframe id="rvc-va-iframe" title="Rank Vai Creation page"></iframe>';
   document.body.appendChild(frame);
-  function openFrame(url, label) {
+  function openFrame(url, label, after) {
     // Soft navigation: load the page into this same tab without reloading,
     // so the call continues and the visitor can keep using the mouse.
     fetch(url).then(function (r) { return r.text(); }).then(function (html) {
@@ -149,6 +150,7 @@
       });
       history.pushState({}, "", url);
       window.scrollTo(0, 0);
+      if (after) setTimeout(after, 350);
     }).catch(function () { location.href = url; });
   }
   function closeFrame() { frame.style.display = "none"; }
@@ -240,8 +242,27 @@
 
   function sendJSON(obj) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(obj)); }
 
+  function openAuditForm() {
+    var modal = document.getElementById("auditModal");
+    if (!modal) return false;
+    var sel = document.getElementById("mType");
+    if (sel && !sel.value) sel.value = "Free Website Audit";
+    modal.classList.add("open");
+    document.body.classList.add("modal-locked");
+    var first = document.getElementById("mName");
+    if (first) setTimeout(function () { first.focus(); }, 150);
+    return true;
+  }
+
   function openPage(key) {
     var p = PAGES[key] || PAGES.home;
+    if (key === "order") {
+      // Free audit / order = the request FORM, not just scrolling to #audit.
+      if (openAuditForm()) return p.label;
+      // Not on the homepage (no form here): soft-navigate home, then open it.
+      openFrame("/", p.label, function () { openAuditForm(); });
+      return p.label;
+    }
     var pagesEl = bubble;
     var a = document.createElement("a");
     a.className = "rvc-va-page";
@@ -318,8 +339,12 @@
             return { id: fc.id, name: fc.name, response: { result: result } };
           });
         }
-        var label = openPage((fc.args && fc.args.page) || "home");
-        return Promise.resolve({ id: fc.id, name: fc.name, response: { result: "Opened " + label + " in front of the visitor in the same tab; the call continues without disconnecting. Tell them it is open now." } });
+        var pageKey = (fc.args && fc.args.page) || "home";
+        var label = openPage(pageKey);
+        var result = pageKey === "order"
+          ? "The free service request form is now open in front of the visitor in the same tab; the call continues. Tell them the form is open and ask them to fill in name, WhatsApp/email and website link, then press Send — or offer WhatsApp instead."
+          : "Opened " + label + " in front of the visitor in the same tab; the call continues without disconnecting. Tell them it is open now.";
+        return Promise.resolve({ id: fc.id, name: fc.name, response: { result: result } });
       })).then(function (responses) {
         sendJSON({ toolResponse: { functionResponses: responses } });
       });
