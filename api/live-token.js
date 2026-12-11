@@ -1,7 +1,7 @@
 // Mints a short-lived Gemini Live ephemeral token for the website voice
 // assistant. The real API key stays server-side in GEMINI_API_KEY and never
 // reaches the browser. Free tier only: no billing is enabled on the key.
-const MODEL = "models/gemini-4-live";
+const MODEL = "models/gemini-3.8-live";
 
 // Simple per-IP rate limit (best effort, per serverless instance).
 const hits = new Map();
@@ -35,32 +35,39 @@ module.exports = async (req, res) => {
     return res.status(503).json({ error: "busy", reason: "no_key" });
   }
   const now = Date.now();
-  const body = {
+  const base = {
     uses: 1,
     expireTime: new Date(now + 20 * 60 * 1000).toISOString(),
     newSessionExpireTime: new Date(now + 2 * 60 * 1000).toISOString(),
-    liveConnectConstraints: {
-      model: MODEL,
-      config: {
-        sessionResumption: {},
-        responseModalities: ["AUDIO"],
-      },
-    },
   };
+  const bodies = [
+    {
+      ...base,
+      fieldMask: "model",
+      bidiGenerateContentSetup: { model: MODEL },
+    },
+    base,
+  ];
   try {
-    const r = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/auth_tokens",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": key,
-        },
-        body: JSON.stringify(body),
-      }
-    );
-    if (!r.ok) {
-      return res.status(503).json({ error: "busy", upstream: r.status });
+    let r = null;
+    for (const body of bodies) {
+      r = await fetch(
+        "https://generativelanguage.googleapis.com/v1beta/auth_tokens",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": key,
+          },
+          body: JSON.stringify(body),
+        }
+      );
+      if (r.ok) break;
+    }
+    if (!r || !r.ok) {
+      return res
+        .status(503)
+        .json({ error: "busy", upstream: r ? r.status : 0 });
     }
     const data = await r.json();
     if (!data || !data.name) {
