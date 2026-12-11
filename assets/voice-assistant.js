@@ -5,6 +5,7 @@
 (function () {
   "use strict";
   if (window.__rvcVoiceAssistant) return;
+  if (location.search.indexOf("va-frame=1") !== -1) return; // inside the assistant frame
   window.__rvcVoiceAssistant = true;
 
   var WA = "https://wa.me/8801307261565";
@@ -124,7 +125,7 @@
   document.body.appendChild(frame);
   function openFrame(url, label) {
     document.getElementById("rvc-va-frametitle").textContent = label;
-    document.getElementById("rvc-va-iframe").src = url;
+    document.getElementById("rvc-va-iframe").src = url + (url.indexOf("?") === -1 ? "?" : "&") + "va-frame=1";
     frame.style.display = "flex";
   }
   function closeFrame() {
