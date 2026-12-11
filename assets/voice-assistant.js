@@ -127,7 +127,7 @@
   document.body.appendChild(frame);
   function openFrame(url, label) {
     document.getElementById("rvc-va-frametitle").textContent = label;
-    document.getElementById("rvc-va-iframe").src = url + (url.indexOf("?") === -1 ? "?" : "&") + "va-frame=1";
+    document.getElementById("rvc-va-iframe").src = url + (url.indexOf("?") === -1 ? "?" : "&") + "va-frame=1&v=" + Date.now();
     frame.style.display = "flex";
   }
   function closeFrame() {
