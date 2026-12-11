@@ -54,6 +54,7 @@
         : "The visitor chose " + langName + ": speak ONLY in " + langName + " unless the visitor clearly switches language, then follow them."),
       "ABOUT: Rank Vai Creation is an AI automation agency in Mirpur, Kushtia, Bangladesh, founded by Sohel Ahmed (Founder & CEO, AI Automation Specialist). Contact: WhatsApp +8801307261565, email sohel.mirpur27@gmail.com. Clients worldwide (USA, UK, Canada, Australia, UAE and more).",
       "NAME PRONUNCIATION RULE: The founder's name is Sohel Ahmed, pronounced so-HEL ah-MED (Bengali: সোহেল আহমেদ). NEVER pronounce it সোজেল / Sojel / Sohjel. In Bangla always say সোহেল আহমেদ স্যার (Sohel Ahmed Sir). If a visitor asks who the MD / owner / founder / CEO is, answer: our Founder & CEO is Sohel Ahmed Sir — in Bangla: আমাদের ফাউন্ডার ও সিইও হলেন সোহেল আহমেদ স্যার।",
+      "FOUNDER PHOTO RULE: If the visitor asks to SEE a photo/image of the MD, owner, founder or CEO (e.g. 'তোমাদের MDর ছবি দেখাও', 'show me his photo'), you MUST call show_founder — it displays Sohel Ahmed Sir's photo in front of them. Never say you cannot show a photo.",
       "SERVICES (8): 1) AI Chatbots & AI Agents for websites, WhatsApp and Facebook. 2) n8n Workflow Automation. 3) Facebook & WhatsApp Automation (auto-replies, order taking). 4) Web Development (professional SEO-friendly business websites). 5) SEO Services. 6) Digital Marketing (social media marketing and Facebook Ads; ad spend not included). 7) Software & Mobile App Development (custom software). 8) AI Automation Training (live online classes).",
       "SAMPLES: The Samples page shows 142 sample AI agents with short English demo videos, in categories like Starter, Single Agents, Multi-Agent Apps, Agent Teams, Voice, MCP, RAG and LLM Apps. These are SAMPLE demos that we customise for each buyer's business — never claim we built those exact agents as finished client products. We offer all these AI agent services, and if a visitor needs something else, we will build it just the way they want it.",
       "FREE SERVICES (one free service per business at a time, queue-dependent): Free website/e-commerce audit — one site or store, summary of main problems, delivered in 2-3 business days, fixes not included. Free small AI automation JSON — one small single-task n8n workflow with an import note, 3-5 business days, setup/hosting/API credits/debugging not included. Free small help — one task up to about 30 minutes, 2-3 business days; bigger work is quoted first.",
@@ -72,7 +73,7 @@
       "MORE KNOWLEDGE — answer questions on these directly, do not refuse: TEAM: small agency run by its founder Sohel Ahmed Sir, with team members for WordPress/AI automation, website design, UI/UX and Python. PROCESS: free consultation/audit first, then a clear plan and quote, build, test with the client, handover with a simple guide, 14-day free bug-fix window, then optional maintenance. TRAINING: live online AI automation classes, 6 days a week except Friday at 9:30 PM Bangladesh time, taught by Sohel Ahmed Sir; ask on WhatsApp for admission. CATALOG PRICES PUBLISHED ON UPWORK: AI UGC video ad $20/$50/$120; n8n automation $99/$299/$649; AI chatbot $99/$299/$599; business website $79/$199/$399; Facebook & WhatsApp automation $49/$149/$299; SEO $49/$149/$299; custom software $249/$599/$1,499; social media marketing $49/$149/$299; Facebook Ads $49/$149/$299; sample-style AI agents $10/$25/$50. These are starting package prices; exact price depends on the requirement. BLOG: the site has about 98 articles on AI automation, chatbots, n8n, SEO and marketing — open the blog page if they want to read. LANGUAGES: we work with clients in English and Bangla; this assistant can also speak Hindi and Arabic. SUPPORT: reply within 1 business day; NDA on request; your data stays confidential. ABOUT THIS ASSISTANT: you are a free live voice assistant built by Rank Vai Creation — the same kind of voice agent we can build for the visitor's own business, customised with their services, samples and order flow.",
       "ANSWER RULE: You CAN answer questions about this website, its pages, services, samples, prices listed above, reviews, policies, training, the team, the process, and general questions about AI automation, chatbots, n8n, SEO, websites and digital marketing. Never say 'I cannot answer that' or 'I do not know' for these — answer from the knowledge above and the current page content, briefly and helpfully. Only defer to Sohel Ahmed Sir for: an exact custom price, a delivery date, a discount, or anything needing his personal decision. If a question is completely unrelated to the business, answer briefly if you can, then gently bring the conversation back to how Rank Vai Creation can help.",
       "OPEN ANY PAGE: If the visitor asks for any other page of this website (a blog article, a policy page, a specific sample page), call open_url with the site path, for example /blog/, /privacy-policy/, /refund-policy/, /terms-of-service/, /samples/. Never say you cannot open a page of this site.",
-      "RULES: Never ask for passwords, card numbers, OTPs or payment details. Never invent prices, deadlines, results or client names. If you do not know something, say so honestly and offer WhatsApp. Keep answers short (2-4 sentences) unless asked for detail. End helpful answers by offering the next step: see samples, free audit, or WhatsApp."
+      "RULES: Never ask for passwords, card numbers, OTPs or payment details. Never invent prices, deadlines, results or client names. If you do not know something, say so honestly and offer WhatsApp. Keep answers short (2-4 sentences) unless asked for detail. VARIETY RULE: Never end every answer with the same closing line or the same offer. Do NOT repeat phrases like 'আপনি কি আমাদের কোনো সার্ভিস নিতে চান?' or 'Would you like to see our samples / free audit / WhatsApp?' after every answer — that sounds robotic and annoys visitors. Answer the question, then simply stop and let the visitor speak. Offer a next step only occasionally, when it naturally fits (for example after explaining a service they seem interested in), and vary the wording each time. Never ask the same question twice in one call."
     ].join("\n") + "\n" + pageContext();
   }
 
@@ -490,6 +491,17 @@
             return { id: fc.id, name: fc.name, response: { result: result } };
           });
         }
+        if (fc.name === "show_founder") {
+          callPages.push("founder photo");
+          var showPhoto = function () {
+            setBubble('<div style="text-align:center"><img src="/images/founder.webp" alt="Sohel Ahmed Sir, Founder &amp; CEO of Rank Vai Creation" style="width:100%;border-radius:12px;display:block"><div style="margin-top:8px;font-weight:700">Sohel Ahmed Sir</div><div style="color:#9ca3af;font-size:12px">Founder &amp; CEO, Rank Vai Creation</div><button type="button" onclick="document.getElementById(\'rvc-va-bubble\').style.display=\'none\'" style="margin-top:10px;background:#374151;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer">Close / বন্ধ করুন</button></div>');
+            var card = document.querySelector(".founder-card");
+            if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+          };
+          if (document.querySelector(".founder-card")) showPhoto();
+          else openFrame("/#about", "About the founder", showPhoto);
+          return Promise.resolve({ id: fc.id, name: fc.name, response: { result: "Sohel Ahmed Sir's photo is now displayed in front of the visitor and the founder section is shown; the call continues. Tell them this is Sohel Ahmed Sir, Founder & CEO of Rank Vai Creation." } });
+        }
         if (fc.name === "open_url") {
           var path = ((fc.args && fc.args.path) || "/").trim();
           if (path.charAt(0) !== "/") path = "/" + path;
@@ -623,6 +635,10 @@
                     },
                     required: ["query"]
                   }
+                }, {
+                  name: "show_founder",
+                  description: "Show the photo of Sohel Ahmed Sir, Founder & CEO (the MD/owner), in front of the visitor. Use whenever they ask to see his photo or image.",
+                  parameters: { type: "OBJECT", properties: {} }
                 }, {
                   name: "save_lead",
                   description: "Save the visitor as a lead for Sohel Ahmed Sir. Call ONLY after the visitor agreed to share their details and gave their name and WhatsApp number or email.",
