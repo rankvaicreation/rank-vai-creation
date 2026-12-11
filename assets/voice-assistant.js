@@ -54,7 +54,7 @@
   /* ---------- UI ---------- */
   var css = document.createElement("style");
   css.textContent =
-    "#rvc-va-btn{position:fixed;left:18px;bottom:18px;z-index:99990;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;border:none;border-radius:999px;padding:8px 18px 8px 8px;font:600 15px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 28px rgba(37,99,235,.45)}" +
+    "#rvc-va-btn{position:fixed;left:18px;bottom:18px;z-index:99990;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;border:none;border-radius:999px;padding:6px 14px 6px 6px;font:600 15px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 28px rgba(37,99,235,.45)}" +
     "#rvc-va-btn:hover{transform:translateY(-1px)}" +
     ".rvc-va-callbtn{background:#16a34a;color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 16px;font:700 14px system-ui,sans-serif;cursor:pointer;white-space:nowrap}" +
     ".rvc-va-endbtn{background:#dc2626;color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 16px;font:700 14px system-ui,sans-serif;cursor:pointer;white-space:nowrap;display:none}" +
@@ -89,7 +89,7 @@
 
   var btn = document.createElement("button");
   btn.id = "rvc-va-btn";
-  btn.innerHTML = '<video id="rvc-va-face" src="/assets/assistant-avatar.mp4" poster="/assets/assistant-avatar.webp" muted loop playsinline preload="metadata" aria-label="Rank Vai Creation Agency Assistant" style="width:84px;height:84px;transition:width .4s,height .4s;border-radius:50%;object-fit:cover;border:2px solid #fff;flex:none;background:#fff"></video><span style="text-align:left;line-height:1.25"><span style="display:block;font-size:13px;font-weight:700">Rank Vai Creation Agency Assistant</span><span id="rvc-va-calllabel" style="display:block;font-size:13px;font-weight:800">🔴 Live Talking — Talk for free</span></span><span class="rvc-va-callbtn" id="rvc-va-callnow">📞 Call</span><span class="rvc-va-endbtn" id="rvc-va-endnow">📴 End Call</span>';
+  btn.innerHTML = '<video id="rvc-va-face" src="/assets/assistant-avatar.mp4" poster="/assets/assistant-avatar.webp" muted loop playsinline preload="metadata" aria-label="Rank Vai Creation Agency Assistant" style="width:64px;height:64px;transition:width .4s,height .4s;border-radius:50%;object-fit:cover;border:2px solid #fff;flex:none;background:#fff"></video><span style="text-align:left;line-height:1.25"><span style="display:block;font-size:13px;font-weight:700">Rank Vai Creation Agency Assistant</span><span id="rvc-va-calllabel" style="display:block;font-size:13px;font-weight:800">🔴 Live Talking — Talk for free</span></span><span class="rvc-va-callbtn" id="rvc-va-callnow">📞 Call</span><span class="rvc-va-endbtn" id="rvc-va-endnow">📴 End Call</span>';
   btn.setAttribute("aria-label", "Call the voice assistant");
   document.body.appendChild(btn);
 
@@ -126,14 +126,30 @@
   frame.innerHTML = '<div id="rvc-va-framebar"><span id="rvc-va-frametitle"></span><button id="rvc-va-frameclose" type="button">✕ Close / বন্ধ করুন</button></div><iframe id="rvc-va-iframe" title="Rank Vai Creation page"></iframe>';
   document.body.appendChild(frame);
   function openFrame(url, label) {
-    document.getElementById("rvc-va-frametitle").textContent = label;
-    document.getElementById("rvc-va-iframe").src = url + (url.indexOf("?") === -1 ? "?" : "&") + "va-frame=1&v=" + Date.now();
-    frame.style.display = "flex";
+    // Soft navigation: load the page into this same tab without reloading,
+    // so the call continues and the visitor can keep using the mouse.
+    fetch(url).then(function (r) { return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, "text/html");
+      document.title = doc.title;
+      var keep = [btn, bubble, frame, panel];
+      Array.prototype.slice.call(document.body.childNodes).forEach(function (n) {
+        if (keep.indexOf(n) === -1) document.body.removeChild(n);
+      });
+      Array.prototype.slice.call(doc.body.childNodes).forEach(function (n) {
+        document.body.insertBefore(document.importNode(n, true), btn);
+      });
+      // run the new page's own scripts (not the assistant again)
+      document.querySelectorAll("script").forEach(function (old) {
+        if (old.src && old.src.indexOf("voice-assistant") !== -1) return;
+        var sc = document.createElement("script");
+        if (old.src) sc.src = old.src; else sc.textContent = old.textContent;
+        old.parentNode.replaceChild(sc, old);
+      });
+      history.pushState({}, "", url);
+      window.scrollTo(0, 0);
+    }).catch(function () { location.href = url; });
   }
-  function closeFrame() {
-    frame.style.display = "none";
-    document.getElementById("rvc-va-iframe").src = "about:blank";
-  }
+  function closeFrame() { frame.style.display = "none"; }
   document.getElementById("rvc-va-frameclose").onclick = closeFrame;
 
   var $ = function (id) { return document.getElementById(id); };
@@ -229,9 +245,7 @@
     a.target = "_blank";
     a.rel = "noopener";
     a.textContent = "Open: " + p.label;
-    pagesEl.innerHTML = "";
-    pagesEl.appendChild(a);
-    pagesEl.style.display = "block";
+    pagesEl.innerHTML = ""; pagesEl.style.display = "none";
     // Same-page anchors scroll in place. Other internal pages navigate in
     // the SAME tab (window.open from a websocket callback is popup-blocked)
     // and the call auto-resumes on the new page via sessionStorage.
@@ -318,7 +332,7 @@
     var cl = document.getElementById("rvc-va-calllabel");
     if (cl) cl.textContent = "🔴 Live Talking…";
     var fc = document.getElementById("rvc-va-face");
-    if (fc) { fc.style.width = "110px"; fc.style.height = "110px"; }
+    if (fc) { fc.style.width = "84px"; fc.style.height = "84px"; }
     var cb = document.getElementById("rvc-va-callnow"); if (cb) cb.style.display = "none";
     var eb = document.getElementById("rvc-va-endnow"); if (eb) eb.style.display = "inline-block";
     setBubble("");
