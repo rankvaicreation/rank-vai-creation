@@ -15,10 +15,11 @@
 
 ## Blog
 
-- [Blog](https://rank-vai-creation.vercel.app/blog/): All 97 articles — AI automation, n8n workflows, chatbots, SEO and website growth.
+- [Blog](https://rank-vai-creation.vercel.app/blog/): All 98 articles — AI automation, n8n workflows, chatbots, SEO and website growth.
 
 ## Articles
 
+- [AI Receptionist for Dental Clinics: Never Miss a Patient Call Again](https://rank-vai-creation.vercel.app/articles/ai-receptionist-for-dental-clinics-never-miss-a-patient-call/): An AI receptionist for dental clinics answers every patient call, books appointments and sends reminders — even after hours. Here is how it works.
 - [Hire an SEO Agency: 10 Questions to Ask Before You Sign](https://rank-vai-creation.vercel.app/articles/hire-an-seo-agency-10-questions-before-you-sign/): Hiring an SEO agency? These 10 questions separate honest agencies from sales pitches — what they will do, how they report, and who owns the work.
 - [Real Estate Chatbot Scripts: 15 Messages That Turn Enquiries into Viewings](https://rank-vai-creation.vercel.app/articles/real-estate-chatbot-scripts-messages-that-turn-enquiries-into-viewings/): 15 copy-ready real estate chatbot scripts — greetings, qualification, viewing booking, follow-ups and handover lines that turn enquiries into viewings.
 - [Mobile App Development for Small Business: When an App Earns Its Keep — and When It Doesn't](https://rank-vai-creation.vercel.app/articles/mobile-app-development-for-small-business-when-an-app-earns-its-keep/): Does your small business need a mobile app? See when an app earns its keep, when a website is enough, and how to choose the right developer.
