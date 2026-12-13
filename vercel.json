@@ -38,6 +38,51 @@
       "source": "/services/:slug",
       "destination": "/services/:slug/",
       "statusCode": 301
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog/",
+      "statusCode": 308
+    },
+    {
+      "source": "/samples",
+      "destination": "/samples/",
+      "statusCode": 308
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy/",
+      "statusCode": 308
+    },
+    {
+      "source": "/terms-of-service",
+      "destination": "/terms-of-service/",
+      "statusCode": 308
+    },
+    {
+      "source": "/refund-policy",
+      "destination": "/refund-policy/",
+      "statusCode": 308
+    },
+    {
+      "source": "/data-security-and-confidentiality",
+      "destination": "/data-security-and-confidentiality/",
+      "statusCode": 308
+    },
+    {
+      "source": "/client-onboarding-process",
+      "destination": "/client-onboarding-process/",
+      "statusCode": 308
+    },
+    {
+      "source": "/maintenance-and-support",
+      "destination": "/maintenance-and-support/",
+      "statusCode": 308
+    },
+    {
+      "source": "/meeting-translator",
+      "destination": "/meeting-translator/",
+      "statusCode": 308
     }
   ]
 }

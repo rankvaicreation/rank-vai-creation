@@ -38,11 +38,11 @@
 <meta property="og:description" content="AI automation agency in Mirpur, Kushtia — n8n workflows, AI chatbots and agents, SEO and WordPress websites for small businesses worldwide." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://rank-vai-creation.vercel.app/" />
-<meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiI5-piWoYbLaaHnMYJnYJPOxuqjnwcoHfu7wlJXmoTML0fFGSjVz_8XBfuGItj0rZTptSjIeEXrvPFImPS3On3st6qsFPAPHxWq1RBXcvb-oxeaU2sp9K5PIEmtq54tk6j7BEpUih6x59Mp_5hT4i6ic78pmdnnUlM4qOUuuTFZ8bRmpltyDuwdf5fxyDb/s2192/media-generation-rank-vai-creation-social-card-0-853a3966-6e15-4d7f-acf2-b8fe9faad8b9.jpg" />
+<meta property="og:image" content="https://rank-vai-creation.vercel.app/assets/og-home.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Rank Vai Creation — AI Automation Agency in Bangladesh" />
 <meta name="twitter:description" content="AI automation agency in Mirpur, Kushtia — n8n workflows, AI chatbots and agents, SEO and WordPress websites for small businesses worldwide." />
-<meta name="twitter:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiI5-piWoYbLaaHnMYJnYJPOxuqjnwcoHfu7wlJXmoTML0fFGSjVz_8XBfuGItj0rZTptSjIeEXrvPFImPS3On3st6qsFPAPHxWq1RBXcvb-oxeaU2sp9K5PIEmtq54tk6j7BEpUih6x59Mp_5hT4i6ic78pmdnnUlM4qOUuuTFZ8bRmpltyDuwdf5fxyDb/s2192/media-generation-rank-vai-creation-social-card-0-853a3966-6e15-4d7f-acf2-b8fe9faad8b9.jpg" />
+<meta name="twitter:image" content="https://rank-vai-creation.vercel.app/assets/og-home.jpg" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -169,7 +169,12 @@
     else window.addEventListener("load", function(){ setTimeout(loadGtag, 2000); });
   })();
 </script>
-<link rel="icon" href="data:," />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<meta name="theme-color" content="#6D28D9" />
 <title>Rank Vai Creation — AI Automation Agency in Bangladesh</title>
 <!-- Fonts are self-hosted (see @font-face in the stylesheet below).
      Preload only the two files used above the fold: Sora (hero headline)
@@ -1622,7 +1627,6 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
   </div>
 </div>
 
-<script src="assets/articles.js"></script>
 <script>
 var HOME_TITLE = document.title;
 var HOME_DESC = "AI automation agency in Mirpur, Kushtia — n8n workflows, AI chatbots and agents, SEO and WordPress websites for small businesses worldwide.";
@@ -1633,10 +1637,38 @@ var HOME_DESC = "AI automation agency in Mirpur, Kushtia — n8n workflows, AI c
 var WELCOME_SLUG = "welcome-to-rank-vai-creation";
 /* Articles arrive newest-first in the data file; sort by date descending
    anyway so the homepage always shows the true latest four. */
-var sortedArticles = ARTICLES.filter(function(a){ return a && a.slug !== WELCOME_SLUG; });
-sortedArticles.sort(function(x, y){
-  return (Date.parse(y.date) || 0) - (Date.parse(x.date) || 0);
-});
+/* SEO fix 14 Dec 2026: the full articles database (assets/articles.js,
+   ~856 KB) is NOT loaded on the homepage any more. The latest-4 cards are
+   baked into the HTML above (daily article runs rotate those baked cards),
+   so the homepage needs no article data at all. The full file is lazy-loaded
+   only when a visitor opens the in-page blog archive (#blog) or an article
+   (#article/<slug>) view. */
+var sortedArticles = [];
+var articlesLoaded = false;
+var articlesLoading = false;
+var articlesWaiters = [];
+function ensureArticles(cb){
+  if (articlesLoaded){ if (cb) cb(); return; }
+  if (cb) articlesWaiters.push(cb);
+  if (articlesLoading) return;
+  articlesLoading = true;
+  var s = document.createElement("script");
+  s.src = "assets/articles.js";
+  s.onload = function(){
+    sortedArticles = (typeof ARTICLES !== "undefined" ? ARTICLES : []).filter(function(a){ return a && a.slug !== WELCOME_SLUG; });
+    sortedArticles.sort(function(x, y){
+      return (Date.parse(y.date) || 0) - (Date.parse(x.date) || 0);
+    });
+    cats = ["All"];
+    sortedArticles.forEach(function(a){ if (cats.indexOf(a.category) === -1) cats.push(a.category); });
+    articlesLoaded = true; articlesLoading = false;
+    renderBlogChips(); renderBlogGrid();
+    var waiters = articlesWaiters; articlesWaiters = [];
+    waiters.forEach(function(fn){ fn(); });
+  };
+  s.onerror = function(){ articlesLoading = false; articlesWaiters = []; };
+  document.head.appendChild(s);
+}
 
 var homeView = document.getElementById("homeView");
 var blogView = document.getElementById("blogView");
@@ -1696,6 +1728,8 @@ function makeArtCard(a, returnTo){
    many articles are published. */
 var homeGrid = document.getElementById("artGrid");
 function renderHomeGrid(){
+  /* Before the lazy load, keep the baked latest-4 cards and baked total. */
+  if (!articlesLoaded) return;
   homeGrid.innerHTML = "";
   sortedArticles.slice(0, 4).forEach(function(a){ homeGrid.appendChild(makeArtCard(a, "home")); });
   var total = document.getElementById("homeArtTotal");
@@ -1753,7 +1787,7 @@ function renderBlogGrid(){
   blogCount.appendChild(document.createTextNode(list.length === sortedArticles.length ? " articles · newest first" : " matching articles · newest first"));
   blogLoadMoreRow.hidden = blogShown >= list.length;
 }
-blogSearch.addEventListener("input", function(){ blogShown = BLOG_PAGE; renderBlogGrid(); });
+blogSearch.addEventListener("input", function(){ blogShown = BLOG_PAGE; if (articlesLoaded) renderBlogGrid(); else ensureArticles(null); });
 document.getElementById("blogLoadMore").addEventListener("click", function(){
   blogShown += BLOG_PAGE; renderBlogGrid();
 });
@@ -2032,6 +2066,7 @@ function redirectWelcomeHome(){
 
 function openArticle(slug, push, returnTo){
   if (slug === WELCOME_SLUG){ redirectWelcomeHome(); return; }
+  if (!articlesLoaded){ ensureArticles(function(){ openArticle(slug, push, returnTo); }); return; }
   var idx = -1;
   for (var i = 0; i < sortedArticles.length; i++) if (sortedArticles[i].slug === slug) idx = i;
   if (idx === -1) return;
@@ -2085,6 +2120,7 @@ function showHome(anchor){
   } else window.scrollTo(0, 0);
 }
 function showBlog(push){
+  ensureArticles(null);
   currentSlug = null;
   currentView = "blog";
   articleView.style.display = "none";
@@ -2459,8 +2495,7 @@ reviewForm.addEventListener("submit", function(e){
 });
 
 renderHomeGrid();
-renderBlogChips();
-renderBlogGrid();
+if (articlesLoaded){ renderBlogChips(); renderBlogGrid(); }
 route();
 
 </script>
