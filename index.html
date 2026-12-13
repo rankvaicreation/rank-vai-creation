@@ -9,7 +9,7 @@
      address — /articles/welcome-to-rank-vai-creation/ or the in-page
      #article/welcome-to-rank-vai-creation route — lands on the homepage
      instead. It is kept out of the article list on purpose, so the
-     archive stays at 101 articles. Runs before anything renders. */
+     archive stays at 102 articles. Runs before anything renders. */
   (function(){
     var WELCOME_SLUG = "welcome-to-rank-vai-creation";
     try {
@@ -790,8 +790,8 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
       <div class="stat"><b>5</b><span>Team members, each a specialist</span></div>
       <div class="stat"><b>16</b><span>Nodes in our SEO audit workflow</span></div>
       <div class="stat"><b>100<em>/100</em></b><span>SEO score on our own site</span></div>
-      <div class="stat"><b>212</b><span>Live backlinks earned</span></div>
-      <div class="stat"><b>101</b><span>Articles published on our blog</span></div>
+      <div class="stat"><b>225</b><span>Live backlinks earned</span></div>
+      <div class="stat"><b>102</b><span>Articles published on our blog</span></div>
       <div class="stat"><b>6</b><span>Days a week Sohel teaches live AI automation classes</span></div>
     </div>
   </div>
@@ -955,7 +955,7 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
             <span class="cat">Content · SEO</span>
             <h3>The Rank <span class="vai-fix">Vai</span> Creation blog</h3>
             <p>Our own blog is the agency's proof of work: original articles on AI automation, SEO and WordPress, published on a steady schedule and audited every week by the same 16-node workflow described above.</p>
-            <div class="metrics"><span>101 articles</span><span>212 live backlinks</span><span>100/100 SEO score</span></div>
+            <div class="metrics"><span>102 articles</span><span>225 live backlinks</span><span>100/100 SEO score</span></div>
             <a class="case-link" href="/blog/">Read the blog →</a>
           </div>
         </article>
@@ -1175,7 +1175,14 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
       </div>
       <p style="margin:-18px 0 22px;color:var(--ink2);font-size:15px;font-weight:600">Showing the <b style="color:var(--ink)">latest 4 articles</b> — newest first. Every article lives on the Blog page.</p>
       <div class="art-grid" id="artGrid">
-<a class="art-card" href="/articles/n8n-automation-for-gyms-and-fitness-studios-turn-free-trials-into-members/" aria-label="Read article: n8n Automation for Gyms and Fitness Studios: Turn Free Trials into Members Without Chasing Leads by Hand">
+<a class="art-card" href="/articles/ai-receptionist-for-salons-and-spas-every-call-answered-every-chair-booked/" aria-label="Read article: AI Receptionist for Salons and Spas: Every Call Answered, Every Chair Booked">
+          <img class="art-photo" src="assets/sohel-golden-mic-portrait.webp" alt="Sohel Ahmed, Founder &amp; CEO of Rank Vai Creation, in the studio with a golden microphone" width="1199" height="1312" loading="lazy" />
+          <div class="meta"><span class="cat">Industries</span><span class="date">13 Dec 2026 · 6 min read</span></div>
+          <h3>AI Receptionist for Salons and Spas: Every Call Answered, Every Chair Booked</h3>
+          <p>The phone rings while your hands are in someone's hair. Here is how an AI receptionist answers, books and reminds — without a full-time front desk.</p>
+          <span class="readmore">Read the guide →</span>
+        </a>
+        <a class="art-card" href="/articles/n8n-automation-for-gyms-and-fitness-studios-turn-free-trials-into-members/" aria-label="Read article: n8n Automation for Gyms and Fitness Studios: Turn Free Trials into Members Without Chasing Leads by Hand">
           <img class="art-photo" src="assets/sohel-studio-colleague.jpg" alt="Sohel Ahmed, Founder &amp; CEO of Rank Vai Creation, with a colleague in the studio" width="960" height="768" loading="lazy" />
           <div class="meta"><span class="cat">Industries</span><span class="date">13 Dec 2026 · 6 min read</span></div>
           <h3>n8n Automation for Gyms and Fitness Studios: Turn Free Trials into Members Without Chasing Leads by Hand</h3>
@@ -1196,16 +1203,9 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
           <p>Your website is often your hardest-working salesperson. Before you hire a WordPress developer to build or fix it, these nine checks protect your ownership, your speed and your sanity.</p>
           <span class="readmore">Read the guide →</span>
         </a>
-        <a class="art-card" href="/articles/ai-receptionist-for-dental-clinics-never-miss-a-patient-call/" aria-label="Read article: AI Receptionist for Dental Clinics: Never Miss a Patient Call Again">
-          <img class="art-photo" src="assets/sohel-studio-portrait.webp" alt="Sohel Ahmed, Founder &amp; CEO of Rank Vai Creation, in his studio with a golden microphone and a Dream Big poster behind him" width="1312" height="1199" loading="lazy" />
-          <div class="meta"><span class="cat">Industries</span><span class="date">11 Dec 2026 · 6 min read</span></div>
-          <h3>AI Receptionist for Dental Clinics: Never Miss a Patient Call Again</h3>
-          <p>A missed call at a dental clinic is often a patient who books with the next practice on the list. An AI receptionist answers every call, books the appointment and follows up — without adding front-desk staff.</p>
-          <span class="readmore">Read the guide →</span>
-        </a>
       </div>
       <div class="view-all-row">
-        <p>That is the latest 4 of <b id="homeArtTotal">101</b> articles. The full archive — with search and topic filters — is on the Blog page.</p>
+        <p>That is the latest 4 of <b id="homeArtTotal">102</b> articles. The full archive — with search and topic filters — is on the Blog page.</p>
         <a class="btn btn-dark" href="/blog/">View all articles <span class="arr">→</span></a>
       </div>
     </div>
@@ -1629,7 +1629,7 @@ var HOME_DESC = "AI automation agency in Mirpur, Kushtia — n8n workflows, AI c
 /* The welcome post is not an article: it is excluded from the list
    entirely (its address redirects to the homepage — see the redirect
    in the <head> and in openArticle/route below), so the total stays
-   at 101 articles. */
+   at 102 articles. */
 var WELCOME_SLUG = "welcome-to-rank-vai-creation";
 /* Articles arrive newest-first in the data file; sort by date descending
    anyway so the homepage always shows the true latest four. */
