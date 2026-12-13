@@ -283,3 +283,21 @@
 - WhatsApp: https://wa.me/8801307261565
 - Email: sohel.mirpur27@gmail.com
 - Founder: Sohel Ahmed, Founder & CEO, Rank Vai Creation, Mirpur, Kushtia, Bangladesh
+
+## Website Samples
+
+- [Sample Websites](https://rank-vai-creation.vercel.app/samples/websites/): Six live fictional demo websites (restaurant, dental clinic, e-commerce, real estate, gym, law firm) customised on order.
+- [Sample restaurant website — Spice Route Kitchen](https://rank-vai-creation.vercel.app/samples/websites/restaurant/)
+- [Sample dental clinic website — BrightSmile Dental Clinic](https://rank-vai-creation.vercel.app/samples/websites/dental-clinic/)
+- [Sample e-commerce website — UrbanNest Store](https://rank-vai-creation.vercel.app/samples/websites/ecommerce-store/)
+- [Sample real estate website — Harbour & Co. Estates](https://rank-vai-creation.vercel.app/samples/websites/real-estate/)
+- [Sample gym website — PulseFit Studio](https://rank-vai-creation.vercel.app/samples/websites/gym-fitness/)
+- [Sample law firm website — Sterling & Hart Solicitors](https://rank-vai-creation.vercel.app/samples/websites/law-firm/)
+
+## SEO Samples
+
+- [Sample SEO Work](https://rank-vai-creation.vercel.app/samples/seo/): Sample SEO audit, keyword plan, local SEO plan and content roadmap; all data fictional/illustrative.
+- [Sample SEO Audit Report](https://rank-vai-creation.vercel.app/samples/seo/seo-audit-report/)
+- [Sample Keyword Research Plan](https://rank-vai-creation.vercel.app/samples/seo/keyword-research-plan/)
+- [Sample Local SEO & Google Business Profile Plan](https://rank-vai-creation.vercel.app/samples/seo/local-seo-plan/)
+- [Sample SEO Content Roadmap](https://rank-vai-creation.vercel.app/samples/seo/seo-content-roadmap/)
