@@ -70,6 +70,17 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
 .pg-btn:disabled{opacity:.4;cursor:default}
 .pg-btn.prevnext{padding:0 16px}
 @media (max-width:700px){.sample-grid{grid-template-columns:1fr}}
+
+.section-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0 0 44px}
+.section-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(18,18,24,.05),0 18px 38px -20px rgba(76,29,149,.22);transition:transform .25s,box-shadow .25s}
+.section-card:hover{transform:translateY(-5px);box-shadow:0 30px 55px -26px rgba(76,29,149,.35)}
+.section-card .sc-icon{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#6D28D9,#9333EA 60%,#D946EF);color:#fff;display:grid;place-items:center;margin-bottom:18px}
+.section-card .sc-icon svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.section-card .sc-count{font-family:Sora,system-ui,sans-serif;font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--violet-deep)}
+.section-card h2{font-family:Sora,system-ui,sans-serif;font-size:21px;margin:8px 0 8px}
+.section-card p{color:var(--muted);font-size:15.5px;margin:0 0 20px;flex:1}
+.section-card .btn{margin-top:auto}
+@media(max-width:860px){.section-cards{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261211o" />
 <script defer src="/_vercel/insights/script.js"></script>
@@ -78,22 +89,15 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
 <header><div class="wrap topbar"><a class="brand" href="/">Rank Vai <span>Creation</span></a><nav><a href="/">Home</a><a href="/#services">Services</a><a href="/samples/" class="active">Samples</a><a href="/blog/">Blog</a><a href="mailto:sohel.mirpur27@gmail.com">Contact</a></nav></div></header>
 <main><div class="wrap">
 <span class="chip">Samples — Rank Vai Creation</span>
-<h1>Sample AI Agents</h1>
-<p class="lede">See what I can build for your business — sample projects I customize for clients.</p>
+<h1>Samples — See What We Can Build</h1>
+<p class="lede">AI agents, full websites and SEO work — real samples you can open, watch and click through, customised for your business on order.</p>
 <p class="honest">Demo videos created by Rank Vai Creation.</p>
-<div id="more-sample-sections" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 30px">
-<div style="background:#fff;border:1px solid #E6DFD2;border-radius:16px;padding:24px;box-shadow:0 10px 30px -20px rgba(0,0,0,.25)">
-<div style="font-size:34px">🌐</div>
-<h2 style="font-family:Sora,system-ui,sans-serif;font-size:21px;margin:8px 0 6px">Website Samples</h2>
-<p style="color:#44454d;margin:0 0 14px">Six live demo websites you can click through — restaurant, dental clinic, e-commerce store, real estate, gym and law firm.</p>
-<a class="btn" href="/samples/websites/">See website samples →</a></div>
-<div style="background:#fff;border:1px solid #E6DFD2;border-radius:16px;padding:24px;box-shadow:0 10px 30px -20px rgba(0,0,0,.25)">
-<div style="font-size:34px">📈</div>
-<h2 style="font-family:Sora,system-ui,sans-serif;font-size:21px;margin:8px 0 6px">SEO Samples</h2>
-<p style="color:#44454d;margin:0 0 14px">Sample SEO audit report, keyword research plan, local SEO plan and content roadmap — with clearly labelled sample data.</p>
-<a class="btn" href="/samples/seo/">See SEO samples →</a></div>
+<div class="section-cards">
+<div class="section-card"><div class="sc-icon"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M12 4h.01"/><circle cx="9.5" cy="13" r="1" fill="#fff"/><circle cx="14.5" cy="13" r="1" fill="#fff"/><path d="M9.5 16.5h5"/></svg></div><div class="sc-count">142</div><h2>AI Agent Samples</h2><p>Sample AI agents with demo videos — chatbots, voice agents, research, sales and support agents we customise for your business.</p><a class="btn" href="#ai-agents">See AI agent samples ↓</a></div>
+<div class="section-card"><div class="sc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></div><div class="sc-count">6</div><h2>Website Samples</h2><p>Full demo websites you can click through — restaurant, dental clinic, e-commerce store, real estate, gym and law firm.</p><a class="btn" href="/samples/websites/">See website samples →</a></div>
+<div class="section-card"><div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><div class="sc-count">4</div><h2>SEO Samples</h2><p>Sample SEO audit report, keyword research plan, local SEO plan and content roadmap — with clearly labelled sample data.</p><a class="btn" href="/samples/seo/">See SEO samples →</a></div>
 </div>
-<h2 style="font-family:Sora,system-ui,sans-serif;font-size:24px;margin:0 0 6px">Sample AI Agents</h2>
+<h2 id="ai-agents" style="font-family:Sora,system-ui,sans-serif;font-size:24px;margin:0 0 6px;scroll-margin-top:24px">AI Agent Samples</h2>
 <p style="color:#5B5B66;margin:0 0 18px">142 sample AI agents with demo videos — search and filter below.</p>
 
 <div class="finder">
