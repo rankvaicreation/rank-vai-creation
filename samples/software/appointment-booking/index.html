@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Appointment Booking App | Rank Vai Creation</title>
+<meta name="description" content="Sample appointment booking app by Rank Vai Creation: pick a day and time, instant confirmation and automatic reminders. Fictional sample data.">
+<link rel="canonical" href="https://rank-vai-creation.vercel.app/samples/software/appointment-booking/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website"><meta property="og:title" content="Sample Appointment Booking App — Rank Vai Creation">
+<meta property="og:description" content="Sample appointment booking app by Rank Vai Creation: pick a day and time, instant confirmation and automatic reminders. Fictional sample data."><meta property="og:url" content="https://rank-vai-creation.vercel.app/samples/software/appointment-booking/">
+<meta property="og:site_name" content="Rank Vai Creation">
+<meta property="og:image" content="https://rank-vai-creation.vercel.app/images/hero-team-office.webp">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-124NK78K0Z"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-124NK78K0Z');</script>
+<link rel="stylesheet" href="/assets/mobile.css?v=20261211o" />
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+.samplebar{background:#121218;color:#fff;text-align:center;padding:10px 16px;font:600 14px/1.5 system-ui,sans-serif}
+.samplebar a{color:#C4B5FD;font-weight:800}
+.rvc-cta{background:#4C1D95;color:#fff;border-radius:20px;padding:36px 28px;margin:44px auto;max-width:960px;text-align:center}
+.rvc-cta h2{margin:0 0 10px;font-size:clamp(22px,4vw,30px)}
+.rvc-cta p{opacity:.92;max-width:640px;margin:0 auto 22px;line-height:1.7}
+.rvc-cta-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.rvc-btn{background:#fff;color:#4C1D95;font-weight:800;text-decoration:none;padding:13px 24px;border-radius:999px}
+.rvc-btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#17171c;background:#FAF8F3;line-height:1.65}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;flex-wrap:wrap;gap:10px}
+.brand{font-weight:900;font-size:19px;color:#17171c;text-decoration:none}.brand span{color:#6D28D9}
+nav .links a{margin-left:18px;color:#17171c;text-decoration:none;font-weight:600;font-size:15px}
+.chip{display:inline-block;background:#F0EAFB;color:#4C1D95;font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px}
+.chip.real{background:#DCFCE7;color:#166534}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:14px 0 10px}
+h2.sec{font-size:clamp(22px,3.6vw,30px);margin:44px 0 8px}
+.lede{font-size:17.5px;color:#33343b;max-width:780px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:30px 0 10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0}
+.card{background:#fff;border:1px solid #E6DFD2;border-radius:16px;padding:26px;box-shadow:0 10px 30px -20px rgba(0,0,0,.25);display:flex;flex-direction:column}
+.card .big{font-size:38px}.card h2,.card h3{margin:8px 0 6px}
+.badge{display:inline-block;background:#F0EAFB;color:#4C1D95;font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:999px;align-self:flex-start}
+.badge.real{background:#DCFCE7;color:#166534}
+.card p{color:#44454d;flex:1}
+.btn{display:inline-block;background:#6D28D9;color:#fff;font-weight:800;text-decoration:none;padding:12px 22px;border-radius:999px;text-align:center}
+ul.tick{list-style:none;padding:0;margin:14px 0}ul.tick li{padding:7px 0 7px 30px;position:relative}
+ul.tick li:before{content:"✓";position:absolute;left:0;color:#16A34A;font-weight:900}
+.note{background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:14px 18px;font-size:14.5px;margin:20px 0}
+footer{text-align:center;color:#55565e;padding:6px 0 44px;font-size:14.5px}
+.app{background:#0F172A;border-radius:22px;padding:22px;color:#E2E8F0;margin:28px 0;box-shadow:0 30px 60px -30px rgba(15,23,42,.6)}
+.app .bar{display:flex;gap:8px;margin-bottom:18px}.app .bar i{width:12px;height:12px;border-radius:50%;display:block}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{background:#1E293B;border-radius:14px;padding:16px}.kpi small{color:#94A3B8;font-weight:700}.kpi b{display:block;font-size:26px;color:#fff}.kpi span{font-size:13px;font-weight:800}.up{color:#4ADE80}.down{color:#F87171}
+.panel{background:#1E293B;border-radius:14px;padding:18px;margin-top:14px}.panel h3{margin:0 0 12px;color:#fff;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th{text-align:left;color:#94A3B8;padding:8px;border-bottom:1px solid #334155}td{padding:9px 8px;border-bottom:1px solid #263449}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800}.p-green{background:#14532D;color:#86EFAC}.p-amber{background:#713F12;color:#FDE68A}.p-red{background:#7F1D1D;color:#FCA5A5}.p-blue{background:#1E3A8A;color:#93C5FD}
+.stockbar{height:8px;background:#334155;border-radius:99px;overflow:hidden;min-width:90px}.stockbar i{display:block;height:100%;background:#4ADE80}.stockbar i.low{background:#F87171}.stockbar i.mid{background:#FBBF24}
+.slots{display:flex;flex-wrap:wrap;gap:10px}.slot{background:#fff;border:2px solid #E6DFD2;border-radius:12px;padding:10px 16px;font-weight:800}.slot.sel{background:#6D28D9;color:#fff;border-color:#6D28D9}.slot.off{opacity:.4;text-decoration:line-through}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:16px 0}.day{background:#fff;border:1px solid #E6DFD2;border-radius:12px;text-align:center;padding:12px 4px;font-weight:700}.day.sel{background:#4C1D95;color:#fff}.day small{display:block;color:#888;font-weight:600}.day.sel small{color:#DDD6FE}
+.phones{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;margin:30px 0}
+.phone{width:250px;background:#111;border-radius:38px;padding:12px;box-shadow:0 30px 55px -25px rgba(0,0,0,.55)}
+.screen{background:#fff;border-radius:28px;overflow:hidden;height:500px;display:flex;flex-direction:column}
+.screen .ph{padding:16px 16px 8px;font-weight:900;font-size:17px}.screen .ps{padding:0 16px;color:#666;font-size:13px}
+.screen img{width:100%;height:150px;object-fit:cover}
+.prow{display:flex;gap:10px;padding:10px 16px;align-items:center;border-bottom:1px solid #F1F1F4}
+.prow img{width:52px;height:52px;border-radius:12px;object-fit:cover}.prow b{font-size:14px;display:block}.prow span{color:#6D28D9;font-weight:900;font-size:14px}
+.tabbar{margin-top:auto;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #EEE;font-size:11px;font-weight:800;color:#999}.tabbar b{color:#6D28D9}
+.pbtn{margin:14px 16px;background:#6D28D9;color:#fff;text-align:center;font-weight:900;padding:13px;border-radius:14px}
+.wave{display:flex;gap:5px;align-items:center;justify-content:center;height:90px;margin:10px 0}
+.wave i{width:7px;border-radius:99px;background:linear-gradient(#9333EA,#D946EF);display:block}
+.trybox{background:linear-gradient(135deg,#4C1D95,#7C3AED);color:#fff;border-radius:20px;padding:32px;text-align:center;margin:28px 0}
+.trybox h2{margin:0 0 8px}.trybox p{opacity:.93;max-width:620px;margin:0 auto}
+@media(max-width:760px){.grid,.grid3{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}nav .links{display:none}.days{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
+<div class="samplebar">Sample demo by <a href="/">Rank Vai Creation</a> — fictional business and sample data, built to show what we can make for you. <a href="/samples/software/">See all software samples</a></div>
+<div class="wrap">
+<nav><a class="brand" href="/">Rank Vai <span>Creation</span></a>
+<div class="links"><a href="/">Home</a><a href="/samples/">All samples</a><a href="/samples/websites/">Website samples</a><a href="/samples/seo/">SEO samples</a><a href="/samples/software/">Software samples</a><a href="/blog/">Blog</a></div></nav>
+<span class="chip">Software sample — sample data</span>
+<h1>Appointment Booking App</h1>
+<p class="lede">Customers book themselves — day, time, done in under a minute. No phone tag, no double bookings, and automatic reminders mean fewer no-shows.</p>
+<div class="card" style="margin:28px 0"><span class="badge">Sample booking screen</span>
+<h3 style="font-size:20px">Book a dental check-up</h3>
+<p style="flex:none">Choose a day:</p><div class="days"><div class="day"><small>Sat</small>13</div><div class="day"><small>Sun</small>14</div><div class="day"><small>Mon</small>15</div><div class="day sel"><small>Tue</small>16</div><div class="day"><small>Wed</small>17</div><div class="day"><small>Thu</small>18</div><div class="day"><small>Fri</small>19</div></div>
+<p style="flex:none">Available times — Tuesday 16:</p><div class="slots"><span class="slot">9:00 AM</span><span class="slot off">10:00 AM</span><span class="slot sel">11:30 AM</span><span class="slot">12:30 PM</span><span class="slot off">2:00 PM</span><span class="slot">3:30 PM</span><span class="slot">5:00 PM</span><span class="slot">6:30 PM</span></div>
+<p style="flex:none;margin-top:18px">✅ <b>Confirmed:</b> Tuesday 16 at 11:30 AM. A reminder will be sent the day before and one hour before.</p></div>
+<h2 class="sec">How it works for your business</h2>
+<div class="grid3">
+<div class="card"><div class="big">📲</div><h3>Customer books</h3><p>From your website, Facebook page or a link you share — they pick a free slot and get instant confirmation.</p></div>
+<div class="card"><div class="big">🔔</div><h3>Reminders go out</h3><p>Automatic SMS/WhatsApp reminders the day before and an hour before, so customers actually show up.</p></div>
+<div class="card"><div class="big">🗂️</div><h3>You see everything</h3><p>One calendar for your whole team — who is coming, which service, and who has paid an advance.</p></div>
+</div>
+<h2 class="sec">What you get when you order</h2>
+<ul class="tick">
+<li>Booking page with your services, staff, hours and prices</li>
+<li>Advance payment option (bKash/card) to reduce fake bookings</li>
+<li>Automatic reminders and reschedule/cancel by the customer</li>
+<li>Daily appointment list for you and your team</li>
+<li>Works for clinics, salons, gyms, tutors and consultants</li>
+</ul>
+<div class="note"><b>Sample data:</b> dates and times above are illustrative. Your app shows your real calendar and free slots.</div>
+<section class="rvc-cta"><h2>Want software like this for your business?</h2>
+<p>This is a sample. Rank Vai Creation will build yours customised — your name, your workflow, your customers — just the way you want it.</p>
+<div class="rvc-cta-btns"><a class="rvc-btn" href="/?service=Appointment%20Booking%20App#request-free-service">Get this for your business →</a>
+<a class="rvc-btn ghost" href="https://wa.me/8801307261565?text=Hello%20Rank%20Vai%20Creation%2C%20I%20would%20like%20software%20like%20the%20Sample%20Appointment%20Booking%20App%20sample." target="_blank" rel="noopener">Chat on WhatsApp</a>
+<a class="rvc-btn ghost" href="/?service=Free%20consultation#request-free-service">Book a free consultation</a></div></section>
+<footer>Honest samples by <a href="/">Rank Vai Creation</a> — fictional businesses and sample data, customised for you on order.</footer>
+</div>
+<script src="/assets/voice-assistant.js?v=20261211o" defer></script>
+</body></html>

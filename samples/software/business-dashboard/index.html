@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Business Dashboard — Sales, Orders & Revenue | Rank Vai Creation</title>
+<meta name="description" content="Sample business dashboard by Rank Vai Creation: KPI cards, weekly sales chart and recent orders. Fictional sample data, customised for your business.">
+<link rel="canonical" href="https://rank-vai-creation.vercel.app/samples/software/business-dashboard/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website"><meta property="og:title" content="Sample Business Dashboard — Sales, Orders & Revenue — Rank Vai Creation">
+<meta property="og:description" content="Sample business dashboard by Rank Vai Creation: KPI cards, weekly sales chart and recent orders. Fictional sample data, customised for your business."><meta property="og:url" content="https://rank-vai-creation.vercel.app/samples/software/business-dashboard/">
+<meta property="og:site_name" content="Rank Vai Creation">
+<meta property="og:image" content="https://rank-vai-creation.vercel.app/images/hero-team-office.webp">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-124NK78K0Z"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-124NK78K0Z');</script>
+<link rel="stylesheet" href="/assets/mobile.css?v=20261211o" />
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+.samplebar{background:#121218;color:#fff;text-align:center;padding:10px 16px;font:600 14px/1.5 system-ui,sans-serif}
+.samplebar a{color:#C4B5FD;font-weight:800}
+.rvc-cta{background:#4C1D95;color:#fff;border-radius:20px;padding:36px 28px;margin:44px auto;max-width:960px;text-align:center}
+.rvc-cta h2{margin:0 0 10px;font-size:clamp(22px,4vw,30px)}
+.rvc-cta p{opacity:.92;max-width:640px;margin:0 auto 22px;line-height:1.7}
+.rvc-cta-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.rvc-btn{background:#fff;color:#4C1D95;font-weight:800;text-decoration:none;padding:13px 24px;border-radius:999px}
+.rvc-btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#17171c;background:#FAF8F3;line-height:1.65}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;flex-wrap:wrap;gap:10px}
+.brand{font-weight:900;font-size:19px;color:#17171c;text-decoration:none}.brand span{color:#6D28D9}
+nav .links a{margin-left:18px;color:#17171c;text-decoration:none;font-weight:600;font-size:15px}
+.chip{display:inline-block;background:#F0EAFB;color:#4C1D95;font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px}
+.chip.real{background:#DCFCE7;color:#166534}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:14px 0 10px}
+h2.sec{font-size:clamp(22px,3.6vw,30px);margin:44px 0 8px}
+.lede{font-size:17.5px;color:#33343b;max-width:780px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:30px 0 10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0}
+.card{background:#fff;border:1px solid #E6DFD2;border-radius:16px;padding:26px;box-shadow:0 10px 30px -20px rgba(0,0,0,.25);display:flex;flex-direction:column}
+.card .big{font-size:38px}.card h2,.card h3{margin:8px 0 6px}
+.badge{display:inline-block;background:#F0EAFB;color:#4C1D95;font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:999px;align-self:flex-start}
+.badge.real{background:#DCFCE7;color:#166534}
+.card p{color:#44454d;flex:1}
+.btn{display:inline-block;background:#6D28D9;color:#fff;font-weight:800;text-decoration:none;padding:12px 22px;border-radius:999px;text-align:center}
+ul.tick{list-style:none;padding:0;margin:14px 0}ul.tick li{padding:7px 0 7px 30px;position:relative}
+ul.tick li:before{content:"✓";position:absolute;left:0;color:#16A34A;font-weight:900}
+.note{background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:14px 18px;font-size:14.5px;margin:20px 0}
+footer{text-align:center;color:#55565e;padding:6px 0 44px;font-size:14.5px}
+.app{background:#0F172A;border-radius:22px;padding:22px;color:#E2E8F0;margin:28px 0;box-shadow:0 30px 60px -30px rgba(15,23,42,.6)}
+.app .bar{display:flex;gap:8px;margin-bottom:18px}.app .bar i{width:12px;height:12px;border-radius:50%;display:block}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{background:#1E293B;border-radius:14px;padding:16px}.kpi small{color:#94A3B8;font-weight:700}.kpi b{display:block;font-size:26px;color:#fff}.kpi span{font-size:13px;font-weight:800}.up{color:#4ADE80}.down{color:#F87171}
+.panel{background:#1E293B;border-radius:14px;padding:18px;margin-top:14px}.panel h3{margin:0 0 12px;color:#fff;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th{text-align:left;color:#94A3B8;padding:8px;border-bottom:1px solid #334155}td{padding:9px 8px;border-bottom:1px solid #263449}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800}.p-green{background:#14532D;color:#86EFAC}.p-amber{background:#713F12;color:#FDE68A}.p-red{background:#7F1D1D;color:#FCA5A5}.p-blue{background:#1E3A8A;color:#93C5FD}
+.stockbar{height:8px;background:#334155;border-radius:99px;overflow:hidden;min-width:90px}.stockbar i{display:block;height:100%;background:#4ADE80}.stockbar i.low{background:#F87171}.stockbar i.mid{background:#FBBF24}
+.slots{display:flex;flex-wrap:wrap;gap:10px}.slot{background:#fff;border:2px solid #E6DFD2;border-radius:12px;padding:10px 16px;font-weight:800}.slot.sel{background:#6D28D9;color:#fff;border-color:#6D28D9}.slot.off{opacity:.4;text-decoration:line-through}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:16px 0}.day{background:#fff;border:1px solid #E6DFD2;border-radius:12px;text-align:center;padding:12px 4px;font-weight:700}.day.sel{background:#4C1D95;color:#fff}.day small{display:block;color:#888;font-weight:600}.day.sel small{color:#DDD6FE}
+.phones{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;margin:30px 0}
+.phone{width:250px;background:#111;border-radius:38px;padding:12px;box-shadow:0 30px 55px -25px rgba(0,0,0,.55)}
+.screen{background:#fff;border-radius:28px;overflow:hidden;height:500px;display:flex;flex-direction:column}
+.screen .ph{padding:16px 16px 8px;font-weight:900;font-size:17px}.screen .ps{padding:0 16px;color:#666;font-size:13px}
+.screen img{width:100%;height:150px;object-fit:cover}
+.prow{display:flex;gap:10px;padding:10px 16px;align-items:center;border-bottom:1px solid #F1F1F4}
+.prow img{width:52px;height:52px;border-radius:12px;object-fit:cover}.prow b{font-size:14px;display:block}.prow span{color:#6D28D9;font-weight:900;font-size:14px}
+.tabbar{margin-top:auto;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #EEE;font-size:11px;font-weight:800;color:#999}.tabbar b{color:#6D28D9}
+.pbtn{margin:14px 16px;background:#6D28D9;color:#fff;text-align:center;font-weight:900;padding:13px;border-radius:14px}
+.wave{display:flex;gap:5px;align-items:center;justify-content:center;height:90px;margin:10px 0}
+.wave i{width:7px;border-radius:99px;background:linear-gradient(#9333EA,#D946EF);display:block}
+.trybox{background:linear-gradient(135deg,#4C1D95,#7C3AED);color:#fff;border-radius:20px;padding:32px;text-align:center;margin:28px 0}
+.trybox h2{margin:0 0 8px}.trybox p{opacity:.93;max-width:620px;margin:0 auto}
+@media(max-width:760px){.grid,.grid3{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}nav .links{display:none}.days{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
+<div class="samplebar">Sample demo by <a href="/">Rank Vai Creation</a> — fictional business and sample data, built to show what we can make for you. <a href="/samples/software/">See all software samples</a></div>
+<div class="wrap">
+<nav><a class="brand" href="/">Rank Vai <span>Creation</span></a>
+<div class="links"><a href="/">Home</a><a href="/samples/">All samples</a><a href="/samples/websites/">Website samples</a><a href="/samples/seo/">SEO samples</a><a href="/samples/software/">Software samples</a><a href="/blog/">Blog</a></div></nav>
+<span class="chip">Software sample — sample data</span>
+<h1>Business Dashboard</h1>
+<p class="lede">Your whole business on one screen. An owner opens this in the morning and instantly sees sales, orders, best products and what needs attention — no spreadsheets, no guessing.</p>
+<div class="app"><div class="bar"><i style="background:#F87171"></i><i style="background:#FBBF24"></i><i style="background:#4ADE80"></i></div>
+<div class="kpis">
+<div class="kpi"><small>Today's sales</small><b>$2,847</b><span class="up">▲ 18% vs yesterday</span></div>
+<div class="kpi"><small>Orders today</small><b>64</b><span class="up">▲ 9 more</span></div>
+<div class="kpi"><small>New customers</small><b>23</b><span class="up">▲ 5 this week</span></div>
+<div class="kpi"><small>Pending deliveries</small><b>7</b><span class="down">2 due today</span></div>
+</div>
+<div class="panel"><h3>Sales this week (sample data)</h3>
+<svg viewBox="0 0 400 180" width="100%" role="img" aria-label="Bar chart of sample weekly sales"><rect x="20" y="98" width="34" height="52" rx="6" fill="#475569"/><text x="37" y="168" fill="#94A3B8" font-size="11" text-anchor="middle">Mon</text><rect x="72" y="82" width="34" height="68" rx="6" fill="#475569"/><text x="89" y="168" fill="#94A3B8" font-size="11" text-anchor="middle">Tue</text><rect x="124" y="90" width="34" height="60" rx="6" fill="#475569"/><text x="141" y="168" fill="#94A3B8" font-size="11" text-anchor="middle">Wed</text><rect x="176" y="66" width="34" height="84" rx="6" fill="#475569"/><text x="193" y="168" fill="#94A3B8" font-size="11" text-anchor="middle">Thu</text><rect x="228" y="54" width="34" height="96" rx="6" fill="#475569"/><text x="245" y="168" fill="#94A3B8" font-size="11" text-anchor="middle">Fri</text><rect x="280" y="28" width="34" height="122" rx="6" fill="#475569"/><text x="297" y="168" fill="#94A3B8" font-size="11" text-anchor="middle">Sat</text><rect x="332" y="42" width="34" height="108" rx="6" fill="#9333EA"/><text x="349" y="168" fill="#94A3B8" font-size="11" text-anchor="middle">Sun</text></svg></div>
+<div class="panel"><h3>Recent orders</h3><table>
+<tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr>
+<tr><td>#1042</td><td>Rahim Store</td><td>12</td><td>$186</td><td><span class="pill p-green">Delivered</span></td></tr>
+<tr><td>#1041</td><td>City Mart</td><td>8</td><td>$124</td><td><span class="pill p-blue">On the way</span></td></tr>
+<tr><td>#1040</td><td>Nusrat Fashion</td><td>21</td><td>$342</td><td><span class="pill p-amber">Preparing</span></td></tr>
+<tr><td>#1039</td><td>Green Grocery</td><td>5</td><td>$67</td><td><span class="pill p-green">Delivered</span></td></tr>
+</table></div></div>
+<h2 class="sec">What you get when you order</h2>
+<ul class="tick">
+<li>Dashboard connected to your real orders, sales and customers</li>
+<li>Daily, weekly and monthly reports with charts you actually understand</li>
+<li>Best-selling products and slow movers, so you stock the right things</li>
+<li>Low-stock and pending-delivery alerts before they become problems</li>
+<li>Works on phone and computer, with logins for you and your staff</li>
+</ul>
+<div class="note"><b>Sample data:</b> every number above is fictional and shown only to demonstrate the screens. Your dashboard shows your real business numbers.</div>
+<section class="rvc-cta"><h2>Want software like this for your business?</h2>
+<p>This is a sample. Rank Vai Creation will build yours customised — your name, your workflow, your customers — just the way you want it.</p>
+<div class="rvc-cta-btns"><a class="rvc-btn" href="/?service=Business%20Dashboard%20Software#request-free-service">Get this for your business →</a>
+<a class="rvc-btn ghost" href="https://wa.me/8801307261565?text=Hello%20Rank%20Vai%20Creation%2C%20I%20would%20like%20software%20like%20the%20Sample%20Business%20Dashboard%20%E2%80%94%20Sales%2C%20Orders%20%26%20Revenue%20sample." target="_blank" rel="noopener">Chat on WhatsApp</a>
+<a class="rvc-btn ghost" href="/?service=Free%20consultation#request-free-service">Book a free consultation</a></div></section>
+<footer>Honest samples by <a href="/">Rank Vai Creation</a> — fictional businesses and sample data, customised for you on order.</footer>
+</div>
+<script src="/assets/voice-assistant.js?v=20261211o" defer></script>
+</body></html>
