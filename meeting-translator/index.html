@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>মিটিং ট্রান্সলেটর — Rank Vai Creation</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif; background:#0b1220; color:#e5e7eb; }
+  main { max-width:860px; margin:0 auto; padding:24px 16px 60px; }
+  h1 { font-size:28px; margin:8px 0 4px; }
+  .sub { color:#9ca3af; margin:0 0 20px; }
+  .card { background:#111a2e; border:1px solid #1f2b47; border-radius:14px; padding:18px; margin-bottom:16px; }
+  .card h2 { font-size:17px; margin:0 0 12px; color:#93c5fd; }
+  label { display:block; font-size:14px; color:#cbd5e1; margin:12px 0 6px; }
+  select, button { font:inherit; }
+  select { width:100%; padding:11px; border-radius:10px; border:1px solid #334155; background:#0b1220; color:#e5e7eb; }
+  .dirrow { display:flex; gap:10px; flex-wrap:wrap; }
+  .dirbtn { flex:1; min-width:200px; padding:14px; border-radius:12px; border:2px solid #334155; background:#0b1220; color:#e5e7eb; cursor:pointer; font-weight:700; font-size:17px; }
+  .dirbtn.active { border-color:#22c55e; background:#052e16; }
+  #startBtn { width:100%; padding:18px; border:0; border-radius:14px; background:#22c55e; color:#04150a; font-size:20px; font-weight:800; cursor:pointer; }
+  #startBtn.live { background:#ef4444; color:#fff; }
+  #startBtn:disabled { opacity:.55; cursor:wait; }
+  #status { margin-top:12px; padding:12px 14px; border-radius:10px; background:#0b1220; border:1px solid #1f2b47; font-size:16px; }
+  #status.live { border-color:#22c55e; color:#86efac; }
+  #status.error { border-color:#ef4444; color:#fca5a5; }
+  .volrow { display:flex; align-items:center; gap:12px; margin-top:8px; flex-wrap:wrap; }
+  input[type=range] { flex:1; min-width:160px; }
+  .smallbtn { padding:9px 14px; border-radius:10px; border:1px solid #334155; background:#1e293b; color:#e5e7eb; cursor:pointer; font-weight:700; }
+  #transcript { min-height:140px; max-height:320px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; }
+  .line { padding:10px 12px; border-radius:10px; line-height:1.55; }
+  .line.src { background:#1e293b; align-self:flex-start; max-width:92%; }
+  .line.dst { background:#052e16; align-self:flex-end; max-width:92%; }
+  .line b { color:#93c5fd; }
+  .line.dst b { color:#86efac; }
+  ol { margin:0; padding-left:22px; line-height:1.9; }
+  .warn { color:#fbbf24; }
+  .hint { color:#9ca3af; font-size:14px; line-height:1.7; }
+</style>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<main>
+  <h1>🎙️ মিটিং ট্রান্সলেটর</h1>
+  <p class="sub">বাংলায় বলো — English শোনা যাবে তোমার ল্যাপটপেও, Zoom-এও একসাথে। গলা: Arlo (ছেলের গলা)।</p>
+
+  <div class="card">
+    <h2>১. কোন দিকে অনুবাদ হবে?</h2>
+    <div class="dirrow">
+      <button type="button" class="dirbtn active" id="dirBnEn">বাংলা → English</button>
+      <button type="button" class="dirbtn" id="dirEnBn">English → বাংলা</button>
+    </div>
+    <p class="hint">মিটিংয়ে তুমি বলার সময় বাংলা → English রাখো। ক্লায়েন্টের কথা বাংলায় শুনতে চাইলে English → বাংলা করে আবার চালু করো।</p>
+  </div>
+
+  <div class="card">
+    <h2>২. ডিভাইস বেছে নাও</h2>
+    <button type="button" class="smallbtn" id="refreshDevices">ডিভাইসের নাম দেখাও (মাইকের অনুমতি লাগবে)</button>
+    <label for="micSelect">তোমার মাইক্রোফোন (যেটায় তুমি বলবে)</label>
+    <select id="micSelect"><option value="">ডিফল্ট মাইক্রোফোন</option></select>
+    <label for="monitorSelect">তুমি নিজে যেখানে শুনবে (ল্যাপটপের স্পিকার / হেডফোন)</label>
+    <select id="monitorSelect"><option value="">ডিফল্ট স্পিকার</option></select>
+    <label for="zoomSelect">Zoom-এ যেখানে যাবে (CABLE Input বেছে নাও)</label>
+    <select id="zoomSelect"><option value="">ডিফল্ট স্পিকার</option></select>
+    <p class="hint" id="cableHint"></p>
+    <div class="volrow">
+      <span>নিজের শোনার ভলিউম:</span>
+      <input type="range" id="monitorVol" min="0" max="100" value="90">
+      <button type="button" class="smallbtn" id="monitorMute">নিজের শোনা বন্ধ করো</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>৩. চালু করো</h2>
+    <button type="button" id="startBtn">▶ চালু করো (Start)</button>
+    <div id="status">বন্ধ আছে। উপরে ডিভাইস ঠিক করে Start চাপো।</div>
+  </div>
+
+  <div class="card">
+    <h2>কথা ও অনুবাদ (লেখা)</h2>
+    <div id="transcript"><p class="hint">চালু করে কথা বললেই এখানে লেখা আসবে।</p></div>
+  </div>
+
+  <div class="card">
+    <h2>Zoom-এ সেটিং (একবার করে রাখো)</h2>
+    <ol>
+      <li>Zoom → Settings → Audio → <b>Microphone: CABLE Output (VB-Audio Virtual Cable)</b></li>
+      <li>Zoom → <b>Speaker: Speakers (Realtek) / তোমার হেডফোন</b> — যাতে ক্লায়েন্টের কথা তুমি শুনতে পাও</li>
+      <li>এই পেজে Zoom-এর আউটপুটে <b>CABLE Input</b> বেছে নাও (পাওয়া গেলে নিজে থেকেই বসে যাবে)</li>
+      <li class="warn">হেডফোন পরে নাও — নাহলে স্পিকারের English আওয়াজ মাইকে ঢুকে প্রতিধ্বনি হবে</li>
+      <li>ছোট ছোট বাক্যে বলো, এক বাক্য বলে একটু থামো। দাম/তারিখ/সংখ্যা ধীরে বলো</li>
+      <li>একটানা প্রায় ১০–১৫ মিনিট পর সংযোগ শেষ হতে পারে — তখন আবার Start চাপলেই চলবে</li>
+    </ol>
+  </div>
+</main>
+<script src="/meeting-translator/translator.js"></script>
+</body>
+</html>

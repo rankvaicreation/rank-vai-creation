@@ -1,7 +1,10 @@
 // Mints a short-lived Gemini Live ephemeral token for the website voice
-// assistant. The real API key stays server-side in GEMINI_API_KEY and never
-// reaches the browser. Free tier only: no billing is enabled on the key.
+// assistant (default) or the private meeting translator
+// (POST body {"purpose":"translator"}). The real API key stays server-side
+// in GEMINI_API_KEY and never reaches the browser. Free tier only: no
+// billing is enabled on the key.
 const MODEL = "models/gemini-3.8-live";
+const TRANSLATOR_MODEL = "models/gemini-4-live-translate";
 
 // Simple per-IP rate limit (best effort, per serverless instance).
 const hits = new Map();
@@ -34,6 +37,12 @@ module.exports = async (req, res) => {
   if (!key) {
     return res.status(503).json({ error: "busy", reason: "no_key" });
   }
+  let body = req.body;
+  if (typeof body === "string") {
+    try { body = JSON.parse(body); } catch (e) { body = null; }
+  }
+  const model =
+    body && body.purpose === "translator" ? TRANSLATOR_MODEL : MODEL;
   const now = Date.now();
   const base = {
     uses: 1,
@@ -44,7 +53,7 @@ module.exports = async (req, res) => {
     {
       ...base,
       fieldMask: "model",
-      bidiGenerateContentSetup: { model: MODEL },
+      bidiGenerateContentSetup: { model },
     },
     base,
   ];
@@ -73,7 +82,7 @@ module.exports = async (req, res) => {
     if (!data || !data.name) {
       return res.status(503).json({ error: "busy" });
     }
-    return res.status(200).json({ token: data.name, model: MODEL });
+    return res.status(200).json({ token: data.name, model });
   } catch (e) {
     return res.status(503).json({ error: "busy" });
   }
