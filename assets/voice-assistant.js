@@ -85,6 +85,7 @@
 
   /* ---------- UI ---------- */
   var css = document.createElement("style");
+  css.id = "rvc-va-css";
   css.textContent =
     "#rvc-va-btn{position:fixed;left:18px;bottom:18px;z-index:99990;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#121218;border:1px solid rgba(109,40,217,.22);border-radius:999px;padding:5px 6px 5px 5px;font:600 13px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;cursor:pointer;box-shadow:0 18px 44px -14px rgba(76,29,149,.45),0 2px 8px rgba(18,18,24,.10);transition:transform .25s ease,box-shadow .25s ease;max-width:calc(100vw - 24px);text-align:left}" +
     "#rvc-va-btn:hover{transform:translateY(-2px);box-shadow:0 24px 52px -14px rgba(76,29,149,.55),0 3px 10px rgba(18,18,24,.12)}" +
@@ -168,16 +169,28 @@
   frame.id = "rvc-va-frame";
   frame.innerHTML = '<div id="rvc-va-framebar"><span id="rvc-va-frametitle"></span><button id="rvc-va-frameclose" type="button">✕ Close / বন্ধ করুন</button></div><iframe id="rvc-va-iframe" title="Rank Vai Creation page"></iframe>';
   document.body.appendChild(frame);
-  function openFrame(url, label, after) {
-    // Soft navigation: load the page into this same tab without reloading,
-    // so the call continues and the visitor can keep using the mouse.
-    fetch(url).then(function (r) { return r.text(); }).then(function (html) {
+  var softNavSeq = 0;
+  function openFrame(url, label, after, opts) {
+    // Soft navigation: swap page content + styles in this same tab WITHOUT
+    // reloading, so the live call (WebSocket, mic, audio) never drops.
+    // A full reload during a call kills it — never fall back to one.
+    var seq = ++softNavSeq;
+    var push = !opts || opts.push !== false;
+    fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    }).then(function (html) {
+      if (seq !== softNavSeq) return; // a newer navigation superseded this
       var doc = new DOMParser().parseFromString(html, "text/html");
       document.title = doc.title;
       // Bring the new page's own styles with it — without this, soft
       // navigation showed the page unstyled (plain purple nav links,
-      // cards collapsed) instead of like manual navigation.
-      document.querySelectorAll("[data-rvc-soft]").forEach(function (n) { n.remove(); });
+      // cards collapsed) instead of like manual navigation. Remove the
+      // previous page's styles too (keep only the assistant's own CSS),
+      // so stale rules cannot break the new page's cards/nav.
+      document.head.querySelectorAll("style, link[rel='stylesheet']").forEach(function (n) {
+        if (n.id !== "rvc-va-css") n.remove();
+      });
       doc.head.querySelectorAll("style, link[rel='stylesheet']").forEach(function (n) {
         var clone = document.importNode(n, true);
         clone.setAttribute("data-rvc-soft", "1");
@@ -190,14 +203,22 @@
       Array.prototype.slice.call(doc.body.childNodes).forEach(function (n) {
         document.body.insertBefore(document.importNode(n, true), btn);
       });
-      // run the new page's own scripts (not the assistant again)
-      document.querySelectorAll("script").forEach(function (old) {
-        if (old.src && old.src.indexOf("voice-assistant") !== -1) return;
-        var sc = document.createElement("script");
-        if (old.src) sc.src = old.src; else sc.textContent = old.textContent;
-        old.parentNode.replaceChild(sc, old);
+      // Run ONLY the new page's body scripts (they arrive inert via
+      // DOMParser). Never re-run head scripts (gtag/analytics already
+      // loaded), never JSON-LD (not JavaScript), never the assistant
+      // itself — re-running those could break the live call.
+      Array.prototype.slice.call(document.body.querySelectorAll("script")).forEach(function (old) {
+        if (old.src && old.src.indexOf("voice-assistant") !== -1) { old.remove(); return; }
+        var type = (old.getAttribute("type") || "").toLowerCase();
+        if (type && type !== "text/javascript" && type !== "application/javascript" && type !== "module") return;
+        try {
+          var sc = document.createElement("script");
+          if (type) sc.type = type;
+          if (old.src) sc.src = old.src; else sc.textContent = old.textContent;
+          if (old.parentNode) old.parentNode.replaceChild(sc, old);
+        } catch (e) { /* one page script must never kill the call */ }
       });
-      history.pushState({}, "", url);
+      if (push) history.pushState({ rvcSoft: 1 }, "", url);
       var hash = url.indexOf("#") !== -1 ? url.slice(url.indexOf("#")) : "";
       var anchorEl = hash ? document.querySelector(hash) : null;
       // Land at the TOP like manual navigation (so e.g. the 4 sample
@@ -210,8 +231,38 @@
       requestAnimationFrame(land);
       setTimeout(land, 250);
       if (after) setTimeout(after, 350);
-    }).catch(function () { location.href = url; });
+    }).catch(function () {
+      // NEVER full-reload during a live call — that disconnects it.
+      // Stay on the current page and tell the visitor instead.
+      if (typeof callActive !== "undefined" && callActive) {
+        setBubble("দুঃখিত, ওই পেজটা এখন খুলতে পারলাম না — কল চলছে, আবার বলুন। / Sorry, I could not open that page just now — our call is still connected, please ask again.");
+      } else {
+        location.href = url;
+      }
+    });
   }
+  // While a call is live, intercept link clicks: internal links soft-
+  // navigate (no reload = call survives), external links open a new tab.
+  // Without this, clicking any card/nav link on a swapped page did a
+  // normal full navigation and the call disconnected.
+  document.addEventListener("click", function (e) {
+    if (typeof callActive === "undefined" || !callActive) return;
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (!href || href.charAt(0) === "#" || /^(mailto:|tel:|javascript:)/i.test(href)) return;
+    var dest;
+    try { dest = new URL(a.href, location.href); } catch (err) { return; }
+    if (dest.origin !== location.origin) {
+      e.preventDefault();
+      window.open(dest.href, "_blank", "noopener");
+      return;
+    }
+    if (dest.pathname === location.pathname && dest.search === location.search) return; // same-page anchor
+    e.preventDefault();
+    openFrame(dest.pathname + dest.search + dest.hash, document.title);
+  }, true);
   function closeFrame() { frame.style.display = "none"; }
   document.getElementById("rvc-va-frameclose").onclick = closeFrame;
 
@@ -815,6 +866,8 @@
   } catch (e) {}
   window.addEventListener("popstate", function () {
     if (!callActive) return;
-    openFrame(location.pathname + location.hash, document.title);
+    // Back/forward during a call: soft-load that URL, do not push again
+    // (pushing here corrupted the history stack) and never reload.
+    openFrame(location.pathname + location.search + location.hash, document.title, null, { push: false });
   });
 })();
