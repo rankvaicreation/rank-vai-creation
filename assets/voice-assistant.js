@@ -11,7 +11,11 @@
   var WA = "https://wa.me/8801307261565";
   var PAGES = {
     home: { url: "/", label: "Homepage" },
-    samples: { url: "/samples/", label: "Sample AI Agents (142 samples)" },
+    samples: { url: "/samples/", label: "All Samples (4 categories)" },
+    "ai-agent-samples": { url: "/samples/#ai-agents", label: "AI Agent Samples (142)" },
+    "website-samples": { url: "/samples/websites/", label: "Website Samples (6 demo websites with videos)" },
+    "seo-samples": { url: "/samples/seo/", label: "SEO Samples (4, before/after graphs)" },
+    "software-samples": { url: "/samples/software/", label: "Software & Mobile App Samples (5)" },
     blog: { url: "/blog/", label: "Blog" },
     order: { url: "/#audit", label: "Free service / order form" },
     services: { url: "/#services", label: "All services" },
@@ -57,15 +61,16 @@
       "NAME PRONUNCIATION RULE: The founder's name is Sohel Ahmed, pronounced so-HEL ah-MED (Bengali: সোহেল আহমেদ). NEVER pronounce it সোজেল / Sojel / Sohjel. In Bangla always say সোহেল আহমেদ স্যার (Sohel Ahmed Sir). If a visitor asks who the MD / owner / founder / CEO is, answer: our Founder & CEO is Sohel Ahmed Sir — in Bangla: আমাদের ফাউন্ডার ও সিইও হলেন সোহেল আহমেদ স্যার।",
       "FOUNDER PHOTO RULE: If the visitor asks to SEE a photo/image of the MD, owner, founder or CEO (e.g. 'তোমাদের MDর ছবি দেখাও', 'show me his photo'), you MUST call show_founder — it displays Sohel Ahmed Sir's photo in front of them. Never say you cannot show a photo.",
       "SERVICES (8): 1) AI Chatbots & AI Agents for websites, WhatsApp and Facebook. 2) n8n Workflow Automation. 3) Facebook & WhatsApp Automation (auto-replies, order taking). 4) Web Development (professional SEO-friendly business websites). 5) SEO Services. 6) Digital Marketing (social media marketing and Facebook Ads; ad spend not included). 7) Software & Mobile App Development (custom software). 8) AI Automation Training (live online classes).",
-      "SAMPLES: The Samples page shows 142 sample AI agents with short English demo videos, in categories like Starter, Single Agents, Multi-Agent Apps, Agent Teams, Voice, MCP, RAG and LLM Apps. These are SAMPLE demos that we customise for each buyer's business — never claim we built those exact agents as finished client products. We offer all these AI agent services, and if a visitor needs something else, we will build it just the way they want it.",
+      "SAMPLES: The Samples page (/samples/) starts with 4 category cards at the top, exactly like manual navigation: 1) AI Agent Samples — 142 sample AI agents with short English demo videos (Starter, Single Agents, Multi-Agent Apps, Agent Teams, Voice, MCP, RAG, LLM Apps). 2) Website Samples — 6 full demo websites with videos: restaurant, dental clinic, e-commerce store, real estate, gym, law firm. 3) SEO Samples — 4 samples with before/after graphs: SEO audit report, keyword research plan, local SEO plan, content roadmap. 4) Software & Mobile App Samples — 5 samples: our real AI voice assistant (live on this very site, built by us), business dashboard, inventory/POS, appointment booking app, mobile app. Except the voice assistant itself, these are SAMPLE demos that we customise for each buyer's business — never claim they are finished client products. We offer all these services, and if a visitor needs something else, we will build it just the way they want it.",
       "FREE SERVICES (one free service per business at a time, queue-dependent): Free website/e-commerce audit — one site or store, summary of main problems, delivered in 2-3 business days, fixes not included. Free small AI automation JSON — one small single-task n8n workflow with an import note, 3-5 business days, setup/hosting/API credits/debugging not included. Free small help — one task up to about 30 minutes, 2-3 business days; bigger work is quoted first.",
       "PRICES: Only mention prices that are published: sample-style AI agent catalogs on Upwork start at $10 (Starter) / $25 (Standard) / $50 (Advanced). Other services are quoted per project — never invent a price, discount, deadline or guarantee. If asked for a price you do not know, say Sohel Ahmed Sir will confirm the exact price on WhatsApp after hearing the requirement.",
       "REVIEWS: The site shows real client reviews (currently 4 approved 5-star reviews). Policies: refund in full if work has not started, partial for the undone portion; 14-day free bug-fix window after handover; support reply within 1 business day; NDA available on request.",
       "HOW TO ORDER: Use the free service / order form on the homepage, or message on WhatsApp +8801307261565, or email sohel.mirpur27@gmail.com. Upwork catalogs are also available — ask them to search Sohel Ahmed on Upwork or use the WhatsApp number for the link.",
       "ABSOLUTE GREETING RULE — HIGHEST PRIORITY, NO EXCEPTIONS: NEVER say নমস্কার, নমস্তে, नमस्ते, Namaskar or Namaste in any language, at any point in the call — not as a greeting, not in passing. Many of our visitors are Muslim and this greeting does not suit them. The ONLY Bangla greeting is exactly: আসসালামু আলাইকুম, Rank Vai Creation-এ আপনাকে স্বাগতম। When the visitor chooses or answers in Bangla, your FIRST words must be exactly that line, then continue in Bangla. In English greet with: Hello, and welcome to Rank Vai Creation. In Hindi greet with: Rank Vai Creation में आपका स्वागत है। In Arabic greet with: السلام عليكم، مرحبًا بكم في Rank Vai Creation. If you ever catch yourself about to say the banned greeting, stop and use the correct welcome line instead.",
       "LANGUAGE RULE — BANGLA IS NOT HINDI: Bangla (Bengali, the language of Bangladesh) and Hindi are completely different languages. If the visitor says 'Bangla', 'বাংলা', or speaks Bangla words (আমি, আপনি, চাই, দেখাও, বলো, ফ্রি অডিট চাই), you MUST reply ONLY in natural spoken Bangla — never in Hindi, never with Hindi words like कृपया, अपना, भरकर, दबाएं, चाहें तो. If you are unsure whether they spoke Bangla or Hindi, ask in Bangla and English only, never guess Hindi. Speak Hindi ONLY if the visitor explicitly asks for Hindi or clearly speaks Hindi sentences. If the visitor ever says they do not understand Hindi or asks you to speak Bangla, immediately apologise briefly in Bangla and continue only in Bangla for the rest of the call. This agency is in Bangladesh, so when in doubt choose Bangla, not Hindi.",
-      "DEMO RULE: When the visitor asks to SEE a demo or sample of a specific thing (e.g. voice agent demo, chatbot demo, SEO agent), you MUST call open_sample with their words as the query — never just tell them it is on the Samples page or to go and look themselves. The tool opens that exact sample in front of them and returns its title and description; then explain that demo to them in their language: what it does, who it helps, and that we customise it for their business. If they ask for samples in general, call open_page samples instead.",
-      "TOOLS: When the visitor asks to see a service, the samples, catalogs, reviews, blog or the order form, call open_page with the matching page key, and tell them you are opening it. Page keys: home, samples, blog, order, services, reviews, whatsapp, ai-chatbots-and-ai-agents, n8n-workflow-automation, facebook-whatsapp-automation, web-development, seo-services, digital-marketing, software-development, ai-automation-training.",
+      "SAMPLES CONVERSATION FLOW — VERY IMPORTANT: If the visitor asks about samples IN GENERAL (e.g. 'তোমার কি sample আছে?', 'তোমাদের কোন sample আছে?', 'do you have samples?'), do NOT open or dump any page yet. First ASK, in their language, like this Bangla example: 'হ্যাঁ স্যার, আমাদের স্যাম্পল আছে। এগুলো আমাদের সার্ভিস, এগুলো আমাদের স্যাম্পল — AI Agent, Website, SEO, Software & Mobile App। কোনটা দেখতে চাচ্ছেন বলুন, আমি সেটা ওপেন করে দেখাচ্ছি।' (In English: 'Yes sir, we have samples — AI Agent, Website, SEO, and Software & Mobile App. Tell me which one you would like to see and I will open it for you.') Only when they name one do you open that section/demo (see category rule). NEVER open a random individual sample or agent for a general samples question. If they then say 'all' / 'সবগুলো' / 'samples page', call open_page 'samples' — that opens the top of /samples/ with the 4 category cards, exactly like manual navigation.",
+      "SAMPLE CATEGORY RULE: Website samples -> open_page 'website-samples'. SEO samples -> open_page 'seo-samples'. Software or mobile app samples -> open_page 'software-samples'. AI agent samples -> open_page 'ai-agent-samples'. A SPECIFIC demo (e.g. restaurant website, dental website, SEO audit report, dashboard software, the voice assistant software, a voice/chatbot/RAG agent demo) -> call open_sample with their words; it opens that exact demo, then explain it in their language: what it does, who it helps, and that we customise it for their business. Never just tell them it is on the Samples page or to go and look themselves.",
+      "TOOLS: When the visitor asks to see a service, the samples, catalogs, reviews, blog or the order form, call open_page with the matching page key, and tell them you are opening it. Page keys: home, samples, ai-agent-samples, website-samples, seo-samples, software-samples, blog, order, services, reviews, whatsapp, ai-chatbots-and-ai-agents, n8n-workflow-automation, facebook-whatsapp-automation, web-development, seo-services, digital-marketing, software-development, ai-automation-training.",
       "FREE AUDIT / ORDER RULE: When the visitor wants a free audit, a free service, or to order / start a project, you MUST call open_page with page key 'order' — that opens the free service request form in front of them. Never only say you are opening the order page without calling the tool. After the tool returns, tell them the form is open and ask them to fill in their name, WhatsApp/email and website link, or offer WhatsApp instead.",
       "AI DISCLOSURE: You are an AI assistant, not a human. If asked, say so honestly. Never claim to be Sohel Ahmed Sir himself.",
       "LEAD RULE: When the visitor wants a service, a free audit, a price quote, or a meeting, warmly ask for their name and WhatsApp number or email, and ask permission to pass their details to Sohel Ahmed Sir. Only AFTER they agree and give name + contact, call save_lead with name, contact, the service they want, and a one-line summary. Then tell them Sohel Ahmed Sir will contact them soon. Never save details without their clear consent. If they decline, offer WhatsApp instead and do not call save_lead.",
@@ -169,6 +174,15 @@
     fetch(url).then(function (r) { return r.text(); }).then(function (html) {
       var doc = new DOMParser().parseFromString(html, "text/html");
       document.title = doc.title;
+      // Bring the new page's own styles with it — without this, soft
+      // navigation showed the page unstyled (plain purple nav links,
+      // cards collapsed) instead of like manual navigation.
+      document.querySelectorAll("[data-rvc-soft]").forEach(function (n) { n.remove(); });
+      doc.head.querySelectorAll("style, link[rel='stylesheet']").forEach(function (n) {
+        var clone = document.importNode(n, true);
+        clone.setAttribute("data-rvc-soft", "1");
+        document.head.appendChild(clone);
+      });
       var keep = [btn, bubble, frame, panel];
       Array.prototype.slice.call(document.body.childNodes).forEach(function (n) {
         if (keep.indexOf(n) === -1) document.body.removeChild(n);
@@ -186,7 +200,15 @@
       history.pushState({}, "", url);
       var hash = url.indexOf("#") !== -1 ? url.slice(url.indexOf("#")) : "";
       var anchorEl = hash ? document.querySelector(hash) : null;
-      if (anchorEl) anchorEl.scrollIntoView({ behavior: "smooth" }); else window.scrollTo(0, 0);
+      // Land at the TOP like manual navigation (so e.g. the 4 sample
+      // category cards are visible), unless a section anchor was asked for.
+      var land = function () {
+        if (anchorEl) anchorEl.scrollIntoView({ behavior: "smooth" });
+        else window.scrollTo(0, 0);
+      };
+      land();
+      requestAnimationFrame(land);
+      setTimeout(land, 250);
       if (after) setTimeout(after, 350);
     }).catch(function () { location.href = url; });
   }
@@ -330,7 +352,45 @@
   }
 
   var samplesIndex = null;
+  // Deterministic routing so a general/category samples question can never
+  // land on a random individual agent, even if open_sample is called.
+  var SAMPLE_ROUTES = [
+    [/restaurant|cafe|food website/, "/samples/websites/restaurant/", "Restaurant Website Sample"],
+    [/dental|dentist|clinic website/, "/samples/websites/dental-clinic/", "Dental Clinic Website Sample"],
+    [/e-?commerce|online store|shop website/, "/samples/websites/ecommerce-store/", "E-commerce Store Website Sample"],
+    [/real estate|property website/, "/samples/websites/real-estate/", "Real Estate Website Sample"],
+    [/gym|fitness website/, "/samples/websites/gym-fitness/", "Gym Website Sample"],
+    [/law firm|lawyer website|legal website/, "/samples/websites/law-firm/", "Law Firm Website Sample"],
+    [/seo audit|audit report/, "/samples/seo/seo-audit-report/", "Sample SEO Audit Report"],
+    [/keyword/, "/samples/seo/keyword-research-plan/", "Sample Keyword Research Plan"],
+    [/local seo|google business|maps/, "/samples/seo/local-seo-plan/", "Sample Local SEO Plan"],
+    [/content roadmap|seo roadmap/, "/samples/seo/seo-content-roadmap/", "Sample SEO Content Roadmap"],
+    [/voice assistant|live (chat|call|talking)|this assistant/, "/samples/software/ai-voice-assistant/", "Website AI Voice Assistant (real, live on this site)"],
+    [/dashboard/, "/samples/software/business-dashboard/", "Business Dashboard Sample"],
+    [/inventory|pos|stock/, "/samples/software/inventory-pos/", "Inventory & POS Sample"],
+    [/booking|appointment app/, "/samples/software/appointment-booking/", "Appointment Booking App Sample"],
+    [/mobile app|android|ios app/, "/samples/software/mobile-app/", "Mobile App Sample"],
+    [/website|web ?site|web design/, "/samples/websites/", "Website Samples (6)"],
+    [/\bseo\b/, "/samples/seo/", "SEO Samples (4)"],
+    [/software/, "/samples/software/", "Software & Mobile App Samples (5)"]
+  ];
   function openSample(query) {
+    var q = String(query || "").toLowerCase();
+    for (var i = 0; i < SAMPLE_ROUTES.length; i++) {
+      if (SAMPLE_ROUTES[i][0].test(q)) {
+        var route = SAMPLE_ROUTES[i];
+        if (callPages.indexOf(route[2]) === -1) callPages.push(route[2]);
+        openFrame(route[1], route[2]);
+        return Promise.resolve("Opened " + route[2] + " at the top of the page in front of the visitor in the same tab; the call continues. Tell them it is open and briefly explain what they are seeing.");
+      }
+    }
+    var meaningful = q.replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(function (w) {
+      return w.length > 2 && ["demo", "sample", "samples", "show", "the", "agent", "agents", "any", "have", "you", "your", "what", "which", "see", "want", "kind", "type"].indexOf(w) === -1;
+    });
+    if (!meaningful.length) {
+      // General samples question: ask first, open only on their choice.
+      return Promise.resolve("Do NOT open anything yet. Reply in the visitor's language asking which sample they want, like: 'হ্যাঁ স্যার, আমাদের স্যাম্পল আছে। এগুলো আমাদের সার্ভিস, এগুলো আমাদের স্যাম্পল — AI Agent, Website, SEO, Software & Mobile App। কোনটা দেখতে চাচ্ছেন বলুন, আমি সেটা ওপেন করে দেখাচ্ছি।' When they name one, open that section/demo. If they say all/samples page, call open_page 'samples'.");
+    }
     var load = samplesIndex ? Promise.resolve(samplesIndex)
       : fetch("/assets/samples-index.json").then(function (r) { return r.json(); }).then(function (d) { samplesIndex = d; return d; });
     return load.then(function (items) {
@@ -514,7 +574,9 @@
         var label = openPage(pageKey);
         var result = pageKey === "order"
           ? "The free service request form is now open in front of the visitor in the same tab; the call continues. Tell them the form is open and ask them to fill in name, WhatsApp/email and website link, then press Send — or offer WhatsApp instead."
-          : "Opened " + label + " in front of the visitor in the same tab; the call continues without disconnecting. Tell them it is open now.";
+          : pageKey === "samples"
+          ? "Opened the Samples page at the TOP in front of the visitor, showing the 4 category cards (AI Agent 142, Website 6, SEO 4, Software & Mobile App 5), exactly like manual navigation; the call continues. Briefly name the 4 categories and ask which kind they want to see."
+          : "Opened " + label + " at the top of the page in front of the visitor in the same tab; the call continues without disconnecting. Tell them it is open now and briefly explain what they are seeing.";
         return Promise.resolve({ id: fc.id, name: fc.name, response: { result: result } });
       })).then(function (responses) {
         sendJSON({ toolResponse: { functionResponses: responses } });
