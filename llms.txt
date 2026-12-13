@@ -302,3 +302,24 @@
 - [Sample Keyword Research Plan](https://rank-vai-creation.vercel.app/samples/seo/keyword-research-plan/)
 - [Sample Local SEO & Google Business Profile Plan](https://rank-vai-creation.vercel.app/samples/seo/local-seo-plan/)
 - [Sample SEO Content Roadmap](https://rank-vai-creation.vercel.app/samples/seo/seo-content-roadmap/)
+
+## Software & Mobile App Samples
+
+- [Sample Software & Mobile Apps](https://rank-vai-creation.vercel.app/samples/software/): Five samples including our real live website AI voice assistant, business dashboard, inventory/POS, appointment booking and mobile app demos.
+- [Website AI Voice Assistant (real, live)](https://rank-vai-creation.vercel.app/samples/software/ai-voice-assistant/)
+- [Sample Business Dashboard](https://rank-vai-creation.vercel.app/samples/software/business-dashboard/)
+- [Sample Inventory & POS System](https://rank-vai-creation.vercel.app/samples/software/inventory-pos/)
+- [Sample Appointment Booking App](https://rank-vai-creation.vercel.app/samples/software/appointment-booking/)
+- [Sample Mobile App](https://rank-vai-creation.vercel.app/samples/software/mobile-app/)
+
+## Digital Marketing Samples
+
+- [Sample Digital Marketing Work](https://rank-vai-creation.vercel.app/samples/digital-marketing/): Eight digital marketing samples — Facebook Ads, Google Ads, e-commerce sales campaign, social media management, video editing, graphics design, content writing, email & WhatsApp marketing; all data fictional/illustrative.
+- [Sample Facebook Ads Campaign](https://rank-vai-creation.vercel.app/samples/digital-marketing/facebook-ads-campaign/)
+- [Sample Google Ads Campaign](https://rank-vai-creation.vercel.app/samples/digital-marketing/google-ads-campaign/)
+- [Sample E-commerce Sales Campaign](https://rank-vai-creation.vercel.app/samples/digital-marketing/ecommerce-sales-campaign/)
+- [Sample Social Media Management](https://rank-vai-creation.vercel.app/samples/digital-marketing/social-media-management/)
+- [Sample Video Editing](https://rank-vai-creation.vercel.app/samples/digital-marketing/video-editing/)
+- [Sample Graphics Design](https://rank-vai-creation.vercel.app/samples/digital-marketing/graphics-design/)
+- [Sample Content Writing](https://rank-vai-creation.vercel.app/samples/digital-marketing/content-writing/)
+- [Sample Email & WhatsApp Marketing](https://rank-vai-creation.vercel.app/samples/digital-marketing/email-whatsapp-marketing/)
