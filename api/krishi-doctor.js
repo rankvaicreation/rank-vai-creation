@@ -62,7 +62,7 @@ module.exports = async (req, res) => {
           headers: { "Content-Type": "application/json", "x-goog-api-key": key },
           body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mime, data: image } }] }],
-            generationConfig: { responseMimeType: "application/json", temperature: 0.2, maxOutputTokens: 1200, thinkingConfig: { thinkingBudget: 0 } },
+            generationConfig: { responseMimeType: "application/json", temperature: 0.2, maxOutputTokens: 1200 },
           }),
         }
       ).finally(() => clearTimeout(timer));
