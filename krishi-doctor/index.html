@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI কৃষি ডাক্তার — ফসলের রোগ পরীক্ষা | Rank Vai Creation</title>
+<meta name="description" content="ধান, আলু, টমেটো, তামাকের পাতার ছবি তুলুন। AI বাংলায় সম্ভাব্য রোগ, করণীয় আর সাবধানতা বলে দেবে, ভয়েসেও শুনতে পারবেন।">
+<link rel="canonical" href="https://rank-vai-creation.vercel.app/krishi-doctor/">
+<link rel="manifest" href="/krishi-doctor/manifest.json">
+<meta name="theme-color" content="#166534">
+<link rel="icon" href="/krishi-doctor/icon-192.png">
+<link rel="apple-touch-icon" href="/krishi-doctor/icon-192.png">
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Bengali",sans-serif;background:#f0fdf4;color:#14532d}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 48px}
+header{text-align:center;padding:20px 0 8px}header img{width:72px;height:72px;border-radius:18px}
+h1{font-size:30px;margin:10px 0 4px}.sub{font-size:17px;color:#166534;margin:0}
+.card{background:#fff;border:2px solid #bbf7d0;border-radius:20px;padding:18px;margin-top:18px;box-shadow:0 4px 18px rgba(22,101,52,.08)}
+h2{font-size:21px;margin:0 0 12px}
+.crops{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.crop{font-size:24px;font-weight:700;padding:20px 8px;border:3px solid #bbf7d0;border-radius:16px;background:#f0fdf4;color:#14532d;cursor:pointer}
+.crop .e{display:block;font-size:40px;margin-bottom:6px}
+.crop.sel{border-color:#166534;background:#dcfce7}
+.bigbtn{display:block;width:100%;font-size:22px;font-weight:800;padding:20px;border:0;border-radius:16px;background:#166534;color:#fff;cursor:pointer;margin-top:14px}
+.bigbtn.alt{background:#fff;color:#166534;border:3px solid #166534}
+.bigbtn:disabled{opacity:.45}
+#preview{width:100%;border-radius:16px;margin-top:14px;display:none}
+.note{font-size:16px;line-height:1.6}
+.warn{background:#fef9c3;border:2px solid #fde047;border-radius:14px;padding:14px;font-size:16px;line-height:1.6;margin-top:14px}
+#result{display:none}.disease{font-size:28px;font-weight:800;margin:4px 0}
+.conf{font-size:19px;font-weight:700;color:#166534}
+.meter{height:14px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;background:#22c55e}
+.k{font-weight:800;margin:16px 0 4px;font-size:18px}
+p,li{font-size:17px;line-height:1.65}ol{margin:6px 0;padding-left:24px}
+#status{font-size:18px;font-weight:700;text-align:center;margin-top:14px;min-height:26px}
+.spin{display:inline-block;width:22px;height:22px;border:4px solid #bbf7d0;border-top-color:#166534;border-radius:50%;animation:s 1s linear infinite;vertical-align:-5px;margin-right:8px}
+@keyframes s{to{transform:rotate(360deg)}}
+.hist{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #dcfce7}
+.hist img{width:56px;height:56px;object-fit:cover;border-radius:12px}
+.hist b{font-size:17px}.hist span{display:block;font-size:14px;color:#166534}
+footer{text-align:center;font-size:15px;color:#166534;margin-top:26px;line-height:1.7}
+a{color:#166534;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="/krishi-doctor/icon-192.png" alt="AI কৃষি ডাক্তার">
+<h1>🌱 AI কৃষি ডাক্তার</h1>
+<p class="sub">পাতার ছবি তুলুন, AI বাংলায় রোগ আর করণীয় বলে দেবে</p>
+</header>
+
+<div class="card">
+<h2>১. আপনার ফসল কোনটা?</h2>
+<div class="crops" id="crops">
+<button class="crop" data-crop="rice"><span class="e">🌾</span>ধান</button>
+<button class="crop" data-crop="potato"><span class="e">🥔</span>আলু</button>
+<button class="crop" data-crop="tomato"><span class="e">🍅</span>টমেটো</button>
+<button class="crop" data-crop="tobacco"><span class="e">🍃</span>তামাক</button>
+</div>
+</div>
+
+<div class="card">
+<h2>২. আক্রান্ত পাতার ছবি তুলুন</h2>
+<p class="note">একটা পাতা কাছ থেকে, পরিষ্কার আলোতে ছবি তুলুন। দাগগুলো যেন স্পষ্ট দেখা যায়।</p>
+<button class="bigbtn" id="camBtn">📷 ক্যামেরা দিয়ে ছবি তুলুন</button>
+<button class="bigbtn alt" id="galBtn">🖼️ গ্যালারি থেকে ছবি দিন</button>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden>
+<input type="file" id="gal" accept="image/*" hidden>
+<img id="preview" alt="আপনার তোলা পাতার ছবি">
+<button class="bigbtn" id="checkBtn" disabled>🔍 রোগ পরীক্ষা করুন</button>
+<div id="status" role="status"></div>
+</div>
+
+<div class="card" id="result">
+<h2>পরীক্ষার ফলাফল</h2>
+<div class="disease" id="rDisease"></div>
+<div class="conf" id="rConf"></div>
+<div class="meter"><i id="rMeter"></i></div>
+<p class="k">ছবিতে দেখা লক্ষণ</p><p id="rSymptoms"></p>
+<p class="k">কারণ</p><p id="rCause"></p>
+<p class="k">এখন করণীয়</p><ol id="rSteps"></ol>
+<p class="k">ওষুধ সম্পর্কে</p><p id="rMedicine"></p>
+<p class="k">সাবধানতা</p><p id="rSafety"></p>
+<p class="k">ফসল তোলার আগে</p><p id="rHarvest"></p>
+<div class="warn" id="rExpert"></div>
+<button class="bigbtn" id="speakBtn">🔊 বাংলায় শুনুন</button>
+<button class="bigbtn alt" id="againBtn">আবার পরীক্ষা করুন</button>
+</div>
+
+<div class="card" id="historyCard" style="display:none">
+<h2>আগের পরীক্ষা</h2>
+<div id="history"></div>
+<p class="note">৩ দিন পর আবার ছবি তুলে দেখুন রোগ কমলো কিনা।</p>
+</div>
+
+<div class="warn">⚠️ এটি একটি ডেমো সংস্করণ। AI সম্ভাব্য রোগ বলে, নিশ্চিত রোগ নয়। ওষুধ দেওয়ার আগে অবশ্যই স্থানীয় কৃষি কর্মকর্তা বা অভিজ্ঞ বিশেষজ্ঞের পরামর্শ নিন এবং প্যাকেটের লেবেল মেনে চলুন।</div>
+
+<div class="card">
+<h2>📱 ফোনে অ্যাপ হিসেবে রাখুন</h2>
+<p class="note">ব্রাউজারের উপরে <b>তিন ডট (⋮)</b> চেপে <b>"Add to Home Screen"</b> বা <b>"Install app"</b> চাপলেই ফোনের স্ক্রিনে আইকন বসে যাবে।</p>
+<button class="bigbtn alt" id="installBtn" style="display:none">অ্যাপ ইনস্টল করুন</button>
+</div>
+
+<footer>Rank Vai Creation, Mirpur, Kushtia<br><a href="/">আমাদের ওয়েবসাইট</a> · <a href="https://wa.me/8801307261565">WhatsApp: 01307-261565</a></footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const CROP_BN={rice:"ধান",potato:"আলু",tomato:"টমেটো",tobacco:"তামাক"};
+let crop=null,imgData=null,lastText="";
+document.querySelectorAll(".crop").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".crop").forEach(x=>x.classList.remove("sel"));
+  b.classList.add("sel");crop=b.dataset.crop;updateBtn();
+});
+$("camBtn").onclick=()=>$("cam").click();
+$("galBtn").onclick=()=>$("gal").click();
+function updateBtn(){$("checkBtn").disabled=!(crop&&imgData);}
+function handleFile(f){
+  if(!f)return;
+  const img=new Image();
+  img.onload=()=>{
+    const max=1024,sc=Math.min(1,max/Math.max(img.width,img.height));
+    const cv=document.createElement("canvas");
+    cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);
+    cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+    imgData=cv.toDataURL("image/jpeg",0.82);
+    $("preview").src=imgData;$("preview").style.display="block";
+    $("status").textContent=crop?"এবার \"রোগ পরীক্ষা করুন\" চাপুন।":"আগে উপরে ফসল বেছে নিন।";
+    updateBtn();URL.revokeObjectURL(img.src);
+  };
+  img.src=URL.createObjectURL(f);
+}
+$("cam").onchange=e=>handleFile(e.target.files[0]);
+$("gal").onchange=e=>handleFile(e.target.files[0]);
+
+async function analyze(cropKey,dataUrl){
+  const r=await fetch("/api/krishi-doctor",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({crop:cropKey,mime:"image/jpeg",image:dataUrl.split(",")[1]})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.result)throw new Error(j.error||"failed");
+  return j.result;
+}
+function showResult(cropKey,res,thumb){
+  $("result").style.display="block";
+  const names={healthy:"✅ পাতাটা সুস্থ মনে হচ্ছে",nutrient:"🌿 পুষ্টির ঘাটতি হতে পারে",uncertain:"❓ নিশ্চিত হওয়া যাচ্ছে না"};
+  $("rDisease").textContent=names[res.status]||("সম্ভাব্য রোগ: "+(res.disease_bn||""));
+  const conf=Math.max(0,Math.min(100,Number(res.confidence)||0));
+  $("rConf").textContent=`AI নিশ্চয়তা: ${conf}%`+(res.severity_bn?` · অবস্থা: ${res.severity_bn}`:"");
+  $("rMeter").style.width=conf+"%";
+  $("rSymptoms").textContent=res.symptoms_bn||"—";
+  $("rCause").textContent=res.cause_bn||"—";
+  $("rSteps").innerHTML=(res.steps_bn||[]).map(s=>`<li>${s}</li>`).join("");
+  $("rMedicine").textContent=(res.medicine_type_bn||"—")+" কোন ওষুধ কতটুকু দেবেন তা প্যাকেটের লেবেল ও বিশেষজ্ঞের পরামর্শ অনুযায়ী ঠিক করুন — AI ডোজ ঠিক করে না।";
+  $("rSafety").textContent=res.safety_bn||"স্প্রে করার সময় মাস্ক ও গ্লাভস পরুন, বাতাসের বিপরীতে স্প্রে করবেন না।";
+  $("rHarvest").textContent=res.harvest_wait_bn||"ওষুধ দেওয়ার পর লেবেলে লেখা অপেক্ষার সময় পার না হলে ফসল তুলবেন না।";
+  $("rExpert").textContent="👨‍🌾 "+(res.expert_note_bn||"নিশ্চিত হতে স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।");
+  lastText=`${CROP_BN[cropKey]} গাছের পরীক্ষার ফলাফল। ${$("rDisease").textContent}। AI নিশ্চয়তা ${conf} শতাংশ। লক্ষণ: ${res.symptoms_bn||""}। করণীয়: ${(res.steps_bn||[]).join("। ")}। ওষুধ সম্পর্কে: ${res.medicine_type_bn||""}। সাবধানতা: ${$("rSafety").textContent}। নিশ্চিত হতে স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।`;
+  $("result").scrollIntoView({behavior:"smooth"});
+  saveHistory(cropKey,res,thumb);
+}
+function saveHistory(cropKey,res,thumb){
+  try{
+    const h=JSON.parse(localStorage.getItem("krishi-history")||"[]");
+    h.unshift({t:Date.now(),crop:cropKey,disease:res.disease_bn||res.status,conf:res.confidence,thumb});
+    localStorage.setItem("krishi-history",JSON.stringify(h.slice(0,20)));
+  }catch(e){}
+  renderHistory();
+}
+function renderHistory(){
+  let h=[];try{h=JSON.parse(localStorage.getItem("krishi-history")||"[]");}catch(e){}
+  if(!h.length)return;
+  $("historyCard").style.display="block";
+  $("history").innerHTML=h.map(x=>`<div class="hist"><img src="${x.thumb||""}" alt=""><div><b>${CROP_BN[x.crop]||""} — ${x.disease||""}</b><span>${new Date(x.t).toLocaleString("bn-BD")} · নিশ্চয়তা ${x.conf||0}%</span></div></div>`).join("");
+}
+renderHistory();
+
+$("checkBtn").onclick=async()=>{
+  if(!crop||!imgData)return;
+  if(!navigator.onLine){
+    try{localStorage.setItem("krishi-queue",JSON.stringify({crop,img:imgData,t:Date.now()}));}catch(e){}
+    $("status").textContent="📴 এখন ইন্টারনেট নেই। ছবিটা ফোনে জমা রাখলাম — নেট এলেই পরীক্ষা হয়ে যাবে।";
+    return;
+  }
+  $("checkBtn").disabled=true;
+  $("status").innerHTML='<span class="spin"></span>AI ছবিটা দেখছে, একটু অপেক্ষা করুন…';
+  try{
+    const res=await analyze(crop,imgData);
+    $("status").textContent="";
+    showResult(crop,res,imgData);
+  }catch(e){
+    $("status").textContent="😔 এখন পরীক্ষা করা গেল না। ইন্টারনেট ঠিক আছে কিনা দেখে আবার চেষ্টা করুন।";
+  }
+  updateBtn();
+};
+window.addEventListener("online",async()=>{
+  let q=null;try{q=JSON.parse(localStorage.getItem("krishi-queue")||"null");}catch(e){}
+  if(!q)return;
+  localStorage.removeItem("krishi-queue");
+  $("status").innerHTML='<span class="spin"></span>ইন্টারনেট এসেছে, জমা রাখা ছবিটা পরীক্ষা হচ্ছে…';
+  try{showResult(q.crop,await analyze(q.crop,q.img),q.img);$("status").textContent="";}
+  catch(e){$("status").textContent="জমা রাখা ছবিটা পরীক্ষা করা গেল না, আবার ছবি তুলুন।";}
+});
+$("speakBtn").onclick=()=>{
+  if(!lastText)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(lastText);
+  const v=speechSynthesis.getVoices().find(v=>/^bn/i.test(v.lang));
+  if(v)u.voice=v;u.lang=v?v.lang:"bn-BD";u.rate=0.92;
+  speechSynthesis.speak(u);
+};
+$("againBtn").onclick=()=>{window.scrollTo({top:0,behavior:"smooth"});};
+let deferred=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").style.display="block";});
+$("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("installBtn").style.display="none";}};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/krishi-doctor/sw.js").catch(()=>{});
+</script>
+</body>
+</html>
