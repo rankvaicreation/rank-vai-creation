@@ -50,7 +50,13 @@ a{color:#166534;font-weight:700}
 <img src="/krishi-doctor/icon-192.png" alt="AI কৃষি ডাক্তার">
 <h1>🌱 AI কৃষি ডাক্তার</h1>
 <p class="sub">পাতার ছবি তুলুন, AI বাংলায় রোগ আর করণীয় বলে দেবে</p>
+<p class="sub" style="font-size:15px;margin-top:6px">এখন শুধু <b>ধান, আলু, টমেটো, তামাক</b> — অন্য ফসল পরে আসবে।</p>
 </header>
+
+<div class="card" id="weatherCard">
+<h2>🌦️ আজকের আবহাওয়া <span id="wPlace" style="font-size:16px;color:#166534"></span></h2>
+<div id="weather" class="note">আবহাওয়া লোড হচ্ছে…</div>
+</div>
 
 <div class="card">
 <h2>১. আপনার ফসল কোনটা?</h2>
@@ -215,6 +221,35 @@ $("againBtn").onclick=()=>{window.scrollTo({top:0,behavior:"smooth"});};
 let deferred=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").style.display="block";});
 $("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("installBtn").style.display="none";}};
+// Weather: Open-Meteo free API, geolocation with Kushtia fallback
+(function(){
+  const BN=n=>String(Math.round(n)).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+  const DAYS=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
+  function show(lat,lon,place){
+    $("wPlace").textContent="— "+place;
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FDhaka&forecast_days=4`)
+    .then(r=>r.json()).then(d=>{
+      const rain=d.daily.precipitation_probability_max||[];
+      let html=`<p style="font-size:20px;margin:4px 0">🌡️ এখন <b>${BN(d.current.temperature_2m)}°C</b> · আর্দ্রতা ${BN(d.current.relative_humidity_2m)}% · আজ বৃষ্টির সম্ভাবনা <b>${BN(rain[0]||0)}%</b></p>`;
+      html+='<p style="margin:8px 0 2px"><b>আগামী ৩ দিন:</b></p><ul style="margin:4px 0;padding-left:22px">';
+      for(let i=1;i<=3;i++){
+        const dt=new Date(d.daily.time[i]+"T00:00:00");
+        html+=`<li>${DAYS[dt.getDay()]}: ${BN(d.daily.temperature_2m_min[i])}–${BN(d.daily.temperature_2m_max[i])}°C, বৃষ্টির সম্ভাবনা ${BN(rain[i]||0)}%</li>`;
+      }
+      html+="</ul>";
+      if((rain[0]||0)>=50)html+='<div class="warn">🌧️ আজ বৃষ্টির সম্ভাবনা বেশি — আজ ওষুধ ছিটাবেন না, বৃষ্টিতে ধুয়ে যাবে। বৃষ্টি থামার পর শুকনো দিনে ছিটান।</div>';
+      else if((rain[0]||0)>=30)html+='<div class="warn">☁️ আজ বৃষ্টি হতে পারে — ওষুধ ছিটালে আকাশ দেখে সিদ্ধান্ত নিন, ছিটানোর পর অন্তত কয়েক ঘণ্টা শুকনো থাকা দরকার।</div>';
+      else html+='<p>✅ আজ ওষুধ ছিটানোর জন্য আবহাওয়া মোটামুটি ভালো। সকাল বা বিকেলে ছিটান, দুপুরের কড়া রোদে নয়।</p>';
+      if(d.current.relative_humidity_2m>=85)html+='<p>💧 আর্দ্রতা বেশি — ছত্রাক রোগের ঝুঁকি বাড়ে, পাতা নিয়মিত দেখুন।</p>';
+      $("weather").innerHTML=html;
+    }).catch(()=>{$("weather").textContent="আবহাওয়া এখন দেখা যাচ্ছে না, ইন্টারনেট ঠিক হলে আবার খুলুন।";});
+  }
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(
+      p=>show(p.coords.latitude.toFixed(3),p.coords.longitude.toFixed(3),"আপনার এলাকা"),
+      ()=>show(23.90,89.12,"কুষ্টিয়া"),{timeout:6000});
+  }else show(23.90,89.12,"কুষ্টিয়া");
+})();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("/krishi-doctor/sw.js").catch(()=>{});
 </script>
 </body>
