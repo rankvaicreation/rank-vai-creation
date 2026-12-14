@@ -56,6 +56,7 @@ a{color:#166534;font-weight:700}
 <div class="card" id="weatherCard">
 <h2>🌦️ আজকের আবহাওয়া <span id="wPlace" style="font-size:16px;color:#166534"></span></h2>
 <div id="weather" class="note">আবহাওয়া লোড হচ্ছে…</div>
+<button class="bigbtn alt" id="locBtn" style="font-size:19px;padding:14px">📍 আমার এলাকার আবহাওয়া দেখুন</button>
 </div>
 
 <div class="card">
@@ -221,16 +222,25 @@ $("againBtn").onclick=()=>{window.scrollTo({top:0,behavior:"smooth"});};
 let deferred=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").style.display="block";});
 $("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("installBtn").style.display="none";}};
-// Weather: Open-Meteo free API, geolocation with Kushtia fallback
+// Live weather for the viewer's own location: Open-Meteo (free, no key)
 (function(){
   const BN=n=>String(Math.round(n)).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
   const DAYS=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
-  function show(lat,lon,place){
-    $("wPlace").textContent="— "+place;
-    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FDhaka&forecast_days=4`)
+  const COND=c=>c===0?"☀️ পরিষ্কার আকাশ":c<=2?"🌤️ হালকা মেঘ":c===3?"☁️ মেঘলা":c===45||c===48?"🌫️ কুয়াশা":c>=51&&c<=57?"🌦️ গুঁড়ি গুঁড়ি বৃষ্টি":c>=61&&c<=67?"🌧️ বৃষ্টি":c>=80&&c<=82?"🌧️ বৃষ্টির ঝাপটা":c>=95?"⛈️ বজ্রসহ বৃষ্টি":"🌤️ মোটামুটি আবহাওয়া";
+  function placeName(lat,lon,fallback){
+    fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=bn`)
+      .then(r=>r.json()).then(d=>{
+        const name=d.city||d.locality||d.principalSubdivision||"";
+        if(name)$("wPlace").textContent="— "+name;
+      }).catch(()=>{});
+    $("wPlace").textContent="— "+fallback;
+  }
+  function show(lat,lon,fallback){
+    placeName(lat,lon,fallback);
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=4`)
     .then(r=>r.json()).then(d=>{
       const rain=d.daily.precipitation_probability_max||[];
-      let html=`<p style="font-size:20px;margin:4px 0">🌡️ এখন <b>${BN(d.current.temperature_2m)}°C</b> · আর্দ্রতা ${BN(d.current.relative_humidity_2m)}% · আজ বৃষ্টির সম্ভাবনা <b>${BN(rain[0]||0)}%</b></p>`;
+      let html=`<p style="font-size:20px;margin:4px 0">${COND(d.current.weather_code)} · 🌡️ <b>${BN(d.current.temperature_2m)}°C</b> · আর্দ্রতা ${BN(d.current.relative_humidity_2m)}% · আজ বৃষ্টির সম্ভাবনা <b>${BN(rain[0]||0)}%</b></p>`;
       html+='<p style="margin:8px 0 2px"><b>আগামী ৩ দিন:</b></p><ul style="margin:4px 0;padding-left:22px">';
       for(let i=1;i<=3;i++){
         const dt=new Date(d.daily.time[i]+"T00:00:00");
@@ -244,11 +254,14 @@ $("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.
       $("weather").innerHTML=html;
     }).catch(()=>{$("weather").textContent="আবহাওয়া এখন দেখা যাচ্ছে না, ইন্টারনেট ঠিক হলে আবার খুলুন।";});
   }
-  if(navigator.geolocation){
+  function locate(){
+    if(!navigator.geolocation){show(23.90,89.12,"কুষ্টিয়া (আপনার অবস্থান পাওয়া যায়নি)");return;}
     navigator.geolocation.getCurrentPosition(
       p=>show(p.coords.latitude.toFixed(3),p.coords.longitude.toFixed(3),"আপনার এলাকা"),
-      ()=>show(23.90,89.12,"কুষ্টিয়া"),{timeout:6000});
-  }else show(23.90,89.12,"কুষ্টিয়া");
+      ()=>show(23.90,89.12,"কুষ্টিয়া (আপনার অবস্থান পাওয়া যায়নি)"),{timeout:8000});
+  }
+  $("locBtn").onclick=locate;
+  locate();
 })();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("/krishi-doctor/sw.js").catch(()=>{});
 </script>
