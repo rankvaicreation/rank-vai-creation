@@ -83,11 +83,6 @@
       "source": "/meeting-translator",
       "destination": "/meeting-translator/",
       "statusCode": 308
-    },
-    {
-      "source": "/krishi-doctor",
-      "destination": "/krishi-doctor/",
-      "statusCode": 308
     }
   ]
 }

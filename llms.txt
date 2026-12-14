@@ -307,9 +307,8 @@
 
 ## Software & Mobile App Samples
 
-- [Sample Software & Mobile Apps](https://rank-vai-creation.vercel.app/samples/software/): Six samples including our real live website AI voice assistant, AI কৃষি ডাক্তার crop disease demo, business dashboard, inventory/POS, appointment booking and mobile app demos.
+- [Sample Software & Mobile Apps](https://rank-vai-creation.vercel.app/samples/software/): Five samples including our real live website AI voice assistant, business dashboard, inventory/POS, appointment booking and mobile app demos.
 - [Website AI Voice Assistant (real, live)](https://rank-vai-creation.vercel.app/samples/software/ai-voice-assistant/)
-- [AI কৃষি ডাক্তার / AI Crop Doctor (real live demo)](https://rank-vai-creation.vercel.app/krishi-doctor/): Bangla crop disease photo check for rice, potato, tomato and tobacco with voice readout; demo pending field validation.
 - [Sample Business Dashboard](https://rank-vai-creation.vercel.app/samples/software/business-dashboard/)
 - [Sample Inventory & POS System](https://rank-vai-creation.vercel.app/samples/software/inventory-pos/)
 - [Sample Appointment Booking App](https://rank-vai-creation.vercel.app/samples/software/appointment-booking/)
