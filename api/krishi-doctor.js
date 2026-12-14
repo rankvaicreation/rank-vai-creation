@@ -1,7 +1,7 @@
 // AI Krishi Doctor demo: crop leaf photo -> probable disease in Bangla.
 // Uses the existing GEMINI_API_KEY (free tier) server-side only.
 // Safety: never returns a brand name or a final pesticide dose.
-const MODELS = ["gemini-2.5-flash-lite", "gemini-2.0-flash"];
+const MODELS = ["gemini-2.5-flash", "gemini-flash-latest"];
 module.exports.config = { maxDuration: 60 };
 
 const CROPS = {
@@ -66,7 +66,7 @@ module.exports = async (req, res) => {
           }),
         }
       ).finally(() => clearTimeout(timer));
-      if (!r.ok) { lastErr = `${model}:${r.status}`; continue; }
+      if (!r.ok) { const t = await r.text().catch(()=>""); lastErr += `${model}:${r.status}:${t.slice(0,200)} | `; continue; }
       const data = await r.json();
       const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
       const parsed = JSON.parse(text);
