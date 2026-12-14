@@ -1,7 +1,8 @@
 // AI Krishi Doctor demo: crop leaf photo -> probable disease in Bangla.
 // Uses the existing GEMINI_API_KEY (free tier) server-side only.
 // Safety: never returns a brand name or a final pesticide dose.
-const MODELS = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"];
+const MODELS = ["gemini-2.5-flash-lite", "gemini-2.0-flash"];
+module.exports.config = { maxDuration: 60 };
 
 const CROPS = {
   rice: { bn: "ধান", diseases: "blast (ব্লাস্ট), bacterial leaf blight (ব্যাকটেরিয়াল লিফ ব্লাইট), brown spot (বাদামি দাগ), sheath blight (শীথ ব্লাইট)" },
@@ -51,17 +52,20 @@ module.exports = async (req, res) => {
   let lastErr = "";
   for (const model of MODELS) {
     try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 25000);
       const r = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
         {
           method: "POST",
+          signal: ctrl.signal,
           headers: { "Content-Type": "application/json", "x-goog-api-key": key },
           body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mime, data: image } }] }],
-            generationConfig: { responseMimeType: "application/json", temperature: 0.2 },
+            generationConfig: { responseMimeType: "application/json", temperature: 0.2, maxOutputTokens: 1200, thinkingConfig: { thinkingBudget: 0 } },
           }),
         }
-      );
+      ).finally(() => clearTimeout(timer));
       if (!r.ok) { lastErr = `${model}:${r.status}`; continue; }
       const data = await r.json();
       const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";

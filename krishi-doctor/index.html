@@ -40,6 +40,12 @@ p,li{font-size:17px;line-height:1.65}ol{margin:6px 0;padding-left:24px}
 .hist{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #dcfce7}
 .hist img{width:56px;height:56px;object-fit:cover;border-radius:12px}
 .hist b{font-size:17px}.hist span{display:block;font-size:14px;color:#166534}
+#cropWrap{position:relative;margin-top:14px;display:none;touch-action:none}
+#cropImg{width:100%;border-radius:16px;display:block}
+#cropBox{position:absolute;border:4px solid #22c55e;border-radius:10px;box-shadow:0 0 0 9999px rgba(0,0,0,.45);cursor:move}
+#cropHandle{position:absolute;right:-18px;bottom:-18px;width:44px;height:44px;background:#166534;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:nwse-resize}
+.inp{width:100%;font-size:18px;padding:16px;border:2px solid #bbf7d0;border-radius:14px;margin-top:10px;font-family:inherit}
+.post{border-top:2px solid #dcfce7;padding:12px 0}.post b{font-size:18px}.post span{display:block;font-size:14px;color:#166534}
 footer{text-align:center;font-size:15px;color:#166534;margin-top:26px;line-height:1.7}
 a{color:#166534;font-weight:700}
 </style>
@@ -77,6 +83,10 @@ a{color:#166534;font-weight:700}
 <input type="file" id="cam" accept="image/*" capture="environment" hidden>
 <input type="file" id="gal" accept="image/*" hidden>
 <img id="preview" alt="আপনার তোলা পাতার ছবি">
+<div id="cropWrap"><img id="cropImg" alt="ক্রপ করার ছবি"><div id="cropBox"><div id="cropHandle">⤡</div></div></div>
+<p class="note" id="cropNote" style="display:none">✂️ সবুজ বাক্সটা টেনে আক্রান্ত জায়গাটা ঘিরে দিন, কোণার বৃত্ত টেনে বড়-ছোট করুন। তারপর নিচের বাটন চাপুন।</p>
+<button class="bigbtn" id="cropBtn" style="display:none">✂️ এই অংশটা কেটে নিন (ক্রপ)</button>
+<button class="bigbtn alt" id="noCropBtn" style="display:none">পুরো ছবিটাই রাখুন</button>
 <button class="bigbtn" id="checkBtn" disabled>🔍 রোগ পরীক্ষা করুন</button>
 <div id="status" role="status"></div>
 </div>
@@ -104,6 +114,17 @@ a{color:#166534;font-weight:700}
 </div>
 
 <div class="warn">⚠️ এটি একটি ডেমো সংস্করণ। AI সম্ভাব্য রোগ বলে, নিশ্চিত রোগ নয়। ওষুধ দেওয়ার আগে অবশ্যই স্থানীয় কৃষি কর্মকর্তা বা অভিজ্ঞ বিশেষজ্ঞের পরামর্শ নিন এবং প্যাকেটের লেবেল মেনে চলুন।</div>
+
+<div class="card">
+<h2>👨‍🌾 কৃষক কমিউনিটি</h2>
+<p class="note">আপনার ফসলের সমস্যা লিখুন, অন্য কৃষকদের প্রশ্নও দেখুন। <b>সত্যি কথা:</b> এখন প্রশ্নগুলো শুধু আপনার ফোনেই জমা থাকে, সবার কাছে পৌঁছায় না — সবার জন্য কমিউনিটি শিগগিরই আসছে। এখনই সাহায্য লাগলে WhatsApp-এ লিখুন।</p>
+<input class="inp" id="cmName" placeholder="আপনার নাম">
+<select class="inp" id="cmCrop"><option value="ধান">ধান</option><option value="আলু">আলু</option><option value="টমেটো">টমেটো</option><option value="তামাক">তামাক</option><option value="অন্য ফসল">অন্য ফসল</option></select>
+<textarea class="inp" id="cmQ" rows="3" placeholder="আপনার প্রশ্ন লিখুন…"></textarea>
+<button class="bigbtn" id="cmBtn">প্রশ্ন পাঠান</button>
+<a href="https://wa.me/8801307261565" style="text-decoration:none"><button class="bigbtn alt">💬 WhatsApp-এ জিজ্ঞেস করুন</button></a>
+<div id="cmList"></div>
+</div>
 
 <div class="card">
 <h2>📱 ফোনে অ্যাপ হিসেবে রাখুন</h2>
@@ -134,8 +155,8 @@ function handleFile(f){
     cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);
     cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
     imgData=cv.toDataURL("image/jpeg",0.82);
-    $("preview").src=imgData;$("preview").style.display="block";
-    $("status").textContent=crop?"এবার \"রোগ পরীক্ষা করুন\" চাপুন।":"আগে উপরে ফসল বেছে নিন।";
+    openCrop(imgData);
+    $("status").textContent="ছবি এসেছে। আক্রান্ত জায়গাটা ক্রপ করে নিন, অথবা পুরো ছবি রাখুন।";
     updateBtn();URL.revokeObjectURL(img.src);
   };
   img.src=URL.createObjectURL(f);
@@ -191,14 +212,18 @@ $("checkBtn").onclick=async()=>{
     $("status").textContent="📴 এখন ইন্টারনেট নেই। ছবিটা ফোনে জমা রাখলাম — নেট এলেই পরীক্ষা হয়ে যাবে।";
     return;
   }
+  if("speechSynthesis" in window){const p=new SpeechSynthesisUtterance("পরীক্ষা হচ্ছে");p.lang="bn-BD";p.volume=0.01;speechSynthesis.speak(p);}
   $("checkBtn").disabled=true;
   $("status").innerHTML='<span class="spin"></span>AI ছবিটা দেখছে, একটু অপেক্ষা করুন…';
   try{
-    const res=await analyze(crop,imgData);
+    let res;
+    try{res=await analyze(crop,imgData);}
+    catch(e1){$("status").innerHTML='<span class="spin"></span>আরেকবার চেষ্টা হচ্ছে…';res=await analyze(crop,imgData);}
     $("status").textContent="";
     showResult(crop,res,imgData);
+    speakBangla(lastText);
   }catch(e){
-    $("status").textContent="😔 এখন পরীক্ষা করা গেল না। ইন্টারনেট ঠিক আছে কিনা দেখে আবার চেষ্টা করুন।";
+    $("status").textContent="😔 এখন পরীক্ষা করা গেল না। একটু পর আবার \"রোগ পরীক্ষা করুন\" চাপুন — ছবিটা রয়ে গেছে, আবার তুলতে হবে না।";
   }
   updateBtn();
 };
@@ -210,18 +235,82 @@ window.addEventListener("online",async()=>{
   try{showResult(q.crop,await analyze(q.crop,q.img),q.img);$("status").textContent="";}
   catch(e){$("status").textContent="জমা রাখা ছবিটা পরীক্ষা করা গেল না, আবার ছবি তুলুন।";}
 });
-$("speakBtn").onclick=()=>{
-  if(!lastText)return;
+function speakBangla(text){
+  if(!("speechSynthesis" in window))return;
   speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(lastText);
   const v=speechSynthesis.getVoices().find(v=>/^bn/i.test(v.lang));
-  if(v)u.voice=v;u.lang=v?v.lang:"bn-BD";u.rate=0.92;
-  speechSynthesis.speak(u);
-};
+  const chunks=text.split(/(?<=।)\s*/).filter(Boolean);
+  chunks.forEach(c=>{
+    const u=new SpeechSynthesisUtterance(c);
+    if(v)u.voice=v;u.lang=v?v.lang:"bn-BD";u.rate=0.92;
+    speechSynthesis.speak(u);
+  });
+  const keep=setInterval(()=>{if(!speechSynthesis.speaking){clearInterval(keep);}else speechSynthesis.resume();},5000);
+}
+if("speechSynthesis" in window)speechSynthesis.getVoices();
+$("speakBtn").onclick=()=>{if(lastText)speakBangla(lastText);};
 $("againBtn").onclick=()=>{window.scrollTo({top:0,behavior:"smooth"});};
 let deferred=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").style.display="block";});
 $("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("installBtn").style.display="none";}};
+
+// ---- Crop ----
+let cropState=null;
+function openCrop(data){
+  $("preview").style.display="none";
+  $("cropImg").src=data;$("cropWrap").style.display="block";
+  $("cropNote").style.display="block";$("cropBtn").style.display="block";$("noCropBtn").style.display="block";
+  requestAnimationFrame(()=>{
+    const w=$("cropWrap").clientWidth,h=$("cropWrap").clientHeight;
+    cropState={x:w*0.15,y:h*0.15,w:w*0.7,h:h*0.7};
+    drawBox();
+  });
+}
+function drawBox(){const b=$("cropBox");b.style.left=cropState.x+"px";b.style.top=cropState.y+"px";b.style.width=cropState.w+"px";b.style.height=cropState.h+"px";}
+function closeCrop(){$("cropWrap").style.display="none";$("cropNote").style.display="none";$("cropBtn").style.display="none";$("noCropBtn").style.display="none";
+  $("preview").src=imgData;$("preview").style.display="block";
+  $("status").textContent=crop?"এবার \"রোগ পরীক্ষা করুন\" চাপুন।":"আগে উপরে ফসল বেছে নিন।";updateBtn();}
+$("noCropBtn").onclick=closeCrop;
+$("cropBtn").onclick=()=>{
+  const img=new Image();
+  img.onload=()=>{
+    const sx=img.width/$("cropWrap").clientWidth, sy=img.height/$("cropWrap").clientHeight;
+    const cv=document.createElement("canvas");
+    cv.width=Math.max(50,Math.round(cropState.w*sx));cv.height=Math.max(50,Math.round(cropState.h*sy));
+    cv.getContext("2d").drawImage(img,cropState.x*sx,cropState.y*sy,cropState.w*sx,cropState.h*sy,0,0,cv.width,cv.height);
+    imgData=cv.toDataURL("image/jpeg",0.85);closeCrop();
+  };
+  img.src=imgData;
+};
+(function(){
+  let mode=null,start=null;
+  const box=$("cropBox"),handle=$("cropHandle");
+  function pos(e){const r=$("cropWrap").getBoundingClientRect();const t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top};}
+  box.addEventListener("pointerdown",e=>{mode=e.target===handle?"resize":"move";start={...pos(e),s:{...cropState}};box.setPointerCapture(e.pointerId);e.preventDefault();});
+  box.addEventListener("pointermove",e=>{
+    if(!mode)return;const p=pos(e),W=$("cropWrap").clientWidth,H=$("cropWrap").clientHeight;
+    if(mode==="move"){cropState.x=Math.min(Math.max(0,start.s.x+p.x-start.x),W-cropState.w);cropState.y=Math.min(Math.max(0,start.s.y+p.y-start.y),H-cropState.h);}
+    else{cropState.w=Math.min(Math.max(70,start.s.w+p.x-start.x),W-cropState.x);cropState.h=Math.min(Math.max(70,start.s.h+p.y-start.y),H-cropState.y);}
+    drawBox();
+  });
+  box.addEventListener("pointerup",()=>mode=null);
+})();
+// ---- Community (device-only for now, labelled honestly) ----
+function renderCommunity(){
+  let posts=[];try{posts=JSON.parse(localStorage.getItem("krishi-community")||"[]");}catch(e){}
+  $("cmList").innerHTML=posts.length?posts.map(x=>`<div class="post"><b>${x.name} · ${x.crop}</b><span>${new Date(x.t).toLocaleString("bn-BD")}</span><p style="margin:4px 0">${x.q}</p></div>`).join("")
+    :'<p class="note">এখনো কোনো প্রশ্ন নেই। প্রথম প্রশ্নটা আপনিই করুন।</p>';
+}
+renderCommunity();
+$("cmBtn").onclick=()=>{
+  const name=$("cmName").value.trim(),q=$("cmQ").value.trim();
+  if(!name||!q){alert("নাম আর প্রশ্ন দুটোই লিখুন।");return;}
+  let posts=[];try{posts=JSON.parse(localStorage.getItem("krishi-community")||"[]");}catch(e){}
+  const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  posts.unshift({name:esc(name),crop:$("cmCrop").value,q:esc(q),t:Date.now()});
+  try{localStorage.setItem("krishi-community",JSON.stringify(posts.slice(0,50)));}catch(e){}
+  $("cmQ").value="";renderCommunity();
+};
 // Live weather for the viewer's own location: Open-Meteo (free, no key)
 (function(){
   const BN=n=>String(Math.round(n)).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
