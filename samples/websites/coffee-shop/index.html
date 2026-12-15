@@ -76,26 +76,28 @@ nav.dark .signup{border-color:var(--gold2)}
 .glass img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center;border-radius:165px 165px 20px 20px;border:1px solid rgba(201,162,75,.65);box-shadow:0 24px 56px rgba(0,0,0,.35)}
 /* scroll parallax + gentle float, transform-only */
 .anim .glasswrap{transform:translateY(calc((.5 - var(--p,.5)) * 56px)) scale(calc(.92 + var(--p,.5) * .14));will-change:transform}
-.anim .glass img{animation:floaty 6s ease-in-out infinite}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.glass img{animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
 /* pour shimmer sweeping over espresso / latte photos */
-.pour .glasswrap:after{content:"";position:absolute;inset:0;border-radius:165px 165px 20px 20px;background:linear-gradient(115deg,transparent 30%,rgba(255,226,160,.28) 48%,transparent 62%);background-size:250% 100%;background-position:120% 0;pointer-events:none}
-.anim .stage.on.pour .glasswrap:after{animation:shimmer 2.6s ease-in-out infinite}
+.shine .glasswrap:after{content:"";position:absolute;inset:0;border-radius:165px 165px 20px 20px;background:linear-gradient(115deg,transparent 28%,rgba(255,226,160,.4) 48%,transparent 64%);background-size:250% 100%;background-position:120% 0;pointer-events:none;animation:shimmer 2.8s ease-in-out infinite}
 @keyframes shimmer{0%{background-position:120% 0}55%,100%{background-position:-120% 0}}
 /* falling coffee beans (roasted stage), spans injected by JS */
 .beans{position:absolute;inset:0;pointer-events:none;z-index:0}
-.beans i{position:absolute;top:-30px;width:20px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c98d4e,#6b3a16 65%,#3a1e0c);box-shadow:inset 0 0 4px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35);opacity:0}
+.beans i{position:absolute;top:-30px;width:20px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0a55c,#7d4419 65%,#3a1e0c);box-shadow:inset 0 0 4px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35);opacity:0}
 .beans i:after{content:"";position:absolute;left:50%;top:8%;bottom:8%;width:2px;margin-left:-1px;border-radius:2px;background:rgba(20,8,2,.75);transform:rotate(6deg)}
-.anim .stage.on .beans i{animation:beanfall linear infinite}
+.beans i{animation:beanfall linear infinite}
 @keyframes beanfall{0%{transform:translateY(-30px) rotate(0deg);opacity:0}8%{opacity:.95}88%{opacity:.95}100%{transform:translateY(105vh) translateY(105svh) rotate(340deg);opacity:0}}
 /* rising steam on the finished drink */
-.steam{position:absolute;left:50%;top:2px;width:0;height:0;pointer-events:none;z-index:1}
-.steam i{position:absolute;bottom:0;width:12px;height:40px;margin-left:-6px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,252,244,.7),rgba(255,252,244,0) 70%);filter:blur(7px);opacity:0}
-.steam i:nth-child(1){left:-26px}.steam i:nth-child(2){left:0}.steam i:nth-child(3){left:26px}
-.anim .stage.on .steam i,.anim .order.on .steam i{animation:steamrise 3.2s ease-in-out infinite}
-.steam i:nth-child(2){animation-delay:1.05s!important}
-.steam i:nth-child(3){animation-delay:2.1s!important}
-@keyframes steamrise{0%{transform:translateY(8px) scaleX(1);opacity:0}35%{opacity:.42}100%{transform:translateY(-38px) translateX(6px) scaleX(1.6);opacity:0}}
+.steam{position:absolute;left:50%;top:-4px;width:0;height:0;pointer-events:none;z-index:3}
+.steam i{position:absolute;bottom:0;width:17px;height:66px;margin-left:-8px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,252,244,.85),rgba(255,252,244,0) 70%);filter:blur(6px);opacity:0;animation:steamrise 3.4s ease-in-out infinite}
+.steam i:nth-child(1){left:-46px}.steam i:nth-child(2){left:-23px;animation-delay:.7s}.steam i:nth-child(3){left:0;animation-delay:1.4s}.steam i:nth-child(4){left:23px;animation-delay:2.1s}.steam i:nth-child(5){left:46px;animation-delay:2.8s}
+@keyframes steamrise{0%{transform:translateY(10px) scaleX(1);opacity:0}30%{opacity:.68}100%{transform:translateY(-74px) translateX(8px) scaleX(1.7);opacity:0}}
+/* rising gold sparkles: hero/winter alive on first load, no scroll needed */
+.sparkles{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:clip}
+.sparkles i{position:absolute;bottom:-12px;border-radius:50%;background:radial-gradient(circle,#ffe9b0,#c9a24b 70%,transparent);opacity:0;animation:sparkrise linear infinite}
+@keyframes sparkrise{0%{transform:translateY(0) scale(.6);opacity:0}12%{opacity:.95}85%{opacity:.7}100%{transform:translateY(-92vh) translateY(-92svh) scale(1.15);opacity:0}}
+/* JS pauses idle loops offscreen (battery); without JS they simply run */
+.paused .beans i,.paused .steam i,.paused .sparkles i,.paused .glass img,.paused .glasswrap:after{animation-play-state:paused}
 .pills{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:16px auto 2px;max-width:640px;padding:0 6px;position:relative;z-index:2}
 .pill{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:8px 16px;border-radius:999px}
 .pill.solid{background:var(--burgundy);color:var(--cream);border:1.5px solid var(--gold)}
@@ -104,8 +106,8 @@ nav.dark .signup{border-color:var(--gold2)}
 .s-cream .pill.line{border-color:#8a6420;color:#7a5516}
 .caption{max-width:560px;margin:12px auto 0;font-size:15.5px;font-weight:600;padding:0 8px;position:relative;z-index:2}
 .scrollcue{margin-top:16px;font-size:11.5px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#7a5516}
-.scrollcue span{display:block;font-size:20px;animation:bob 2s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.scrollcue span{display:block;font-size:22px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(11px)}}
 /* entrance choreography: hidden start-states exist ONLY under .anim (JS-added),
    and JS force-adds .on to any stage the visitor has reached. */
 .anim .stage .chip,.anim .stage .script,.anim .stage .caption,.anim .stage .scrollcue{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -156,8 +158,7 @@ footer a{color:var(--gold2)}
   .anim .stage .chip,.anim .stage .script,.anim .stage .caption,.anim .stage .scrollcue,
   .anim .stage h1 .w,.anim .stage h2 .w,.anim .stage .glasswrap,.anim .stage .pill,
   .anim .order .order-grid>*{opacity:1!important;transform:none!important;transition:none!important}
-  .anim .glass img,.anim .stage.on .beans i,.anim .stage.on .steam i,.anim .order.on .steam i,
-  .anim .stage.on.pour .glasswrap:after,.scrollcue span{animation:none!important}
+  .glass img,.beans i,.steam i,.sparkles i,.glasswrap:after,.scrollcue span{animation:none!important}
   html{scroll-behavior:auto}
 }
 </style>
@@ -173,8 +174,9 @@ footer a{color:var(--gold2)}
     <a class="signup" href="#order">Sign Up</a>
 </div></nav>
 
-<section class="stage s-cream" data-bg="247,237,216">
+<section class="stage s-cream shine" data-bg="247,237,216">
  <div class="pin">
+  <div class="sparkles" aria-hidden="true"><i style="left:65.2%;width:4px;height:4px;animation-duration:4.54s;animation-delay:-2.33s"></i><i style="left:17.9%;width:7px;height:7px;animation-duration:4.25s;animation-delay:-5.92s"></i><i style="left:87.2%;width:6px;height:6px;animation-duration:5.55s;animation-delay:-1.89s"></i><i style="left:59.4%;width:6px;height:6px;animation-duration:5.61s;animation-delay:-2.04s"></i><i style="left:20.5%;width:4px;height:4px;animation-duration:6.08s;animation-delay:-4.37s"></i><i style="left:80.2%;width:5px;height:5px;animation-duration:5.23s;animation-delay:-2.01s"></i><i style="left:16.6%;width:8px;height:8px;animation-duration:3.79s;animation-delay:-2.06s"></i><i style="left:54.3%;width:8px;height:8px;animation-duration:4.95s;animation-delay:-5.44s"></i><i style="left:75.9%;width:6px;height:6px;animation-duration:3.51s;animation-delay:-4.7s"></i><i style="left:64.0%;width:5px;height:5px;animation-duration:6.02s;animation-delay:-3.93s"></i><i style="left:54.5%;width:7px;height:7px;animation-duration:5.75s;animation-delay:-2.21s"></i><i style="left:55.1%;width:5px;height:5px;animation-duration:5.06s;animation-delay:-0.7s"></i><i style="left:47.0%;width:7px;height:7px;animation-duration:3.97s;animation-delay:-4.25s"></i><i style="left:35.5%;width:8px;height:8px;animation-duration:6.1s;animation-delay:-5.92s"></i><i style="left:41.7%;width:7px;height:7px;animation-duration:4.32s;animation-delay:-0.78s"></i><i style="left:94.9%;width:5px;height:5px;animation-duration:3.68s;animation-delay:-5.5s"></i></div>
   <span class="chip">Sample demo · Coffee house</span>
   <h1>The Perfect Cup</h1>
   <div class="script">crafted before your eyes</div>
@@ -184,9 +186,9 @@ footer a{color:var(--gold2)}
  </div>
 </section>
 
-<section class="stage s-brown pour" id="craft" data-bg="36,18,7">
+<section class="stage s-brown pour shine" id="craft" data-bg="36,18,7">
  <div class="pin">
-  <div class="beans" aria-hidden="true"></div>
+  <div class="beans" aria-hidden="true"><i style="left:2.2%;width:29px;height:38px;animation-duration:4.57s;animation-delay:-0.79s"></i><i style="left:84.2%;width:29px;height:38px;animation-duration:4.91s;animation-delay:-3.41s"></i><i style="left:15.0%;width:27px;height:35px;animation-duration:3.38s;animation-delay:-1.69s"></i><i style="left:87.4%;width:25px;height:32px;animation-duration:3.43s;animation-delay:-1.14s"></i><i style="left:13.4%;width:27px;height:35px;animation-duration:4.71s;animation-delay:-1.12s"></i><i style="left:90.1%;width:28px;height:36px;animation-duration:3.36s;animation-delay:-2.28s"></i><i style="left:3.0%;width:22px;height:29px;animation-duration:4.16s;animation-delay:-1.8s"></i><i style="left:95.2%;width:24px;height:31px;animation-duration:4.35s;animation-delay:-2.03s"></i><i style="left:14.9%;width:27px;height:35px;animation-duration:3.98s;animation-delay:-4.73s"></i><i style="left:85.7%;width:17px;height:22px;animation-duration:3.21s;animation-delay:-4.69s"></i><i style="left:11.3%;width:25px;height:32px;animation-duration:3.49s;animation-delay:-2.47s"></i><i style="left:85.2%;width:28px;height:36px;animation-duration:3.08s;animation-delay:-0.24s"></i><i style="left:12.9%;width:23px;height:30px;animation-duration:4.13s;animation-delay:-2.01s"></i><i style="left:86.2%;width:23px;height:30px;animation-duration:5.08s;animation-delay:-1.77s"></i><i style="left:6.0%;width:20px;height:26px;animation-duration:4.78s;animation-delay:-1.59s"></i><i style="left:88.0%;width:28px;height:36px;animation-duration:3.86s;animation-delay:-0.37s"></i><i style="left:12.3%;width:28px;height:36px;animation-duration:3.94s;animation-delay:-0.58s"></i><i style="left:88.5%;width:23px;height:30px;animation-duration:4.82s;animation-delay:-4.64s"></i><i style="left:5.7%;width:26px;height:34px;animation-duration:2.9s;animation-delay:-4.47s"></i><i style="left:85.9%;width:28px;height:36px;animation-duration:4.0s;animation-delay:-2.4s"></i><i style="left:2.6%;width:29px;height:38px;animation-duration:2.95s;animation-delay:-4.22s"></i><i style="left:89.5%;width:24px;height:31px;animation-duration:4.67s;animation-delay:-2.97s"></i><i style="left:5.3%;width:25px;height:32px;animation-duration:3.0s;animation-delay:-0.04s"></i><i style="left:91.8%;width:21px;height:27px;animation-duration:3.71s;animation-delay:-1.74s"></i><i style="left:11.2%;width:24px;height:31px;animation-duration:4.23s;animation-delay:-1.56s"></i><i style="left:93.6%;width:27px;height:35px;animation-duration:4.94s;animation-delay:-4.46s"></i></div>
   <h2>Roasted Slowly</h2>
   <div class="script">small batches, deep flavour</div>
   <div class="glasswrap"><figure class="glass"><img src="/images/samples/coffee/glass-espresso-arch.webp" alt="Dark espresso pouring into the glass" loading="lazy" width="900" height="1200"></figure></div>
@@ -195,7 +197,7 @@ footer a{color:var(--gold2)}
  </div>
 </section>
 
-<section class="stage s-emerald pour" data-bg="10,46,34">
+<section class="stage s-emerald pour shine" data-bg="10,46,34">
  <div class="pin">
   <h2>Silk in Every Sip</h2>
   <div class="script">steamed milk, poured by hand</div>
@@ -207,9 +209,10 @@ footer a{color:var(--gold2)}
 
 <section class="stage s-burgundy" data-bg="77,14,30">
  <div class="pin">
+  <div class="sparkles" aria-hidden="true"><i style="left:75.6%;width:7px;height:7px;animation-duration:3.8s;animation-delay:-3.88s"></i><i style="left:65.9%;width:5px;height:5px;animation-duration:5.88s;animation-delay:-4.33s"></i><i style="left:84.6%;width:7px;height:7px;animation-duration:4.19s;animation-delay:-0.94s"></i><i style="left:10.0%;width:8px;height:8px;animation-duration:4.75s;animation-delay:-2.52s"></i><i style="left:38.5%;width:8px;height:8px;animation-duration:5.21s;animation-delay:-3.01s"></i><i style="left:47.6%;width:6px;height:6px;animation-duration:4.9s;animation-delay:-3.58s"></i><i style="left:43.1%;width:6px;height:6px;animation-duration:6.27s;animation-delay:-5.86s"></i><i style="left:90.3%;width:5px;height:5px;animation-duration:3.57s;animation-delay:-1.99s"></i><i style="left:20.2%;width:8px;height:8px;animation-duration:5.51s;animation-delay:-5.96s"></i><i style="left:46.4%;width:7px;height:7px;animation-duration:3.59s;animation-delay:-2.71s"></i><i style="left:76.0%;width:6px;height:6px;animation-duration:4.67s;animation-delay:-4.83s"></i><i style="left:62.2%;width:6px;height:6px;animation-duration:5.78s;animation-delay:-1.0s"></i></div>
   <h2>Winter, Served Warm</h2>
   <div class="script">our seasonal signature</div>
-  <div class="glasswrap"><div class="steam" aria-hidden="true"><i></i><i></i><i></i></div><figure class="glass"><img src="/images/samples/coffee/glass-finished-arch.webp" alt="Finished coffee with whipped cream, cocoa drizzle, spiced crumble and a cinnamon quill" loading="lazy" width="900" height="1200"></figure></div>
+  <div class="glasswrap"><div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><figure class="glass"><img src="/images/samples/coffee/glass-finished-arch.webp" alt="Finished coffee with whipped cream, cocoa drizzle, spiced crumble and a cinnamon quill" loading="lazy" width="900" height="1200"></figure></div>
   <div class="pills"><span class="pill solid">Whipped Cream</span><span class="pill line">Cocoa Drizzle</span><span class="pill line">Spiced Crumble</span><span class="pill line">Cinnamon Quill</span></div>
   <p class="caption">Whipped cream, cocoa drizzle, spiced crumble. Yours, while it is still steaming.</p>
  </div>
@@ -230,7 +233,7 @@ footer a{color:var(--gold2)}
     <a class="ordernow" href="#order">Order Now</a>
   </div>
   <div class="center-drink">
-    <div class="glasswrap"><div class="steam" aria-hidden="true"><i></i><i></i><i></i></div><figure class="glass"><img src="/images/samples/coffee/glass-finished-arch.webp" alt="The Winter Signature — layered coffee with whipped cream, cocoa drizzle and cinnamon" loading="lazy" width="900" height="1200"></figure></div>
+    <div class="glasswrap"><div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><figure class="glass"><img src="/images/samples/coffee/glass-finished-arch.webp" alt="The Winter Signature — layered coffee with whipped cream, cocoa drizzle and cinnamon" loading="lazy" width="900" height="1200"></figure></div>
   </div>
   <div>
     <h2 style="font-size:clamp(24px,3vw,34px)">On the Menu</h2>
@@ -293,21 +296,11 @@ footer a{color:var(--gold2)}
       st.querySelectorAll('.pill').forEach(function(p,i){p.style.setProperty('--d',i);});
     });
 
-    // Falling beans for the roasted stage.
-    var beanBox=document.querySelector('.beans');
-    if(beanBox){
-      for(var i=0;i<22;i++){
-        var b=document.createElement('i');
-        var size=15+Math.random()*12;
-        b.style.left=((i%2)?(84+Math.random()*12):(2+Math.random()*13))+'%';
-        b.style.width=size+'px'; b.style.height=(size*1.3)+'px';
-        b.style.animationDuration=(2.6+Math.random()*2.4)+'s';
-        b.style.animationDelay=(-Math.random()*4)+'s';
-        beanBox.appendChild(b);
-      }
-    }
+    // Beans/sparkles/steam are hardcoded in HTML + CSS loops:
+    // they move continuously with no scroll and no JS.
 
     document.documentElement.classList.add('anim');
+    activate(stages[0]); // hero headline rises on first load
 
     var colors=stages.map(function(st){
       return st.getAttribute('data-bg').split(',').map(Number);
@@ -324,6 +317,13 @@ footer a{color:var(--gold2)}
       },{threshold:.12});
       stages.forEach(function(st){io.observe(st);});
       if(order) io.observe(order);
+      // Pause idle loops offscreen to save battery; they resume on entry.
+      // If this observer never fires, animations simply keep running.
+      var io2=new IntersectionObserver(function(es){
+        es.forEach(function(e){ e.target.classList.toggle('paused',!e.isIntersecting); });
+      },{rootMargin:'120px'});
+      stages.forEach(function(st){io2.observe(st);});
+      if(order) io2.observe(order);
     }else{
       stages.forEach(activate); activate(order);
     }
