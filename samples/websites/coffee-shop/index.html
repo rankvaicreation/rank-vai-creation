@@ -20,173 +20,135 @@
 <link rel="preload" as="image" href="/images/samples/coffee/glass-empty.webp">
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
-:root{--cream:#f7edd8;--brown:#2a160b;--emerald:#0c3a2c;--burgundy:#5e1224;--gold:#c9a24b;--gold2:#e6c87a;--ink:#3a2413}
+:root{--cream:#f7edd8;--brown:#241207;--emerald:#0a2e22;--burgundy:#4d0e1e;--gold:#c9a24b;--gold2:#e6c87a;--ink:#3a2413}
 @font-face{font-family:Manrope;src:url(/assets/fonts/manrope.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Instrument Serif';src:url(/assets/fonts/instrument-serif.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Instrument Serif';src:url(/assets/fonts/instrument-serif-italic.woff2) format('woff2');font-style:italic;font-display:swap}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden;line-height:1.6}
-.samplebar{background:var(--burgundy);color:#f7edd8;text-align:center;padding:10px 16px;font:600 14px/1.5 Manrope,system-ui,sans-serif;position:relative;z-index:60}
+.samplebar{background:var(--burgundy);color:var(--cream);text-align:center;padding:9px 16px;font:600 13.5px/1.5 Manrope,system-ui,sans-serif}
 .samplebar a{color:var(--gold2);font-weight:800}
-.story{position:relative;height:560svh}
-.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--cream)}
-.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;opacity:0;will-change:opacity,transform}
-.frame{position:absolute;inset:14px;border:1px solid rgba(201,162,75,.55);pointer-events:none;z-index:5}
-.corner{position:absolute;width:54px;height:54px;color:var(--gold);opacity:.9;z-index:5;pointer-events:none}
-.corner svg{width:100%;height:100%}
-.c-tl{top:8px;left:8px}.c-tr{top:8px;right:8px;transform:scaleX(-1)}.c-bl{bottom:8px;left:8px;transform:scaleY(-1)}.c-br{bottom:8px;right:8px;transform:scale(-1)}
-nav{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px clamp(20px,4vw,48px)}
-.brand{font-family:'Instrument Serif',serif;font-size:clamp(19px,2.6vw,26px);letter-spacing:.22em;text-decoration:none;color:inherit;white-space:nowrap}
-.brand b{color:var(--gold);font-weight:400}
+/* ---- stacked stage sections: content visible by default, no JS needed ---- */
+.stage{position:relative;padding:34px 20px 54px;text-align:center;overflow:hidden}
+.stage:before{content:"";position:absolute;inset:12px;border:1px solid rgba(201,162,75,.5);pointer-events:none}
+.s-cream{background:var(--cream);color:var(--ink)}
+.s-brown{background:var(--brown);color:var(--cream)}
+.s-emerald{background:var(--emerald);color:var(--cream)}
+.s-burgundy{background:var(--burgundy);color:var(--cream)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1180px;margin:0 auto;padding:6px 8px 26px;position:relative;z-index:3}
+.brand{font-family:'Instrument Serif',serif;font-size:clamp(19px,2.6vw,26px);letter-spacing:.22em;text-decoration:none;color:var(--ink);white-space:nowrap}
+.brand b{color:#8a6420;font-weight:400}
 nav .links{display:flex;gap:clamp(12px,2.6vw,32px);font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-nav .links a{color:inherit;text-decoration:none;opacity:.85}
-.signup{border:1.5px solid var(--gold);color:inherit;border-radius:999px;padding:8px 20px;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
-@media(max-width:720px){nav .links{display:none}nav{padding:18px 20px}}
-.heads{position:absolute;top:10.5svh;left:0;right:0;text-align:center;z-index:10;padding:0 18px;pointer-events:none}
-.head{position:absolute;left:0;right:0;top:0;opacity:0;visibility:hidden}
-.head h1,.head h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,8vw,88px);line-height:1.02;letter-spacing:.13em;text-transform:uppercase;margin:0;text-shadow:0 2px 24px rgba(0,0,0,.18)}
-.script{font-family:'Instrument Serif',serif;font-style:italic;color:var(--gold);font-size:clamp(23px,4.4vw,44px);margin-top:6px;text-shadow:0 1px 14px rgba(0,0,0,.25)}
-.chip{display:inline-block;border:1px solid var(--gold);color:#8a6420;background:rgba(247,237,216,.75);font-size:11.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:6px 16px;border-radius:999px;margin-bottom:16px}
-.pill{position:absolute;z-index:12;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:8px 16px;border-radius:999px;opacity:0;visibility:hidden;white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.pill.solid{background:var(--burgundy);color:#f7edd8;border:1.5px solid var(--burgundy)}
-.pill.line{border:1.5px solid var(--gold);color:#f7edd8;background:rgba(42,22,11,.45);backdrop-filter:blur(3px)}
-.callout{position:absolute;z-index:12;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:0;visibility:hidden;pointer-events:none;white-space:nowrap;color:#f7edd8;text-shadow:0 1px 10px rgba(0,0,0,.5)}
-.callout i{display:block;height:1px;background:var(--gold2);margin-top:5px;position:relative}
-.callout i:after{content:"";position:absolute;right:-3px;top:-2.5px;width:6px;height:6px;border-radius:50%;background:var(--gold2)}
-.callout.r i:after{right:auto;left:-3px}
-.sub{position:absolute;left:0;right:0;bottom:6svh;text-align:center;z-index:10;padding:0 22px;pointer-events:none}
-.sub p{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,92vw);margin:0;font-size:15.5px;font-weight:600;opacity:0;visibility:hidden;text-shadow:0 1px 12px rgba(0,0,0,.35)}
-.scrollhint{position:absolute;bottom:2.2svh;left:0;right:0;text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#8a6420;z-index:10;animation:bob 2s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
-.flake{position:absolute;color:var(--gold2);opacity:0;z-index:4;pointer-events:none;font-size:22px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
-#beans{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0}
-.chat{position:fixed;right:20px;bottom:20px;width:54px;height:54px;border-radius:50%;background:var(--burgundy);color:#f7edd8;display:flex;align-items:center;justify-content:center;font-size:24px;z-index:50;box-shadow:0 10px 26px rgba(0,0,0,.35);border:1.5px solid rgba(230,200,122,.6)}
-@media(max-width:720px){
- .heads{top:9svh}
- .pill{font-size:10.5px;padding:6px 12px}
- .callout{font-size:10.5px}
- .sub p{font-size:14.5px}
- .corner{width:38px;height:38px}
- .frame{inset:10px}
-}
+nav .links a{color:var(--ink);text-decoration:none}
+.signup{border:1.5px solid #8a6420;color:var(--ink);border-radius:999px;padding:8px 20px;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+@media(max-width:720px){nav .links{display:none}}
+.chip{display:inline-block;border:1px solid #8a6420;color:#7a5516;background:rgba(255,252,244,.8);font-size:11.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:6px 16px;border-radius:999px;margin-bottom:18px}
+.stage h1,.stage h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(36px,7.5vw,84px);line-height:1.04;letter-spacing:.12em;text-transform:uppercase;margin:0}
+.script{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(23px,4vw,40px);margin-top:8px}
+.s-cream .script{color:#8a6420}
+.s-brown .script,.s-emerald .script,.s-burgundy .script{color:var(--gold2)}
+/* contained photo: whole glass (rim + base + cream) always in frame */
+.glass{margin:30px auto 8px;width:min(88vw,420px)}
+.glass img{display:block;width:100%;height:auto;max-height:62svh;object-fit:contain;border-radius:210px 210px 22px 22px;border:1px solid rgba(201,162,75,.65);box-shadow:0 30px 70px rgba(0,0,0,.35);background:#111}
+.s-cream .glass img{background:#f1e7d2}
+@media(min-width:900px){.glass{width:min(34vw,440px)}.glass img{max-height:66svh}}
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:24px auto 4px;max-width:640px;padding:0 6px}
+.pill{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:8px 16px;border-radius:999px}
+.pill.solid{background:var(--burgundy);color:var(--cream);border:1.5px solid var(--gold)}
+.s-burgundy .pill.solid{background:var(--cream);color:var(--burgundy)}
+.pill.line{border:1.5px solid var(--gold);color:inherit;background:transparent}
+.s-cream .pill.line{border-color:#8a6420;color:#7a5516}
+.caption{max-width:560px;margin:18px auto 0;font-size:15.5px;font-weight:600;padding:0 8px}
+.scrollcue{margin-top:30px;font-size:11.5px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#8a6420}
+.scrollcue span{display:block;font-size:20px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+/* gentle reveal only when JS runs; content never hidden without it */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.scrollcue span{animation:none}}
+/* ---- order ---- */
+.order{background:var(--cream);color:var(--ink);position:relative;padding:70px 22px 54px}
+.order:before{content:"";position:absolute;inset:12px;border:1px solid rgba(201,162,75,.55);pointer-events:none}
+.order-grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;align-items:center;position:relative}
+.order h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,4.4vw,50px);line-height:1.06;letter-spacing:.1em;text-transform:uppercase;margin:0 0 10px}
+.order .script{font-size:clamp(21px,2.8vw,32px);color:#8a6420;margin:0 0 14px}
+.order p{color:#6b4a2c;font-size:15.5px;margin:0}
+.center-drink{text-align:center}
+.center-drink img{width:min(80vw,340px);height:auto;border-radius:170px 170px 18px 18px;border:1px solid rgba(201,162,75,.65);box-shadow:0 24px 56px rgba(77,14,30,.35);display:block;margin:0 auto}
+.sizes{display:flex;gap:12px;margin:20px 0 6px}
+.size{width:56px;height:56px;border:1.5px solid #8a6420;background:transparent;border-radius:12px;font:800 17px Manrope,sans-serif;color:var(--ink);cursor:pointer}
+.size.on{background:var(--burgundy);border-color:var(--burgundy);color:var(--cream)}
+.price{font-family:'Instrument Serif',serif;font-size:40px;color:var(--burgundy);line-height:1.2}
+.ordernow{display:inline-block;margin-top:14px;background:var(--burgundy);color:var(--cream);font-weight:800;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;padding:16px 42px;border-radius:999px;font-size:15px}
+.mini-menu{max-width:1120px;margin:48px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 44px;position:relative}
+.mini-menu div{display:flex;justify-content:space-between;border-bottom:1px dotted rgba(138,100,32,.75);padding:10px 2px;font-size:15px}
+.mini-menu b{color:var(--burgundy)}
+@media(max-width:860px){.order-grid{grid-template-columns:1fr;text-align:center;gap:30px}.sizes{justify-content:center}}
+.rvc-wrap{background:var(--cream);padding:6px 22px 56px}
+.rvc-cta{background:var(--burgundy);color:var(--cream);border:1px solid rgba(201,162,75,.6);border-radius:20px;padding:34px 26px;margin:0 auto;max-width:960px;text-align:center}
+.rvc-cta h2{margin:0 0 10px;font-size:clamp(22px,4vw,30px);font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:.06em}
+.rvc-cta p{opacity:.94;max-width:640px;margin:0 auto 20px}
+.rvc-cta-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.rvc-btn{background:var(--gold);color:var(--brown);font-weight:800;text-decoration:none;padding:13px 24px;border-radius:999px}
+.rvc-btn.ghost{background:transparent;color:var(--cream);border:2px solid rgba(230,200,122,.75)}
+footer{background:var(--brown);color:#e8d5b5;text-align:center;padding:32px 22px 40px;font-size:14.5px}
+footer a{color:var(--gold2)}
 </style>
 </head>
 <body>
 <div class="samplebar">Sample demo website by <a href="/">Rank Vai Creation</a> — Ember &amp; Oak is a fictional coffee house. Want one like this for your café? <a href="/#order">Order yours →</a></div>
 
-<div class="story" id="story">
- <div class="stage" id="stage">
-  <img class="photo" data-photo="0" src="/images/samples/coffee/glass-empty.webp" alt="Empty double-walled glass on cream" fetchpriority="high">
-  <img class="photo" data-photo="1" src="/images/samples/coffee/glass-espresso.webp" alt="Espresso pouring into the glass" loading="lazy">
-  <img class="photo" data-photo="2" src="/images/samples/coffee/glass-espresso.webp" alt="" loading="lazy" aria-hidden="true">
-  <img class="photo" data-photo="3" src="/images/samples/coffee/glass-latte.webp" alt="Steamed milk pouring into layered coffee" loading="lazy">
-  <img class="photo" data-photo="4" src="/images/samples/coffee/glass-finished.webp" alt="Finished coffee with whipped cream, cocoa drizzle and cinnamon" loading="lazy">
-  <svg id="beans" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
-  <div class="frame"></div>
-  <div class="corner c-tl"><svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 52 V18 Q2 2 18 2 H52"/><path d="M9 52 V22 Q9 9 22 9 H52" opacity=".6"/><circle cx="16" cy="16" r="3" fill="currentColor" stroke="none"/></svg></div>
-  <div class="corner c-tr"><svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 52 V18 Q2 2 18 2 H52"/><path d="M9 52 V22 Q9 9 22 9 H52" opacity=".6"/><circle cx="16" cy="16" r="3" fill="currentColor" stroke="none"/></svg></div>
-  <div class="corner c-bl"><svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 52 V18 Q2 2 18 2 H52"/><path d="M9 52 V22 Q9 9 22 9 H52" opacity=".6"/><circle cx="16" cy="16" r="3" fill="currentColor" stroke="none"/></svg></div>
-  <div class="corner c-br"><svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 52 V18 Q2 2 18 2 H52"/><path d="M9 52 V22 Q9 9 22 9 H52" opacity=".6"/><circle cx="16" cy="16" r="3" fill="currentColor" stroke="none"/></svg></div>
-  <span class="flake" data-flake style="top:18%;left:12%">❄</span>
-  <span class="flake" data-flake style="top:26%;right:11%;font-size:30px">❄</span>
-  <span class="flake" data-flake style="top:64%;left:9%;font-size:17px">❄</span>
-  <span class="flake" data-flake style="top:72%;right:13%">❄</span>
-  <span class="flake" data-flake style="top:44%;right:6%;font-size:15px">✦</span>
-  <span class="flake" data-flake style="top:40%;left:6%;font-size:15px">✦</span>
-
+<section class="stage s-cream">
   <nav>
     <a class="brand" href="#">EMBER <b>&amp;</b> OAK</a>
-    <div class="links"><a href="#story">The Craft</a><a href="#order">Menu</a><a href="#order">Our Story</a><a href="#order">Visit</a></div>
+    <div class="links"><a href="#craft">The Craft</a><a href="#order">Menu</a><a href="#order">Our Story</a><a href="#order">Visit</a></div>
     <a class="signup" href="#order">Sign Up</a>
   </nav>
+  <span class="chip">Sample demo · Coffee house</span>
+  <h1>The Perfect Cup</h1>
+  <div class="script">crafted before your eyes</div>
+  <figure class="glass"><img src="/images/samples/coffee/glass-empty.webp" alt="Empty double-walled glass waiting on a cream backdrop" fetchpriority="high" width="900" height="1800"></figure>
+  <p class="caption">An empty glass, full of promise. Scroll — and watch it become the best part of your morning.</p>
+  <div class="scrollcue">Scroll to brew<span aria-hidden="true">↓</span></div>
+</section>
 
-  <div class="heads">
-    <div class="head" data-head="0"><span class="chip">Sample demo · Coffee house</span><h1>The Perfect Cup</h1><div class="script">crafted before your eyes</div></div>
-    <div class="head" data-head="1"><h2>Roasted Slowly</h2><div class="script">small batches, deep flavour</div></div>
-    <div class="head" data-head="2"><h2>Dark &amp; Deep</h2><div class="script">a double shot, pulled with care</div></div>
-    <div class="head" data-head="3"><h2>Silk in Every Sip</h2><div class="script">steamed milk, poured by hand</div></div>
-    <div class="head" data-head="4"><h2>Winter, Served Warm</h2><div class="script">our seasonal signature</div></div>
+<section class="stage s-brown" id="craft">
+  <div class="rv">
+    <h2>Roasted Slowly</h2>
+    <div class="script">small batches, deep flavour</div>
+    <figure class="glass"><img src="/images/samples/coffee/glass-espresso.webp" alt="Dark espresso pouring into the glass" loading="lazy" width="900" height="1800"></figure>
+    <div class="pills"><span class="pill solid">100% Arabica</span><span class="pill line">Dark Roast</span><span class="pill line">Single Origin</span><span class="pill line">Double Shot</span></div>
+    <p class="caption">Single-origin beans, roasted twelve kilos at a time. Water at 93°, a 1:2 ratio, twenty-eight seconds — the barista still tastes every shot.</p>
   </div>
+</section>
 
-  <div class="pill solid" data-pill="1" style="top:44%;left:max(4%,calc(50% - 330px))">100% Arabica</div>
-  <div class="pill line" data-pill="1" style="top:56%;right:max(4%,calc(50% - 330px))">Dark Roast</div>
-  <div class="pill line" data-pill="1" style="top:68%;left:max(4%,calc(50% - 320px))">Single Origin</div>
-  <div class="pill solid" data-pill="2" style="top:46%;right:max(4%,calc(50% - 330px))">Double Shot</div>
-  <div class="pill line" data-pill="2" style="top:62%;left:max(4%,calc(50% - 320px))">Chocolaty</div>
-  <div class="pill solid" data-pill="3" style="top:48%;left:max(4%,calc(50% - 330px))">Steamed Milk</div>
-  <div class="pill line" data-pill="3" style="top:64%;right:max(4%,calc(50% - 320px))">Velvet Foam</div>
-
-  <div class="callout" data-callout style="top:36%;left:max(4%,calc(50% - 360px))">Whipped Cream<i style="width:min(16vw,150px)"></i></div>
-  <div class="callout r" data-callout style="top:46%;right:max(4%,calc(50% - 360px));text-align:right">Cocoa Drizzle<i style="width:min(16vw,150px)"></i></div>
-  <div class="callout" data-callout style="top:58%;left:max(4%,calc(50% - 360px))">Spiced Crumble<i style="width:min(16vw,150px)"></i></div>
-  <div class="callout r" data-callout style="top:70%;right:max(4%,calc(50% - 360px));text-align:right">Cinnamon Quill<i style="width:min(16vw,150px)"></i></div>
-
-  <div class="sub">
-    <p data-sub="0">An empty glass, full of promise. Scroll — and watch it become the best part of your morning.</p>
-    <p data-sub="1">Single-origin beans, roasted twelve kilos at a time and rested until their sugars settle.</p>
-    <p data-sub="2">Water at 93°, a 1:2 ratio, twenty-eight seconds. The barista still tastes every shot.</p>
-    <p data-sub="3">Steamed to a glossy micro-foam and poured freehand, layer over layer.</p>
-    <p data-sub="4">Whipped cream, cocoa drizzle, spiced crumble. Yours, while it is still steaming.</p>
+<section class="stage s-emerald">
+  <div class="rv">
+    <h2>Silk in Every Sip</h2>
+    <div class="script">steamed milk, poured by hand</div>
+    <figure class="glass"><img src="/images/samples/coffee/glass-latte.webp" alt="Steamed milk pouring into layered coffee in the glass" loading="lazy" width="900" height="1800"></figure>
+    <div class="pills"><span class="pill solid">Steamed Milk</span><span class="pill line">Velvet Foam</span><span class="pill line">Chocolaty</span></div>
+    <p class="caption">Steamed to a glossy micro-foam and poured freehand, layer over layer, until the glass holds stripes of amber and cream.</p>
   </div>
-  <div class="scrollhint" id="hint">Scroll to brew ↓</div>
- </div>
-</div>
+</section>
 
-<style>
-.order{background:var(--cream);color:var(--ink);position:relative;padding:80px 22px 60px}
-.order .frame2{position:absolute;inset:14px;border:1px solid rgba(201,162,75,.55);pointer-events:none}
-.order-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:44px;align-items:center;position:relative}
-.order h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,4.6vw,54px);line-height:1.05;letter-spacing:.1em;text-transform:uppercase;margin:0 0 14px}
-.order .script{font-size:clamp(22px,3vw,34px);color:#8a6420;text-shadow:none}
-.order p{color:#6b4a2c;font-size:15.5px}
-.thumbs{display:flex;flex-direction:column;gap:14px;margin-top:26px}
-.thumb{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.thumb img{width:54px;height:54px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--gold);display:block}
-.center-drink{text-align:center}
-.center-drink img{width:min(78vw,380px);height:auto;border-radius:18px;box-shadow:0 24px 60px rgba(94,18,36,.35)}
-.sizes{display:flex;gap:12px;margin:22px 0}
-.size{width:56px;height:56px;border:1.5px solid var(--gold);background:transparent;border-radius:12px;font:800 17px Manrope,sans-serif;color:var(--ink);cursor:pointer}
-.size.on{background:var(--burgundy);border-color:var(--burgundy);color:#f7edd8}
-.price{font-family:'Instrument Serif',serif;font-size:40px;color:var(--burgundy)}
-.ordernow{display:inline-block;margin-top:18px;background:var(--burgundy);color:#f7edd8;font-weight:800;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;padding:17px 44px;border-radius:999px;font-size:15px}
-.mini-menu{max-width:1180px;margin:56px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 40px;position:relative}
-.mini-menu div{display:flex;justify-content:space-between;border-bottom:1px dotted rgba(201,162,75,.7);padding:10px 2px;font-size:15px}
-.mini-menu b{color:var(--burgundy)}
-@media(max-width:860px){.order-grid{grid-template-columns:1fr;text-align:center}.thumbs{align-items:center}.sizes{justify-content:center}}
-.rvc-wrap{background:var(--cream);padding:10px 22px 60px}
-.rvc-cta{background:var(--burgundy);color:#f7edd8;border:1px solid rgba(201,162,75,.6);border-radius:20px;padding:36px 28px;margin:0 auto;max-width:960px;text-align:center;font-family:Manrope,sans-serif}
-.rvc-cta h2{margin:0 0 10px;font-size:clamp(22px,4vw,30px);font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:.06em}
-.rvc-cta p{opacity:.92;max-width:640px;margin:0 auto 22px}
-.rvc-cta-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.rvc-btn{background:var(--gold);color:var(--brown);font-weight:800;text-decoration:none;padding:13px 24px;border-radius:999px}
-.rvc-btn.ghost{background:transparent;color:#f7edd8;border:2px solid rgba(230,200,122,.7)}
-footer{background:var(--brown);color:#e8d5b5;text-align:center;padding:34px 22px 46px;font-size:14.5px}
-footer a{color:var(--gold2)}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s}
-.reveal.on{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.scrollhint{animation:none}.reveal{transition:none;opacity:1;transform:none}}
-</style>
+<section class="stage s-burgundy">
+  <div class="rv">
+    <h2>Winter, Served Warm</h2>
+    <div class="script">our seasonal signature</div>
+    <figure class="glass"><img src="/images/samples/coffee/glass-finished.webp" alt="Finished coffee with whipped cream, cocoa drizzle, spiced crumble and a cinnamon quill" loading="lazy" width="900" height="1800"></figure>
+    <div class="pills"><span class="pill solid">Whipped Cream</span><span class="pill line">Cocoa Drizzle</span><span class="pill line">Spiced Crumble</span><span class="pill line">Cinnamon Quill</span></div>
+    <p class="caption">Whipped cream, cocoa drizzle, spiced crumble. Yours, while it is still steaming.</p>
+  </div>
+</section>
 
 <section class="order" id="order">
- <div class="frame2"></div>
  <div class="order-grid">
-  <div class="reveal">
-    <h2>The Winter Signature</h2>
+  <div>
+    <h2>Order the Winter Signature</h2>
     <div class="script">limited, while the snow lasts</div>
-    <p>Our seasonal pour: double espresso, silk-steamed milk, whipped cream, cocoa drizzle and spiced crumble — built in the glass, exactly as you just watched.</p>
-    <div class="thumbs">
-      <div class="thumb"><img src="/images/samples/coffee/thumb-glass-espresso.webp" alt="Ember Espresso" loading="lazy">Ember Espresso</div>
-      <div class="thumb"><img src="/images/samples/coffee/thumb-glass-latte.webp" alt="Cardamom Latte" loading="lazy">Cardamom Latte</div>
-      <div class="thumb"><img src="/images/samples/coffee/thumb-glass-finished.webp" alt="Winter Signature" loading="lazy">Winter Signature</div>
-    </div>
-  </div>
-  <div class="center-drink reveal">
-    <img src="/images/samples/coffee/glass-finished.webp" alt="The Winter Signature — layered coffee with whipped cream, cocoa drizzle and cinnamon" loading="lazy">
-  </div>
-  <div class="reveal">
-    <h2>Order Yours</h2>
-    <div class="script">ready in four minutes</div>
-    <p>Choose your size. Dairy, oat or almond — the art on top is our signature, not the point. (Sample demo — ordering is illustrative.)</p>
+    <p>Double espresso, silk-steamed milk, whipped cream, cocoa drizzle and spiced crumble — built in the glass, exactly as you just watched. Choose your size; dairy, oat or almond. (Sample demo — ordering is illustrative.)</p>
     <div class="sizes" role="group" aria-label="Choose a size">
       <button class="size" data-price="$4.90" type="button">S</button>
       <button class="size on" data-price="$5.90" type="button">M</button>
@@ -195,14 +157,20 @@ footer a{color:var(--gold2)}
     <div class="price" id="price">$5.90</div>
     <a class="ordernow" href="#order">Order Now</a>
   </div>
- </div>
- <div class="mini-menu reveal">
-   <div><span>Ember Espresso</span><b>$3.50</b></div>
-   <div><span>Flat White</span><b>$4.80</b></div>
-   <div><span>Slow Filter</span><b>$4.20</b></div>
-   <div><span>Cardamom Latte</span><b>$5.40</b></div>
-   <div><span>Cold Brew Tonic</span><b>$5.20</b></div>
-   <div><span>Winter Signature</span><b>$5.90</b></div>
+  <div class="center-drink">
+    <img src="/images/samples/coffee/glass-finished.webp" alt="The Winter Signature — layered coffee with whipped cream, cocoa drizzle and cinnamon" loading="lazy" width="900" height="1800">
+  </div>
+  <div>
+    <h2 style="font-size:clamp(24px,3vw,34px)">On the Menu</h2>
+    <div class="mini-menu" style="margin:10px 0 0;grid-template-columns:1fr">
+      <div><span>Ember Espresso</span><b>$3.50</b></div>
+      <div><span>Flat White</span><b>$4.80</b></div>
+      <div><span>Slow Filter</span><b>$4.20</b></div>
+      <div><span>Cardamom Latte</span><b>$5.40</b></div>
+      <div><span>Cold Brew Tonic</span><b>$5.20</b></div>
+      <div><span>Winter Signature</span><b>$5.90</b></div>
+    </div>
+  </div>
  </div>
 </section>
 
@@ -215,94 +183,20 @@ footer a{color:var(--gold2)}
 </div>
 
 <footer>Ember &amp; Oak Coffee House — sample demo website by <a href="/">Rank Vai Creation</a>. Fictional business; menu and prices are illustrative.</footer>
-<div class="chat" aria-hidden="true" title="Sample demo chat">✉</div>
 
 <script>
+document.documentElement.classList.add('js');
 (function(){
-  var stage=document.getElementById('stage'), story=document.getElementById('story');
-  var photos=[].slice.call(document.querySelectorAll('[data-photo]'));
-  var heads=[].slice.call(document.querySelectorAll('[data-head]'));
-  var subs=[].slice.call(document.querySelectorAll('[data-sub]'));
-  var pills=[].slice.call(document.querySelectorAll('[data-pill]'));
-  var callouts=[].slice.call(document.querySelectorAll('[data-callout]'));
-  var flakes=[].slice.call(document.querySelectorAll('[data-flake]'));
-  var hint=document.getElementById('hint');
-  var beansG=document.getElementById('beans');
-  var NS='http://www.w3.org/2000/svg', beans=[];
-  for(var i=0;i<24;i++){
-    var g=document.createElementNS(NS,'g');
-    // beans fall AROUND the glass (left/right bands), never inside it
-    var side=i%2?1:-1;
-    var x=500+side*(190+Math.random()*260), y=-40-Math.random()*220, r=Math.random()*70-35;
-    var e=document.createElementNS(NS,'ellipse');
-    e.setAttribute('cx',0);e.setAttribute('cy',0);e.setAttribute('rx',15);e.setAttribute('ry',10.5);
-    e.setAttribute('fill',i%3?'#5a3520':'#7a4a28');
-    var c=document.createElementNS(NS,'path');
-    c.setAttribute('d','M-13 2 Q0 -5 13 2');c.setAttribute('stroke','#2e1a0c');c.setAttribute('stroke-width','2.6');c.setAttribute('fill','none');
-    g.appendChild(e);g.appendChild(c);beansG.appendChild(g);
-    beans.push({g:g,x:x,y:y,r:r,fall:520+Math.random()*300,delay:Math.random()*.45});
-  }
-  var BGS=[[247,237,216],[42,22,11],[42,22,11],[12,58,44],[94,18,36]];
-  var INKS=[[58,36,19],[247,237,216],[247,237,216],[247,237,216],[247,237,216]];
-  function clamp(v){return Math.min(1,Math.max(0,v));}
-  function seg(s,a,b){return clamp((s-a)/(b-a));}
-  function mix(c1,c2,t){return 'rgb('+c1.map(function(v,i){return Math.round(v+(c2[i]-v)*t);}).join(',')+')';}
-  // sequenced fade: outgoing fully out in first 40% of transition, incoming in last 40%
-  function stageOpacity(s,i){
-    var d=s-i;
-    if(d<=-1||d>=1)return 0;
-    if(d<0)return seg(d,-0.55,-0.12);       // fading in
-    return 1-seg(d,0.12,0.55);              // fading out
-  }
-  function setVis(el,o){el.style.opacity=o.toFixed(2);el.style.visibility=o>0.01?'visible':'hidden';}
-  function render(){
-    var r=story.getBoundingClientRect();
-    var total=story.offsetHeight-window.innerHeight;
-    var p=total>0?clamp(-r.top/total):0;
-    var s=p*4;
-    var i0=Math.min(3,Math.floor(s)), t=s-i0;
-    stage.style.background=mix(BGS[i0],BGS[i0+1],t);
-    stage.style.color=mix(INKS[i0],INKS[i0+1],t);
-    photos.forEach(function(ph,i){
-      var o=stageOpacity(s,i);
-      if(i===0&&s<0.45)o=1;
-      if(i===4&&s>3.55)o=1;
-      ph.style.opacity=o.toFixed(2);
-      ph.style.transform='scale('+(1.06-0.06*clamp(1-Math.abs(s-i)))+')';
-    });
-    heads.forEach(function(h,i){var o=stageOpacity(s,i);if(i===0&&s<0.45)o=1;if(i===4&&s>3.55)o=1;setVis(h,o);h.style.transform='translateY('+((1-o)*16)+'px)';});
-    subs.forEach(function(h,i){var o=stageOpacity(s,i);if(i===0&&s<0.45)o=1;if(i===4&&s>3.55)o=1;setVis(h,o);});
-    pills.forEach(function(pl){setVis(pl,stageOpacity(s,+pl.getAttribute('data-pill')));});
-    var co=seg(s,3.6,3.95);
-    callouts.forEach(function(c){setVis(c,co);});
-    flakes.forEach(function(f){f.style.opacity=(seg(s,3.3,3.85)*.95).toFixed(2);});
-    hint.style.opacity=(1-seg(s,.12,.45)).toFixed(2);
-    var bp=seg(s,.45,1.5);
-    beansG.style.opacity=(s>0.4&&s<1.85)?(seg(s,.4,.7)*(1-seg(s,1.55,1.85))).toFixed(2):0;
-    beans.forEach(function(b){
-      var local=clamp((bp-b.delay*.55)/(1-b.delay*.55));
-      var y=b.y+local*b.fall;
-      b.g.setAttribute('transform','translate('+b.x+' '+y+') rotate('+(b.r+local*140)+')');
-    });
-  }
-  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduced){
-    story.style.height='100svh';
-    photos.forEach(function(ph,i){ph.style.opacity=i===4?1:0;});
-    heads.forEach(function(h,i){setVis(h,i===4?1:0);});
-    subs.forEach(function(h,i){setVis(h,i===4?1:0);});
-    callouts.forEach(function(c){setVis(c,1);});
-    stage.style.background='rgb(94,18,36)';stage.style.color='rgb(247,237,216)';
-    hint.style.display='none';
-  }else{
-    var ticking=false;
-    function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(function(){render();ticking=false;});}}
-    window.addEventListener('scroll',onScroll,{passive:true});
-    window.addEventListener('resize',onScroll);
-    render();
-  }
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.15});
-  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  // Reveal is decorative only: if anything fails, force everything visible.
+  try{
+    var els=document.querySelectorAll('.rv');
+    if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('on');});}
+    else{
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.08});
+      els.forEach(function(el){io.observe(el);});
+      setTimeout(function(){els.forEach(function(el){el.classList.add('on');});},4000);
+    }
+  }catch(e){document.querySelectorAll('.rv').forEach(function(el){el.classList.add('on');});}
   document.querySelectorAll('.size').forEach(function(b){
     b.addEventListener('click',function(){
       document.querySelectorAll('.size').forEach(function(x){x.classList.remove('on');});
