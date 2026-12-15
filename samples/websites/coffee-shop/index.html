@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sample coffee shop website — Ember &amp; Oak Coffee House | Rank Vai Creation</title>
-<meta name="description" content="A premium scroll-animation sample coffee shop website by Rank Vai Creation: watch the cup build as you scroll, full menu with prices, our story and ordering. Fictional business, customised for you on order.">
+<meta name="description" content="A premium scroll-animation sample coffee shop website by Rank Vai Creation: watch the drink build ingredient by ingredient as you scroll, then order. Fictional business, customised for you on order.">
 <link rel="canonical" href="https://rank-vai-creation.vercel.app/samples/websites/coffee-shop/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -19,209 +19,272 @@
 <link rel="stylesheet" href="/assets/mobile.css?v=20261211o" />
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
-:root{--bg:#160d08;--bg2:#241407;--ink:#f7ead9;--muted:#c9a87f;--accent:#d99a4e;--accent2:#f3c98a;--card:#2a1a0e;--line:rgba(217,154,78,.28)}
+:root{--cream:#f7edd8;--brown:#2a160b;--emerald:#0c3a2c;--burgundy:#5e1224;--gold:#c9a24b;--gold2:#e6c87a;--ink:#3a2413}
 @font-face{font-family:Manrope;src:url(/assets/fonts/manrope.woff2) format('woff2');font-display:swap}
-@font-face{font-family:Sora;src:url(/assets/fonts/sora.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Instrument Serif';src:url(/assets/fonts/instrument-serif.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url(/assets/fonts/instrument-serif-italic.woff2) format('woff2');font-style:italic;font-display:swap}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;overflow-x:hidden}
-.samplebar{background:#121218;color:#fff;text-align:center;padding:10px 16px;font:600 14px/1.5 system-ui,sans-serif;position:relative;z-index:30}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden;line-height:1.6}
+.samplebar{background:#121218;color:#fff;text-align:center;padding:10px 16px;font:600 14px/1.5 system-ui,sans-serif;position:relative;z-index:60}
 .samplebar a{color:#C4B5FD;font-weight:800}
-.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;flex-wrap:wrap;gap:10px}
-.brand{font-family:Sora,sans-serif;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
-.brand span{color:var(--accent)}
-nav .links a{margin-left:18px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
-.chip{display:inline-block;border:1px solid var(--line);color:var(--accent2);font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
-.hero{text-align:center;padding:56px 0 10px;background:radial-gradient(720px 420px at 50% 0%,rgba(217,154,78,.20),transparent 65%)}
-.hero h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(44px,9vw,96px);line-height:1.02;margin:22px 0 14px}
-.hero h1 em{color:var(--accent2)}
-.hero p{max-width:620px;margin:0 auto;color:var(--muted);font-size:17.5px}
-.scrollhint{margin:34px 0 0;color:var(--accent2);font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;animation:bob 2s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
-/* scroll story */
-.story{position:relative}
-.stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;z-index:1}
-.glow{position:absolute;width:min(78vw,520px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(217,154,78,.34),transparent 65%);filter:blur(6px)}
-.cupwrap{position:relative;width:min(74vw,400px)}
-.cupwrap svg{width:100%;height:auto;display:block;overflow:visible}
-.layer{opacity:0;transition:opacity .25s linear}
-.stagename{margin-top:6px;font-family:Sora,sans-serif;font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:13px;color:var(--accent2);min-height:20px}
-.progress{width:min(60vw,300px);height:4px;background:rgba(247,234,217,.16);border-radius:99px;margin-top:14px;overflow:hidden}
-.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px}
-.panels{position:relative;z-index:2;margin-top:-100svh}
-.panel{min-height:100svh;display:flex;align-items:center;padding:40px 0}
-.panel .box{max-width:400px;background:rgba(22,13,8,.72);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:22px;padding:30px 30px 26px;opacity:.25;transform:translateY(26px);transition:opacity .5s,transform .5s}
-.panel.on .box{opacity:1;transform:none}
-.panel.right{justify-content:flex-end}
-.panel .num{font-family:Sora,sans-serif;color:var(--accent);font-weight:800;letter-spacing:.2em;font-size:13px}
-.panel h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,5.4vw,46px);line-height:1.08;margin:10px 0}
-.panel p{color:var(--muted);margin:0}
-@media(max-width:640px){.panel{align-items:flex-end;padding-bottom:9svh}.panel .box{max-width:100%}.cupwrap{width:min(66vw,300px)}}
-/* sections */
-section.block{padding:84px 0;background:var(--bg)}
-section.block.alt{background:linear-gradient(180deg,var(--bg),var(--bg2))}
-h2.sec{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(36px,6vw,58px);line-height:1.05;margin:14px 0 12px}
-.lead{color:var(--muted);max-width:640px}
-.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:38px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
-.item .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
-.item h3{margin:0;font-family:Sora,sans-serif;font-size:19px}
-.price{color:var(--accent2);font-weight:800;font-size:19px;white-space:nowrap}
-.item p{color:var(--muted);margin:8px 0 0;font-size:15px}
-.tag{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
-.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
-@media(max-width:760px){.cols{grid-template-columns:1fr}}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.stat b{display:block;font-family:Sora,sans-serif;font-size:30px;color:var(--accent2)}
-.stat span{color:var(--muted);font-size:14.5px}
-.cta{text-align:center;background:radial-gradient(680px 380px at 50% 40%,rgba(217,154,78,.24),transparent 65%);border:1px solid var(--line);border-radius:28px;padding:58px 26px;margin:20px 0 84px}
-.cta h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,6vw,54px);margin:0 0 12px;line-height:1.08}
-.cta p{color:var(--muted);max-width:560px;margin:0 auto 26px}
-.btn{display:inline-block;background:linear-gradient(135deg,var(--accent),#b8772e);color:#1d1005;font-weight:800;text-decoration:none;padding:15px 32px;border-radius:999px;font-size:16.5px}
-.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);margin-left:10px}
-@media(max-width:520px){.btn.ghost{margin:12px 0 0}}
-.rvc-cta{background:#4C1D95;color:#fff;border-radius:20px;padding:36px 28px;margin:0 auto 70px;max-width:960px;text-align:center}
+.story{position:relative;height:560svh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--cream)}
+.frame{position:absolute;inset:14px;border:1px solid rgba(201,162,75,.55);pointer-events:none;z-index:5}
+.corner{position:absolute;width:54px;height:54px;color:var(--gold);opacity:.9;z-index:5;pointer-events:none}
+.corner svg{width:100%;height:100%}
+.c-tl{top:8px;left:8px}.c-tr{top:8px;right:8px;transform:scaleX(-1)}.c-bl{bottom:8px;left:8px;transform:scaleY(-1)}.c-br{bottom:8px;right:8px;transform:scale(-1)}
+nav{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px clamp(20px,4vw,48px)}
+.brand{font-family:'Instrument Serif',serif;font-size:clamp(19px,2.6vw,26px);letter-spacing:.22em;text-decoration:none;color:inherit;white-space:nowrap}
+.brand b{color:var(--gold);font-weight:400}
+nav .links{display:flex;gap:clamp(12px,2.6vw,32px);font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+nav .links a{color:inherit;text-decoration:none;opacity:.85}
+.signup{border:1.5px solid var(--gold);color:inherit;border-radius:999px;padding:8px 20px;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+@media(max-width:720px){nav .links{display:none}}
+.heads{position:absolute;top:11svh;left:0;right:0;text-align:center;z-index:10;padding:0 18px;pointer-events:none}
+.head{position:absolute;left:0;right:0;top:0;opacity:0}
+.head h1,.head h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(38px,8.4vw,92px);line-height:1.02;letter-spacing:.14em;text-transform:uppercase;margin:0}
+.script{font-family:'Instrument Serif',serif;font-style:italic;color:var(--gold);font-size:clamp(24px,4.4vw,44px);margin-top:6px}
+.chip{display:inline-block;border:1px solid var(--gold);color:var(--gold);font-size:11.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:6px 16px;border-radius:999px;margin-bottom:16px}
+.glasswrap{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:min(62vw,340px);z-index:8}
+.glasswrap svg{width:100%;height:auto;display:block;overflow:visible}
+.shadow{position:absolute;left:50%;bottom:8.5svh;transform:translateX(-50%);width:min(52vw,300px);height:34px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.38),transparent 68%);z-index:6}
+.pill{position:absolute;z-index:12;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:8px 16px;border-radius:999px;opacity:0;white-space:nowrap;pointer-events:none}
+.pill.solid{background:var(--burgundy);color:#f7edd8;border:1.5px solid var(--burgundy)}
+.pill.line{border:1.5px solid var(--gold);color:inherit;background:transparent}
+.callout{position:absolute;z-index:12;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:0;pointer-events:none;white-space:nowrap}
+.callout i{display:block;height:1px;background:var(--gold);margin-top:5px;position:relative}
+.callout i:after{content:"";position:absolute;right:-3px;top:-2.5px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.callout.r i:after{right:auto;left:-3px}
+.sub{position:absolute;left:0;right:0;bottom:6.5svh;text-align:center;z-index:10;padding:0 22px;pointer-events:none}
+.sub p{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,92vw);margin:0;font-size:15.5px;opacity:0}
+.scrollhint{position:absolute;bottom:2.2svh;left:0;right:0;text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);z-index:10;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.flake{position:absolute;color:var(--gold2);opacity:0;z-index:4;pointer-events:none;font-size:22px}
+.chat{position:fixed;right:20px;bottom:20px;width:54px;height:54px;border-radius:50%;background:var(--burgundy);color:#f7edd8;display:flex;align-items:center;justify-content:center;font-size:24px;z-index:50;box-shadow:0 10px 26px rgba(0,0,0,.35);border:1.5px solid rgba(230,200,122,.6)}
+</style>
+</head>
+<body>
+<div class="samplebar">Sample demo website by <a href="/">Rank Vai Creation</a> — Ember &amp; Oak is a fictional coffee house. Want one like this for your café? <a href="/#order">Order yours →</a></div>
+
+<div class="story" id="story">
+ <div class="stage" id="stage">
+  <div class="frame"></div>
+  <div class="corner c-tl"><svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 52 V18 Q2 2 18 2 H52"/><path d="M9 52 V22 Q9 9 22 9 H52" opacity=".6"/><circle cx="16" cy="16" r="3" fill="currentColor" stroke="none"/></svg></div>
+  <div class="corner c-tr"><svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 52 V18 Q2 2 18 2 H52"/><path d="M9 52 V22 Q9 9 22 9 H52" opacity=".6"/><circle cx="16" cy="16" r="3" fill="currentColor" stroke="none"/></svg></div>
+  <div class="corner c-bl"><svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 52 V18 Q2 2 18 2 H52"/><path d="M9 52 V22 Q9 9 22 9 H52" opacity=".6"/><circle cx="16" cy="16" r="3" fill="currentColor" stroke="none"/></svg></div>
+  <div class="corner c-br"><svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 52 V18 Q2 2 18 2 H52"/><path d="M9 52 V22 Q9 9 22 9 H52" opacity=".6"/><circle cx="16" cy="16" r="3" fill="currentColor" stroke="none"/></svg></div>
+  <span class="flake" data-flake style="top:18%;left:12%">❄</span>
+  <span class="flake" data-flake style="top:26%;right:11%;font-size:30px">❄</span>
+  <span class="flake" data-flake style="top:64%;left:9%;font-size:17px">❄</span>
+  <span class="flake" data-flake style="top:72%;right:13%">❄</span>
+  <span class="flake" data-flake style="top:44%;right:6%;font-size:15px">✦</span>
+  <span class="flake" data-flake style="top:40%;left:6%;font-size:15px">✦</span>
+
+  <nav>
+    <a class="brand" href="#">EMBER <b>&amp;</b> OAK</a>
+    <div class="links"><a href="#story">The Craft</a><a href="#order">Menu</a><a href="#order">Our Story</a><a href="#order">Visit</a></div>
+    <a class="signup" href="#order">Sign Up</a>
+  </nav>
+
+  <div class="heads">
+    <div class="head" data-head="0"><span class="chip">Sample demo · Coffee house</span><h1>The Perfect Cup</h1><div class="script">crafted before your eyes</div></div>
+    <div class="head" data-head="1"><h2>Roasted Slowly</h2><div class="script">small batches, deep flavour</div></div>
+    <div class="head" data-head="2"><h2>Dark &amp; Deep</h2><div class="script">a double shot, pulled with care</div></div>
+    <div class="head" data-head="3"><h2>Silk in Every Sip</h2><div class="script">steamed milk, poured by hand</div></div>
+    <div class="head" data-head="4"><h2>Winter, Served Warm</h2><div class="script">our seasonal signature</div></div>
+  </div>
+
+  <div class="pill solid" data-pill="1" style="top:38%;left:7%">100% Arabica</div>
+  <div class="pill line" data-pill="1" style="top:52%;right:6%">Dark Roast</div>
+  <div class="pill line" data-pill="1" style="top:66%;left:9%">Single Origin</div>
+  <div class="pill solid" data-pill="2" style="top:40%;right:7%">Double Shot</div>
+  <div class="pill line" data-pill="2" style="top:60%;left:7%">Chocolaty</div>
+  <div class="pill solid" data-pill="3" style="top:42%;left:7%">Steamed Milk</div>
+  <div class="pill line" data-pill="3" style="top:62%;right:7%">Velvet Foam</div>
+
+  <div class="callout" data-callout style="top:33%;left:5%">Whipped Cream<i style="width:11vw"></i></div>
+  <div class="callout r" data-callout style="top:42%;right:5%;text-align:right">Cocoa Drizzle<i style="width:11vw"></i></div>
+  <div class="callout" data-callout style="top:56%;left:5%">Spiced Crumble<i style="width:11vw"></i></div>
+  <div class="callout r" data-callout style="top:66%;right:5%;text-align:right">Cinnamon Quill<i style="width:11vw"></i></div>
+
+  <div class="shadow"></div>
+  <div class="glasswrap">
+   <svg viewBox="0 0 400 480" role="img" aria-label="A coffee drink building ingredient by ingredient as you scroll">
+    <defs>
+      <linearGradient id="esp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4218"/><stop offset=".35" stop-color="#4a2410"/><stop offset="1" stop-color="#2a1206"/></linearGradient>
+      <linearGradient id="latte" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c491"/><stop offset=".45" stop-color="#c98d4a"/><stop offset="1" stop-color="#5a3012"/></linearGradient>
+      <linearGradient id="creamg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#f0dfc2"/></linearGradient>
+      <linearGradient id="glassg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".18" stop-color="#ffffff" stop-opacity=".08"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/><stop offset=".85" stop-color="#ffffff" stop-opacity=".14"/><stop offset="1" stop-color="#ffffff" stop-opacity=".5"/></linearGradient>
+      <clipPath id="inner"><path d="M122 148 L140 372 Q143 402 176 404 L224 404 Q257 402 260 372 L278 148 Q200 166 122 148 Z"/></clipPath>
+    </defs>
+
+    <!-- saucer (final stage) -->
+    <g id="saucer" opacity="0">
+      <ellipse cx="200" cy="438" rx="158" ry="24" fill="#0c3a2c"/>
+      <ellipse cx="200" cy="432" rx="158" ry="24" fill="#14503c"/>
+      <ellipse cx="200" cy="430" rx="104" ry="15" fill="#0c3a2c"/>
+      <g transform="rotate(-14 316 428)"><rect x="292" y="422" width="52" height="9" rx="4.5" fill="#8a5326"/><rect x="292" y="422" width="52" height="3.5" rx="1.75" fill="#a96c36"/></g>
+      <g transform="rotate(-6 322 442)"><rect x="298" y="437" width="48" height="9" rx="4.5" fill="#7a4826"/><rect x="298" y="437" width="48" height="3.5" rx="1.75" fill="#9a6230"/></g>
+    </g>
+
+    <!-- liquid layers -->
+    <g clip-path="url(#inner)">
+      <rect id="liquidEsp" x="110" y="404" width="180" height="0" fill="url(#esp)"/>
+      <rect id="liquidLatte" x="110" y="404" width="180" height="0" fill="url(#latte)" opacity="0"/>
+      <ellipse id="crema" cx="200" cy="404" rx="76" ry="10" fill="#c98d4a" opacity="0"/>
+      <ellipse id="foamtop" cx="200" cy="404" rx="78" ry="11" fill="#fdf3df" opacity="0"/>
+      <rect x="128" y="140" width="26" height="280" fill="#ffffff" opacity=".16"/>
+      <rect x="248" y="140" width="12" height="280" fill="#ffffff" opacity=".12"/>
+    </g>
+
+    <!-- beans raining -->
+    <g id="beans" opacity="0"></g>
+
+    <!-- espresso stream + splash -->
+    <g id="espPour" opacity="0">
+      <path d="M197 6 Q200 90 198 210" stroke="#5a3012" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M197 6 Q200 90 198 210" stroke="#8a5326" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <g fill="#7a4218"><circle cx="176" cy="216" r="4"/><circle cx="222" cy="212" r="3.4"/><circle cx="198" cy="200" r="3"/><circle cx="158" cy="226" r="2.8"/><circle cx="240" cy="224" r="2.8"/></g>
+    </g>
+
+    <!-- milk pitcher + stream -->
+    <g id="milkPour" opacity="0">
+      <path d="M286 44 L338 44 L330 118 Q328 134 312 134 L302 134 Q288 134 286 118 Z" fill="#d8d8de"/>
+      <path d="M286 44 L338 44 L336 66 L288 66 Z" fill="#f2f2f6"/>
+      <path d="M338 58 Q362 66 356 92 Q351 112 332 112" fill="none" stroke="#c9c9d2" stroke-width="8"/>
+      <path d="M288 52 Q258 60 244 92" fill="#e8e8ee"/>
+      <path d="M246 92 Q232 140 224 196" stroke="#fdf6ea" stroke-width="7" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- double-walled glass -->
+    <path d="M104 140 L126 378 Q130 416 172 418 L228 418 Q270 416 274 378 L296 140" fill="url(#glassg)" stroke="rgba(255,255,255,.75)" stroke-width="3"/>
+    <path d="M122 148 L140 372 Q143 402 176 404 L224 404 Q257 402 260 372 L278 148" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2"/>
+    <ellipse cx="200" cy="140" rx="96" ry="15" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="3.5"/>
+    <ellipse cx="200" cy="140" rx="78" ry="11" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2"/>
+    <path d="M118 170 Q126 300 140 380" stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".35"/>
+
+    <!-- whipped cream + drizzle + crumble -->
+    <g id="topping" opacity="0">
+      <path d="M128 150 Q118 112 152 104 Q146 74 182 68 Q186 40 214 48 Q240 34 248 62 Q280 66 270 96 Q296 112 276 142 Q262 162 200 164 Q140 164 128 150 Z" fill="url(#creamg)"/>
+      <path d="M152 104 Q186 122 220 104 Q244 92 270 104" fill="none" stroke="#e3cda6" stroke-width="4" stroke-linecap="round"/>
+      <path d="M170 76 Q200 92 234 74" fill="none" stroke="#e3cda6" stroke-width="4" stroke-linecap="round"/>
+      <path d="M150 96 Q180 116 206 98 Q232 80 258 98" fill="none" stroke="#5a3012" stroke-width="5" stroke-linecap="round"/>
+      <path d="M176 66 Q202 82 230 64" fill="none" stroke="#5a3012" stroke-width="4.5" stroke-linecap="round"/>
+      <g fill="#a96c36"><circle cx="168" cy="88" r="3.4"/><circle cx="206" cy="76" r="3.4"/><circle cx="240" cy="90" r="3.2"/><circle cx="188" cy="108" r="3"/><circle cx="224" cy="110" r="3"/><circle cx="150" cy="118" r="2.8"/><circle cx="256" cy="120" r="2.8"/></g>
+      <g transform="rotate(22 282 92)"><rect x="276" y="34" width="11" height="104" rx="5.5" fill="#8a5326"/><rect x="276" y="34" width="4" height="104" rx="2" fill="#a96c36"/></g>
+    </g>
+
+    <!-- steam -->
+    <g id="steam" opacity="0" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round">
+      <path d="M166 108 Q154 84 166 62 Q178 40 166 18"/>
+      <path d="M206 104 Q194 80 206 58 Q218 36 206 14"/>
+      <path d="M242 108 Q230 84 242 62 Q254 40 242 18"/>
+    </g>
+   </svg>
+  </div>
+
+  <div class="sub">
+    <p data-sub="0">An empty glass, full of promise. Scroll — and watch it become the best part of your morning.</p>
+    <p data-sub="1">Single-origin beans, roasted twelve kilos at a time and rested until their sugars settle.</p>
+    <p data-sub="2">Water at 93°, a 1:2 ratio, twenty-eight seconds. The barista still tastes every shot.</p>
+    <p data-sub="3">Steamed to a glossy micro-foam and poured freehand, layer over layer.</p>
+    <p data-sub="4">Whipped cream, cocoa drizzle, spiced crumble. Yours, while it is still steaming.</p>
+  </div>
+  <div class="scrollhint" id="hint">Scroll to brew ↓</div>
+ </div>
+</div>
+
+<style>
+.order{background:var(--cream);color:var(--ink);position:relative;padding:90px 22px 80px}
+.order .frame2{position:absolute;inset:14px;border:1px solid rgba(201,162,75,.55);pointer-events:none}
+.order-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:44px;align-items:center;position:relative}
+.order h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,4.6vw,54px);line-height:1.05;letter-spacing:.1em;text-transform:uppercase;margin:0 0 14px}
+.order .script{font-size:clamp(22px,3vw,34px)}
+.order p{color:#6b4a2c;font-size:15.5px}
+.thumbs{display:flex;flex-direction:column;gap:14px;margin-top:26px}
+.thumb{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.thumb i{width:52px;height:52px;border-radius:50%;flex:none;border:2px solid var(--gold);display:block}
+.t1 i{background:radial-gradient(circle at 35% 30%,#a96c36,#3a1e0c)}
+.t2 i{background:radial-gradient(circle at 35% 30%,#e8c491,#8a5326)}
+.t3 i{background:radial-gradient(circle at 35% 30%,#fff6e6,#c98d4a)}
+.center-drink{text-align:center}
+.center-drink svg{width:min(78vw,360px);height:auto}
+.sizes{display:flex;gap:12px;margin:22px 0}
+.size{width:56px;height:56px;border:1.5px solid var(--gold);background:transparent;border-radius:12px;font:800 17px Manrope,sans-serif;color:var(--ink);cursor:pointer}
+.size.on{background:var(--burgundy);border-color:var(--burgundy);color:#f7edd8}
+.price{font-family:'Instrument Serif',serif;font-size:40px;color:var(--burgundy)}
+.ordernow{display:inline-block;margin-top:18px;background:var(--burgundy);color:#f7edd8;font-weight:800;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;padding:17px 44px;border-radius:999px;font-size:15px}
+.mini-menu{max-width:1180px;margin:64px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 40px;position:relative}
+.mini-menu div{display:flex;justify-content:space-between;border-bottom:1px dotted rgba(201,162,75,.7);padding:10px 2px;font-size:15px}
+.mini-menu b{color:var(--burgundy)}
+@media(max-width:860px){.order-grid{grid-template-columns:1fr;text-align:center}.thumbs{align-items:center}.sizes{justify-content:center}}
+.rvc-wrap{background:var(--cream);padding:0 22px 70px}
+.rvc-cta{background:#4C1D95;color:#fff;border-radius:20px;padding:36px 28px;margin:0 auto;max-width:960px;text-align:center;font-family:Manrope,sans-serif}
 .rvc-cta h2{margin:0 0 10px;font-size:clamp(22px,4vw,30px)}
 .rvc-cta p{opacity:.92;max-width:640px;margin:0 auto 22px}
 .rvc-cta-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .rvc-btn{background:#fff;color:#4C1D95;font-weight:800;text-decoration:none;padding:13px 24px;border-radius:999px}
 .rvc-btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
-footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:14.5px;text-align:center}
+footer{background:var(--brown);color:#e8d5b5;text-align:center;padding:34px 22px 46px;font-size:14.5px}
+footer a{color:var(--gold2)}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s}
 .reveal.on{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.scrollhint{animation:none}.panel .box,.reveal{transition:none;opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.scrollhint{animation:none}.reveal{transition:none;opacity:1;transform:none}}
 </style>
-</head>
-<body>
-<div class="samplebar">Sample demo website by <a href="/">Rank Vai Creation</a> — Ember &amp; Oak is a fictional coffee house. Want one like this for your café? <a href="/#order">Order yours →</a></div>
-<header class="hero">
-  <div class="wrap">
-    <nav>
-      <a class="brand" href="#">EMBER <span>&amp;</span> OAK</a>
-      <div class="links"><a href="#story">The Craft</a><a href="#menu">Menu</a><a href="#about">Our Story</a><a href="#order">Order</a></div>
-    </nav>
-    <span class="chip">Sample demo · Coffee house</span>
-    <h1>Ordering coffee,<br>as an <em>experience.</em></h1>
-    <p>From green bean to the final dusting of cocoa — scroll, and watch your cup come to life, one stage at a time.</p>
-    <div class="scrollhint">Scroll to brew ↓</div>
-  </div>
-</header>
 
-<div class="story" id="story">
-  <div class="stage" aria-hidden="true">
-    <div class="glow"></div>
-    <div class="cupwrap">
-      <svg viewBox="0 0 400 380" role="img" aria-label="A coffee cup building up stage by stage as you scroll">
-        <defs>
-          <linearGradient id="coffee" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5326"/><stop offset="1" stop-color="#4a2812"/></linearGradient>
-          <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf6ea"/><stop offset="1" stop-color="#ecd9bd"/></linearGradient>
-        </defs>
-        <!-- saucer + cup body (always) -->
-        <ellipse cx="200" cy="338" rx="150" ry="20" fill="#e9dcc4"/>
-        <path d="M92 150 h216 l-18 150 a24 24 0 0 1 -24 20 h-132 a24 24 0 0 1 -24 -20 z" fill="#faf3e8"/>
-        <path d="M308 185 q58 8 52 52 q-6 46 -64 44" fill="none" stroke="#faf3e8" stroke-width="17" stroke-linecap="round"/>
-        <!-- 1 beans -->
-        <g class="layer" data-layer="0">
-          <g fill="#5a3520">
-            <ellipse cx="150" cy="128" rx="26" ry="17" transform="rotate(-24 150 128)"/>
-            <ellipse cx="205" cy="116" rx="28" ry="18" transform="rotate(14 205 116)"/>
-            <ellipse cx="256" cy="130" rx="25" ry="16" transform="rotate(-10 256 130)"/>
-            <ellipse cx="178" cy="142" rx="24" ry="15" transform="rotate(28 178 142)"/>
-            <ellipse cx="232" cy="144" rx="24" ry="15" transform="rotate(-30 232 144)"/>
-          </g>
-          <g stroke="#2e1a0c" stroke-width="3" fill="none">
-            <path d="M132 140 q18 -14 36 -24"/><path d="M184 108 q22 2 42 14"/><path d="M238 140 q18 -12 36 -18"/>
-          </g>
-        </g>
-        <!-- 2 roast glow + ground -->
-        <g class="layer" data-layer="1">
-          <ellipse cx="200" cy="140" rx="104" ry="17" fill="#3a2010"/>
-          <ellipse cx="200" cy="136" rx="104" ry="15" fill="#54300f"/>
-          <g fill="#d99a4e" opacity=".85"><circle cx="150" cy="112" r="3.4"/><circle cx="205" cy="100" r="2.8"/><circle cx="252" cy="114" r="3.2"/><circle cx="178" cy="92" r="2.4"/><circle cx="230" cy="88" r="2.2"/></g>
-        </g>
-        <!-- 3 pour -->
-        <g class="layer" data-layer="2">
-          <path d="M196 18 q4 60 0 118" stroke="#7a4826" stroke-width="9" fill="none" stroke-linecap="round"/>
-          <ellipse cx="200" cy="146" rx="106" ry="18" fill="url(#coffee)"/>
-          <ellipse cx="200" cy="143" rx="82" ry="13" fill="#a06a34" opacity=".8"/>
-        </g>
-        <!-- 4 milk -->
-        <g class="layer" data-layer="3">
-          <path d="M252 30 q-16 54 -34 104" stroke="#fdf6ea" stroke-width="8" fill="none" stroke-linecap="round"/>
-          <ellipse cx="200" cy="146" rx="106" ry="18" fill="url(#milk)"/>
-          <path d="M200 158 c-16 -12 -34 -2 -30 10 c3 10 18 16 30 24 c12 -8 27 -14 30 -24 c4 -12 -14 -22 -30 -10z" fill="#c98d4a" transform="translate(0,-34) scale(1,.62) translate(0,60)"/>
-        </g>
-        <!-- 5 topping -->
-        <g class="layer" data-layer="4">
-          <g fill="#fffaf0">
-            <circle cx="158" cy="140" r="17"/><circle cx="190" cy="128" r="21"/><circle cx="224" cy="130" r="19"/><circle cx="250" cy="142" r="15"/><circle cx="206" cy="112" r="16"/>
-          </g>
-          <g fill="#6b3d1c"><circle cx="176" cy="122" r="2.6"/><circle cx="204" cy="108" r="2.6"/><circle cx="230" cy="124" r="2.6"/><circle cx="192" cy="136" r="2.4"/><circle cx="218" cy="140" r="2.4"/></g>
-          <rect x="262" y="62" width="9" height="78" rx="4.5" fill="#8a5326" transform="rotate(24 266 100)"/>
-        </g>
-        <!-- 6 steam -->
-        <g class="layer" data-layer="5" stroke="#f7ead9" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9">
-          <path d="M158 96 q-12 -22 0 -42 q12 -20 0 -40"/>
-          <path d="M202 92 q-12 -22 0 -42 q12 -20 0 -40"/>
-          <path d="M244 96 q-12 -22 0 -42 q12 -20 0 -40"/>
-        </g>
-      </svg>
-    </div>
-    <div class="stagename" id="stagename">The beans</div>
-    <div class="progress"><i id="bar"></i></div>
-  </div>
-
-  <div class="panels">
-    <div class="panel" data-stage="0"><div class="box"><div class="num">01 · THE BEANS</div><h2>It starts with the bean.</h2><p>Single-origin lots, chosen farm by farm and rested until their sugars settle. Nothing enters the roaster that we would not drink ourselves.</p></div></div>
-    <div class="panel right" data-stage="1"><div class="box"><div class="num">02 · THE ROAST</div><h2>Roasted in small batches.</h2><p>Twelve kilos at a time, profiled by hand and cupped the same afternoon — so every bag on the shelf is at its peak, never past it.</p></div></div>
-    <div class="panel" data-stage="2"><div class="box"><div class="num">03 · THE POUR</div><h2>Extracted with intent.</h2><p>Water at 93°, a 1:2 ratio, twenty-eight seconds. The recipe is written on the wall; the barista still tastes every shot.</p></div></div>
-    <div class="panel right" data-stage="3"><div class="box"><div class="num">04 · THE MILK</div><h2>Silk, not foam.</h2><p>Steamed to a glossy micro-foam and poured freehand. Oat, almond or dairy — the art on top is the signature, not the point.</p></div></div>
-    <div class="panel" data-stage="4"><div class="box"><div class="num">05 · THE FINISH</div><h2>A little theatre.</h2><p>Whipped cream, a dusting of cocoa, a cinnamon quill. Seasonal specials get their moment — this winter, it is the Ember Mocha.</p></div></div>
-    <div class="panel right" data-stage="5"><div class="box"><div class="num">06 · YOUR CUP</div><h2>Now, it is yours.</h2><p>Warm hands, first sip, quiet minute. That is the whole business model — everything before this was just how we earn it.</p></div></div>
-  </div>
-</div>
-
-<section class="block alt" id="menu">
-  <div class="wrap">
-    <span class="chip reveal">Menu</span>
-    <h2 class="sec reveal">Poured all day.</h2>
-    <p class="lead reveal">A short menu, done properly. Prices include your choice of dairy or oat milk.</p>
-    <div class="menu">
-      <div class="item reveal"><div class="row"><h3>Ember Espresso</h3><span class="price">$3.50</span></div><p>Double shot of the house roast — dark chocolate, toasted hazelnut, a clean finish.</p><span class="tag">House roast</span></div>
-      <div class="item reveal"><div class="row"><h3>Flat White</h3><span class="price">$4.80</span></div><p>Velvet micro-foam over a double ristretto. The regulars' order, every morning.</p><span class="tag">Most loved</span></div>
-      <div class="item reveal"><div class="row"><h3>Ember Mocha</h3><span class="price">$5.90</span></div><p>Espresso, single-origin cocoa, whipped cream and a cinnamon quill. Winter only.</p><span class="tag">Seasonal</span></div>
-      <div class="item reveal"><div class="row"><h3>Slow Filter</h3><span class="price">$4.20</span></div><p>This week's single origin, brewed to order. Ask what is on — it changes with the harvest.</p><span class="tag">Single origin</span></div>
-      <div class="item reveal"><div class="row"><h3>Cardamom Latte</h3><span class="price">$5.40</span></div><p>House-spiced milk, double shot, a whisper of honey. Warming without being sweet.</p><span class="tag">Signature</span></div>
-      <div class="item reveal"><div class="row"><h3>Cold Brew Tonic</h3><span class="price">$5.20</span></div><p>Eighteen-hour cold brew over artisan tonic and ice, finished with orange oils.</p><span class="tag">Iced</span></div>
+<section class="order" id="order">
+ <div class="frame2"></div>
+ <div class="order-grid">
+  <div class="reveal">
+    <h2>The Winter Signature</h2>
+    <div class="script">limited, while the snow lasts</div>
+    <p>Our seasonal pour: double espresso, silk-steamed milk, whipped cream, cocoa drizzle and spiced crumble — built in the glass, exactly as you just watched.</p>
+    <div class="thumbs">
+      <div class="thumb t1"><i></i>Ember Espresso</div>
+      <div class="thumb t2"><i></i>Cardamom Latte</div>
+      <div class="thumb t3"><i></i>Winter Signature</div>
     </div>
   </div>
+  <div class="center-drink reveal" aria-hidden="true">
+    <svg viewBox="0 0 400 480">
+      <ellipse cx="200" cy="438" rx="158" ry="24" fill="#0c3a2c"/><ellipse cx="200" cy="432" rx="158" ry="24" fill="#14503c"/><ellipse cx="200" cy="430" rx="104" ry="15" fill="#0c3a2c"/>
+      <g transform="rotate(-14 316 428)"><rect x="292" y="422" width="52" height="9" rx="4.5" fill="#8a5326"/></g>
+      <path d="M122 148 L140 372 Q143 402 176 404 L224 404 Q257 402 260 372 L278 148 Q200 166 122 148 Z" fill="#c98d4a"/>
+      <path d="M122 148 L140 372 Q143 402 176 404 L224 404 Q257 402 260 372 L278 148 Q200 166 122 148 Z" fill="url(#latte)"/>
+      <ellipse cx="200" cy="156" rx="78" ry="11" fill="#fdf3df"/>
+      <path d="M104 140 L126 378 Q130 416 172 418 L228 418 Q270 416 274 378 L296 140" fill="url(#glassg)" stroke="rgba(160,120,70,.6)" stroke-width="3"/>
+      <ellipse cx="200" cy="140" rx="96" ry="15" fill="none" stroke="rgba(160,120,70,.7)" stroke-width="3.5"/>
+      <path d="M128 150 Q118 112 152 104 Q146 74 182 68 Q186 40 214 48 Q240 34 248 62 Q280 66 270 96 Q296 112 276 142 Q262 162 200 164 Q140 164 128 150 Z" fill="url(#creamg)"/>
+      <path d="M150 96 Q180 116 206 98 Q232 80 258 98" fill="none" stroke="#5a3012" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#a96c36"><circle cx="168" cy="88" r="3.4"/><circle cx="206" cy="76" r="3.4"/><circle cx="240" cy="90" r="3.2"/><circle cx="188" cy="108" r="3"/><circle cx="224" cy="110" r="3"/></g>
+      <g transform="rotate(22 282 92)"><rect x="276" y="34" width="11" height="104" rx="5.5" fill="#8a5326"/></g>
+      <g stroke="#c9a24b" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"><path d="M166 108 Q154 84 166 62 Q178 40 166 18"/><path d="M242 108 Q230 84 242 62 Q254 40 242 18"/></g>
+    </svg>
+  </div>
+  <div class="reveal">
+    <h2>Order Yours</h2>
+    <div class="script">ready in four minutes</div>
+    <p>Choose your size. Dairy, oat or almond — the art on top is our signature, not the point. (Sample demo — ordering is illustrative.)</p>
+    <div class="sizes" role="group" aria-label="Choose a size">
+      <button class="size" data-price="$4.90" type="button">S</button>
+      <button class="size on" data-price="$5.90" type="button">M</button>
+      <button class="size" data-price="$6.90" type="button">L</button>
+    </div>
+    <div class="price" id="price">$5.90</div>
+    <a class="ordernow" href="#order">Order Now</a>
+  </div>
+ </div>
+ <div class="mini-menu reveal">
+   <div><span>Ember Espresso</span><b>$3.50</b></div>
+   <div><span>Flat White</span><b>$4.80</b></div>
+   <div><span>Slow Filter</span><b>$4.20</b></div>
+   <div><span>Cardamom Latte</span><b>$5.40</b></div>
+   <div><span>Cold Brew Tonic</span><b>$5.20</b></div>
+   <div><span>Winter Signature</span><b>$5.90</b></div>
+ </div>
 </section>
 
-<section class="block" id="about">
-  <div class="wrap cols">
-    <div>
-      <span class="chip reveal">Our story</span>
-      <h2 class="sec reveal">A small room,<br>a long obsession.</h2>
-      <p class="lead reveal">Ember &amp; Oak began as a weekend roasting project in a garage that smelled of chaff and rain. Ten years on we still roast every bean we serve, still know most regulars by their order, and still believe a coffee shop is measured by the quiet minute it gives people.</p>
-      <p class="lead reveal">This page is a sample demo — the café is fictional, but a site like this for your real café is very much buildable.</p>
-    </div>
-    <div class="stats">
-      <div class="stat reveal"><b>12 kg</b><span>roast batches, never more</span></div>
-      <div class="stat reveal"><b>93°</b><span>brew water, every shot</span></div>
-      <div class="stat reveal"><b>28 sec</b><span>extraction, tasted daily</span></div>
-      <div class="stat reveal"><b>7 days</b><span>from roast to your cup</span></div>
-    </div>
-  </div>
-</section>
-
-<div class="wrap" id="order">
-  <div class="cta reveal">
-    <h2>Your cup is waiting.</h2>
-    <p>Order ahead and skip the queue, or book the corner table by the window. (Sample demo — buttons are illustrative.)</p>
-    <a class="btn" href="#menu">Order ahead</a><a class="btn ghost" href="#about">Book a table</a>
-  </div>
+<div class="rvc-wrap">
   <div class="rvc-cta">
     <h2>Like this sample? Get one for your business.</h2>
     <p>Rank Vai Creation builds premium scroll-animation websites for cafés, restaurants and local brands — customised with your menu, photos and ordering.</p>
@@ -229,45 +292,114 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
   </div>
 </div>
 
-<footer>Ember &amp; Oak Coffee House — sample demo website by <a href="/" style="color:var(--accent2)">Rank Vai Creation</a>. Fictional business; menu and prices are illustrative.</footer>
+<footer>Ember &amp; Oak Coffee House — sample demo website by <a href="/">Rank Vai Creation</a>. Fictional business; menu and prices are illustrative.</footer>
+<div class="chat" aria-hidden="true" title="Sample demo chat">✉</div>
 
 <script>
 (function(){
-  var layers=[].slice.call(document.querySelectorAll('.layer'));
-  var panels=[].slice.call(document.querySelectorAll('.panel'));
-  var bar=document.getElementById('bar'), name=document.getElementById('stagename');
-  var names=['The beans','The roast','The pour','The milk','The finish','Your cup'];
-  var story=document.getElementById('story');
-  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var stage=document.getElementById('stage'), story=document.getElementById('story');
+  var heads=[].slice.call(document.querySelectorAll('[data-head]'));
+  var subs=[].slice.call(document.querySelectorAll('[data-sub]'));
+  var pills=[].slice.call(document.querySelectorAll('[data-pill]'));
+  var callouts=[].slice.call(document.querySelectorAll('[data-callout]'));
+  var flakes=[].slice.call(document.querySelectorAll('[data-flake]'));
+  var hint=document.getElementById('hint');
+  var esp=document.getElementById('liquidEsp'), latte=document.getElementById('liquidLatte');
+  var crema=document.getElementById('crema'), foam=document.getElementById('foamtop');
+  var espPour=document.getElementById('espPour'), milkPour=document.getElementById('milkPour');
+  var topping=document.getElementById('topping'), saucer=document.getElementById('saucer'), steam=document.getElementById('steam');
+  var beansG=document.getElementById('beans');
+  // build beans
+  var NS='http://www.w3.org/2000/svg', beans=[];
+  for(var i=0;i<26;i++){
+    var g=document.createElementNS(NS,'g');
+    var x=128+Math.random()*144, y=-30-Math.random()*160, r=Math.random()*70-35;
+    var e=document.createElementNS(NS,'ellipse');
+    e.setAttribute('cx',0);e.setAttribute('cy',0);e.setAttribute('rx',13);e.setAttribute('ry',9);
+    e.setAttribute('fill',i%3?'#5a3520':'#6f4426');
+    var c=document.createElementNS(NS,'path');
+    c.setAttribute('d','M-11 2 Q0 -4 11 2');c.setAttribute('stroke','#2e1a0c');c.setAttribute('stroke-width','2.4');c.setAttribute('fill','none');
+    g.appendChild(e);g.appendChild(c);beansG.appendChild(g);
+    beans.push({g:g,x:x,y:y,r:r,fall:230+Math.random()*130,delay:Math.random()*.5});
+  }
+  var BGS=[[247,237,216],[42,22,11],[12,58,44],[94,18,36],[94,18,36]];
+  var INKS=[[58,36,19],[247,237,216],[247,237,216],[247,237,216],[247,237,216]];
+  function clamp(v){return Math.min(1,Math.max(0,v));}
+  function seg(s,a,b){return clamp((s-a)/(b-a));}
+  function mix(c1,c2,t){return 'rgb('+c1.map(function(v,i){return Math.round(v+(c2[i]-v)*t);}).join(',')+')';}
   function render(){
     var r=story.getBoundingClientRect();
     var total=story.offsetHeight-window.innerHeight;
-    var p=total>0?Math.min(1,Math.max(0,-r.top/total)):0;
-    bar.style.width=(p*100).toFixed(1)+'%';
-    var stage=Math.min(5,Math.floor(p*6));
-    name.textContent=names[stage];
-    layers.forEach(function(l,i){
-      // each layer fades in during its stage; earlier layers stay, pour/milk swap
-      var local=p*6-i;
-      var o=local<=0?0:Math.min(1,local*2.2);
-      if(i===0&&p*6>1.6)o=Math.max(0,1-(p*6-1.6));
-      if(i===1&&p*6>2.6)o=Math.max(0,1-(p*6-2.6));
-      if(i===2&&p*6>3.6)o=Math.max(0,1-(p*6-3.6)*1.4);
-      if(i===3&&p*6>4.6)o=Math.max(.25,1-(p*6-4.6));
-      l.style.opacity=o.toFixed(2);
+    var p=total>0?clamp(-r.top/total):0;
+    var s=p*4; // stage float 0..4
+    var i0=Math.min(3,Math.floor(s)), t=s-i0;
+    stage.style.background=mix(BGS[i0],BGS[i0+1],t);
+    stage.style.color=mix(INKS[i0],INKS[i0+1],t);
+    heads.forEach(function(h,i){var o=1-Math.min(1,Math.abs(s-i)*1.6);h.style.opacity=clamp(o).toFixed(2);h.style.transform='translateY('+((1-clamp(o))*18)+'px)';});
+    subs.forEach(function(h,i){var o=1-Math.min(1,Math.abs(s-i)*1.6);h.style.opacity=clamp(o).toFixed(2);});
+    pills.forEach(function(pl){var st=+pl.getAttribute('data-pill');var o=1-Math.min(1,Math.abs(s-st)*1.8);pl.style.opacity=clamp(o).toFixed(2);});
+    var co=seg(s,3.55,3.95);
+    callouts.forEach(function(c){c.style.opacity=co.toFixed(2);});
+    flakes.forEach(function(f){f.style.opacity=(seg(s,3.2,3.8)*.95).toFixed(2);});
+    hint.style.opacity=(1-seg(s,.15,.5)).toFixed(2);
+    // beans rain during stage 1
+    var bp=seg(s,.55,1.55);
+    beansG.setAttribute('opacity',bp>0&&s<1.9?1:0);
+    beans.forEach(function(b){
+      var local=clamp((bp-b.delay*.6)/(1-b.delay*.6));
+      var y=b.y+local*b.fall;
+      b.g.setAttribute('transform','translate('+b.x+' '+y+') rotate('+(b.r+local*120)+')');
     });
-    panels.forEach(function(pn,i){pn.classList.toggle('on',i===stage);});
+    // espresso fill stage 2
+    var ef=seg(s,1.55,2.35);
+    esp.setAttribute('y',404-ef*150);esp.setAttribute('height',ef*150);
+    crema.setAttribute('cy',404-ef*150);crema.setAttribute('opacity',ef>0.02?0.95:0);
+    espPour.setAttribute('opacity',(seg(s,1.5,1.7)*(1-seg(s,2.2,2.45))).toFixed(2));
+    // milk layer stage 3
+    var mf=seg(s,2.55,3.35);
+    latte.setAttribute('y',404-ef*150-mf*86);latte.setAttribute('height',ef*150+mf*86);
+    latte.setAttribute('opacity',mf>0.02?1:0);
+    foam.setAttribute('cy',404-ef*150-mf*86);foam.setAttribute('opacity',mf>0.4?0.95:0);
+    crema.setAttribute('opacity',mf>0.4?0:(ef>0.02?0.95:0));
+    milkPour.setAttribute('opacity',(seg(s,2.5,2.7)*(1-seg(s,3.2,3.45))).toFixed(2));
+    // topping + saucer + steam stage 4
+    var tf=seg(s,3.45,3.9);
+    topping.setAttribute('opacity',tf.toFixed(2));
+    topping.setAttribute('transform','translate(0 '+((1-tf)*-26)+')');
+    saucer.setAttribute('opacity',seg(s,3.6,4).toFixed(2));
+    steam.setAttribute('opacity',(seg(s,3.8,4)*.85).toFixed(2));
   }
-  if(reduced){layers.forEach(function(l){l.style.opacity=1;});panels.forEach(function(pn){pn.classList.add('on');});}
-  else{
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced){
+    story.style.height='100svh';
+    // jump straight to finished drink
+    var ev=new Event('scroll');render();
+    window.scrollTo(0,0);
+    // force final state
+    esp.setAttribute('y',254);esp.setAttribute('height',150);
+    latte.setAttribute('y',168);latte.setAttribute('height',236);latte.setAttribute('opacity',1);
+    foam.setAttribute('cy',168);foam.setAttribute('opacity',.95);
+    topping.setAttribute('opacity',1);saucer.setAttribute('opacity',1);steam.setAttribute('opacity',.85);
+    heads[4].style.opacity=1;subs[4].style.opacity=1;
+    callouts.forEach(function(c){c.style.opacity=1;});
+    stage.style.background='rgb(94,18,36)';stage.style.color='rgb(247,237,216)';
+    hint.style.display='none';
+  }else{
     var ticking=false;
     function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(function(){render();ticking=false;});}}
     window.addEventListener('scroll',onScroll,{passive:true});
     window.addEventListener('resize',onScroll);
     render();
   }
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.18});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.15});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  document.querySelectorAll('.size').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.size').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      document.getElementById('price').textContent=b.getAttribute('data-price');
+    });
+  });
 })();
 </script>
 </body>
