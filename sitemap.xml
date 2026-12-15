@@ -7,7 +7,7 @@
   </url>
   <url>
     <loc>https://rank-vai-creation.vercel.app/blog/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -916,6 +916,12 @@
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://rank-vai-creation.vercel.app/articles/whatsapp-automation-for-restaurants-bookings-orders-reminders/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rank-vai-creation.vercel.app/articles/ai-receptionist-for-law-firms-answer-every-intake-call/</loc>

@@ -24,10 +24,11 @@
 
 ## Blog
 
-- [Blog](https://rank-vai-creation.vercel.app/blog/): All 104 articles — AI automation, n8n workflows, chatbots, SEO and website growth.
+- [Blog](https://rank-vai-creation.vercel.app/blog/): All 105 articles — AI automation, n8n workflows, chatbots, SEO and website growth.
 
 ## Articles
 
+- [WhatsApp Automation for Restaurants: Bookings, Orders and Reminders Without the Phone Tag](https://rank-vai-creation.vercel.app/articles/whatsapp-automation-for-restaurants-bookings-orders-reminders/): WhatsApp automation for restaurants answers guests instantly, takes table bookings and pickup orders, and sends reminders — without extra staff.
 - [AI Receptionist for Law Firms: Answer Every Intake Call, Book Every Consultation](https://rank-vai-creation.vercel.app/articles/ai-receptionist-for-law-firms-answer-every-intake-call/): An AI receptionist for law firms answers every intake call, screens matters, checks conflicts and books consultations — day or night.
 - [Hire an AI Automation Trainer: What Your Team Should Learn in the First 30 Days](https://rank-vai-creation.vercel.app/articles/hire-an-ai-automation-trainer-what-your-team-learns-in-30-days/): Hire an AI automation trainer and give your team 30 days of practical skills: task mapping, trusted prompts, data safety and small live automations.
 - [AI Receptionist for Salons and Spas: Every Call Answered, Every Chair Booked](https://rank-vai-creation.vercel.app/articles/ai-receptionist-for-salons-and-spas-every-call-answered-every-chair-booked/): Hire an AI receptionist for your salon or spa: answer every call, book into your real diary, cut no-shows and hand sensitive calls to a human.
