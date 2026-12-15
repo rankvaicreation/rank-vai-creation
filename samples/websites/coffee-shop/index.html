@@ -41,33 +41,41 @@ body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);backgrou
 .s-brown{background:var(--brown);color:var(--cream)}
 .s-emerald{background:var(--emerald);color:var(--cream)}
 .s-burgundy{background:var(--burgundy);color:var(--cream)}
-.anim .stage{background:transparent;min-height:175vh;min-height:175svh}
+.anim .stage{background:transparent;min-height:135vh;min-height:135svh}
 .pin{position:relative;padding:22px 20px 34px;overflow:clip}
 .pin:before{content:"";position:absolute;inset:12px;border:1px solid rgba(201,162,75,.5);pointer-events:none;z-index:4}
+.anim .pin:before,.anim .order:before{display:none}
+.anim .order{background:transparent}
 /* sticky scroll-story only when JS animation layer is active.
    No overflow:hidden on any ancestor of .pin (body uses overflow-x:clip),
    so position:sticky works on mobile Safari/Chrome. */
-.anim .pin{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center}
-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1180px;width:100%;margin:0 auto;padding:2px 8px 14px;position:relative;z-index:3}
-.brand{font-family:'Instrument Serif',serif;font-size:clamp(19px,2.6vw,26px);letter-spacing:.22em;text-decoration:none;color:var(--ink);white-space:nowrap}
-.brand b{color:#8a6420;font-weight:400}
+.anim .pin{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:84px}
+nav{position:sticky;top:0;z-index:40;color:var(--ink);background:rgba(247,237,216,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,162,75,.45);transition:background .45s ease,color .45s ease}
+nav.dark{color:var(--cream);background:rgba(24,12,5,.55)}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1180px;margin:0 auto;padding:10px 20px}
+.brand{font-family:'Instrument Serif',serif;font-size:clamp(19px,2.6vw,26px);letter-spacing:.22em;text-decoration:none;color:inherit;white-space:nowrap}
+.brand b{color:#8a6420;font-weight:400;transition:color .45s ease}
+nav.dark .brand b{color:var(--gold2)}
 nav .links{display:flex;gap:clamp(12px,2.6vw,32px);font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-nav .links a{color:var(--ink);text-decoration:none}
-.signup{border:1.5px solid #8a6420;color:var(--ink);border-radius:999px;padding:8px 20px;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+nav .links a{color:inherit;text-decoration:none}
+.signup{border:1.5px solid #8a6420;color:inherit;border-radius:999px;padding:8px 20px;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:border-color .45s ease}
+nav.dark .signup{border-color:var(--gold2)}
 @media(max-width:720px){nav .links{display:none}}
 .chip{display:inline-block;border:1px solid #8a6420;color:#7a5516;background:rgba(255,252,244,.8);font-size:11.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:6px 16px;border-radius:999px;margin-bottom:10px}
 .stage h1,.stage h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,6vw,68px);line-height:1.04;letter-spacing:.12em;text-transform:uppercase;margin:0;position:relative;z-index:2}
 .stage h1 .w,.stage h2 .w{display:inline-block}
 .script{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(21px,3.2vw,34px);margin-top:4px;position:relative;z-index:2}
 .s-cream .script{color:#7a5516}
+.stage h1,.stage h2,.script,.caption{text-shadow:0 1px 16px rgba(0,0,0,.35)}
+.s-cream h1,.s-cream .script,.s-cream .caption{text-shadow:0 1px 16px rgba(247,237,216,.65)}
 .s-brown .script,.s-emerald .script,.s-burgundy .script{color:var(--gold2)}
 /* arch photo fills frame edge-to-edge; whole glass (rim + base + cream) in frame */
-.glasswrap{position:relative;margin:18px auto 6px;width:min(78vw,330px)}
+.glasswrap{position:relative;z-index:1;margin:18px auto 6px;width:min(78vw,330px)}
 @media(min-width:900px){.glasswrap{width:min(26vw,350px)}}
-.glass{margin:0}
+.glass{margin:0;position:relative;z-index:2}
 .glass img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center;border-radius:165px 165px 20px 20px;border:1px solid rgba(201,162,75,.65);box-shadow:0 24px 56px rgba(0,0,0,.35)}
 /* scroll parallax + gentle float, transform-only */
-.anim .glasswrap{transform:translateY(calc((.5 - var(--p,.5)) * 44px)) scale(calc(.94 + var(--p,.5) * .1));will-change:transform}
+.anim .glasswrap{transform:translateY(calc((.5 - var(--p,.5)) * 56px)) scale(calc(.92 + var(--p,.5) * .14));will-change:transform}
 .anim .glass img{animation:floaty 6s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 /* pour shimmer sweeping over espresso / latte photos */
@@ -75,19 +83,19 @@ nav .links a{color:var(--ink);text-decoration:none}
 .anim .stage.on.pour .glasswrap:after{animation:shimmer 2.6s ease-in-out infinite}
 @keyframes shimmer{0%{background-position:120% 0}55%,100%{background-position:-120% 0}}
 /* falling coffee beans (roasted stage), spans injected by JS */
-.beans{position:absolute;inset:0;pointer-events:none;z-index:1}
-.beans i{position:absolute;top:-24px;width:13px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7a4a22,#3a1e0c 70%);box-shadow:inset 0 0 3px rgba(0,0,0,.6);opacity:0}
+.beans{position:absolute;inset:0;pointer-events:none;z-index:0}
+.beans i{position:absolute;top:-30px;width:20px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c98d4e,#6b3a16 65%,#3a1e0c);box-shadow:inset 0 0 4px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35);opacity:0}
 .beans i:after{content:"";position:absolute;left:50%;top:8%;bottom:8%;width:2px;margin-left:-1px;border-radius:2px;background:rgba(20,8,2,.75);transform:rotate(6deg)}
 .anim .stage.on .beans i{animation:beanfall linear infinite}
 @keyframes beanfall{0%{transform:translateY(-30px) rotate(0deg);opacity:0}8%{opacity:.95}88%{opacity:.95}100%{transform:translateY(105vh) translateY(105svh) rotate(340deg);opacity:0}}
 /* rising steam on the finished drink */
-.steam{position:absolute;left:50%;top:-6px;width:0;height:0;pointer-events:none;z-index:3}
-.steam i{position:absolute;bottom:0;width:16px;height:56px;margin-left:-8px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,252,244,.85),rgba(255,252,244,0) 70%);filter:blur(5px);opacity:0}
+.steam{position:absolute;left:50%;top:2px;width:0;height:0;pointer-events:none;z-index:1}
+.steam i{position:absolute;bottom:0;width:12px;height:40px;margin-left:-6px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,252,244,.7),rgba(255,252,244,0) 70%);filter:blur(7px);opacity:0}
 .steam i:nth-child(1){left:-26px}.steam i:nth-child(2){left:0}.steam i:nth-child(3){left:26px}
 .anim .stage.on .steam i,.anim .order.on .steam i{animation:steamrise 3.2s ease-in-out infinite}
 .steam i:nth-child(2){animation-delay:1.05s!important}
 .steam i:nth-child(3){animation-delay:2.1s!important}
-@keyframes steamrise{0%{transform:translateY(10px) scaleX(1);opacity:0}35%{opacity:.85}100%{transform:translateY(-64px) translateX(8px) scaleX(1.7);opacity:0}}
+@keyframes steamrise{0%{transform:translateY(8px) scaleX(1);opacity:0}35%{opacity:.42}100%{transform:translateY(-38px) translateX(6px) scaleX(1.6);opacity:0}}
 .pills{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:16px auto 2px;max-width:640px;padding:0 6px;position:relative;z-index:2}
 .pill{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:8px 16px;border-radius:999px}
 .pill.solid{background:var(--burgundy);color:var(--cream);border:1.5px solid var(--gold)}
@@ -159,13 +167,14 @@ footer a{color:var(--gold2)}
 <div class="progress" aria-hidden="true"></div>
 <div class="samplebar">Sample demo website by <a href="/">Rank Vai Creation</a> — Ember &amp; Oak is a fictional coffee house. Want one like this for your café? <a href="/#order">Order yours →</a></div>
 
-<section class="stage s-cream" data-bg="247,237,216">
- <div class="pin">
-  <nav>
+<nav id="topnav"><div class="navin">
     <a class="brand" href="#">EMBER <b>&amp;</b> OAK</a>
     <div class="links"><a href="#craft">The Craft</a><a href="#order">Menu</a><a href="#order">Our Story</a><a href="#order">Visit</a></div>
     <a class="signup" href="#order">Sign Up</a>
-  </nav>
+</div></nav>
+
+<section class="stage s-cream" data-bg="247,237,216">
+ <div class="pin">
   <span class="chip">Sample demo · Coffee house</span>
   <h1>The Perfect Cup</h1>
   <div class="script">crafted before your eyes</div>
@@ -289,8 +298,8 @@ footer a{color:var(--gold2)}
     if(beanBox){
       for(var i=0;i<22;i++){
         var b=document.createElement('i');
-        var size=9+Math.random()*9;
-        b.style.left=(3+Math.random()*94)+'%';
+        var size=15+Math.random()*12;
+        b.style.left=((i%2)?(84+Math.random()*12):(2+Math.random()*13))+'%';
         b.style.width=size+'px'; b.style.height=(size*1.3)+'px';
         b.style.animationDuration=(2.6+Math.random()*2.4)+'s';
         b.style.animationDelay=(-Math.random()*4)+'s';
@@ -326,7 +335,14 @@ footer a{color:var(--gold2)}
       if(order && order.getBoundingClientRect().top < vh*.85) activate(order);
     },700);
 
-    // Scroll-driven colour crossfade + glass parallax + progress bar (rAF, passive).
+    // Scroll-driven scene: background gradient seam tracks the exact
+    // boundary between sections (photo and colour change together, no
+    // panel look, text always over its own colour), glass parallax/scale
+    // moves from the first pixel, nav adapts to the section beneath it.
+    var nav=document.getElementById('topnav');
+    var sections=stages.map(function(st,i){return {el:st,c:colors[i]};});
+    if(order) sections.push({el:order,c:[247,237,216]});
+    function rgb(c){return 'rgb('+c[0]+','+c[1]+','+c[2]+')';}
     var ticking=false;
     function update(){
       ticking=false;
@@ -335,28 +351,39 @@ footer a{color:var(--gold2)}
       var max=doc.scrollHeight-vh;
       if(bar) bar.style.transform='scaleX('+(max>0?Math.min(1,window.scrollY/max):0)+')';
 
-      // Which stage owns the viewport centre? Blend colours across boundaries.
-      var mid=vh/2, idx=0, frac=0;
-      for(var i=0;i<stages.length;i++){
-        var r=stages[i].getBoundingClientRect();
-        if(r.top<=mid && r.bottom>=mid){
-          idx=i;
-          // Blend into the next colour during the last 35% of this stage.
-          var p=(mid-r.top)/Math.max(1,r.height);
-          frac=Math.max(0,Math.min(1,(p-.65)/.35));
-          break;
-        }
-        if(r.top>mid){ idx=Math.max(0,i-1); frac=1; break; }
-        idx=i; frac=1;
+      var rects=sections.map(function(x){return x.el.getBoundingClientRect();});
+      var seam=-1;
+      for(var i=0;i<sections.length-1;i++){
+        if(rects[i].bottom>0 && rects[i+1].top<vh){ seam=i; break; }
       }
-      var c1=colors[idx], c2=colors[Math.min(idx+1,colors.length-1)];
-      bg.style.background='rgb('+lerp(c1[0],c2[0],frac)+','+lerp(c1[1],c2[1],frac)+','+lerp(c1[2],c2[2],frac)+')';
+      if(seam>=0){
+        var y=Math.max(0,Math.min(100,rects[seam+1].top/vh*100));
+        bg.style.background='linear-gradient(to bottom,'+rgb(sections[seam].c)+' '+
+          Math.max(0,y-7)+'%,'+rgb(sections[seam+1].c)+' '+Math.min(100,y+7)+'%)';
+      }else{
+        var cur=sections[sections.length-1];
+        for(var j=0;j<sections.length;j++){ if(rects[j].bottom>0){ cur=sections[j]; break; } }
+        bg.style.background=rgb(cur.c);
+      }
 
-      // Per-stage progress drives glass parallax/scale.
+      // Nav theme from the section under the nav bar.
+      if(nav){
+        var dark=false;
+        for(var k=0;k<sections.length;k++){
+          if(rects[k].top<=64 && rects[k].bottom>64){
+            var c=sections[k].c;
+            dark=(0.2126*c[0]+0.7152*c[1]+0.0722*c[2])<110;
+            break;
+          }
+        }
+        nav.classList.toggle('dark',dark);
+      }
+
+      // Per-stage progress: 0 as stage enters viewport bottom, 1 as it
+      // leaves the top — visible glass movement from the first pixel.
       stages.forEach(function(st){
         var r=st.getBoundingClientRect();
-        var span=Math.max(1,r.height-vh);
-        var p=Math.max(0,Math.min(1,-r.top/span));
+        var p=Math.max(0,Math.min(1,(vh-r.top)/Math.max(1,r.height)));
         st.style.setProperty('--p',p.toFixed(3));
       });
     }
