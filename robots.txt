@@ -1,3 +1,24 @@
 User-agent: *
 Allow: /
+
+# AI search / answer engines (AEO/GEO) — welcome to read and cite this site.
+# Machine-readable site summary: https://rank-vai-creation.vercel.app/llms.txt
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://rank-vai-creation.vercel.app/sitemap.xml
