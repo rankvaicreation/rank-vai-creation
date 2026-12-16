@@ -7,7 +7,7 @@
   </url>
   <url>
     <loc>https://rank-vai-creation.vercel.app/blog/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -916,6 +916,12 @@
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://rank-vai-creation.vercel.app/articles/hire-an-ai-chatbot-developer-8-checks-before-it-talks-to-customers/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rank-vai-creation.vercel.app/articles/ai-receptionist-for-veterinary-clinics-book-routine-visits/</loc>
