@@ -256,49 +256,19 @@ h1 em,h2.big em,.cta h2 em{text-shadow:0 1px 0 #8a5426,0 2px 0 #7a4a20,0 3px 0 #
   #ritualScrub.scrub .sub{font-size:14.5px}
 }
 
-/* ===== Visit: rattan lamps light up on scroll (JS enhancement) =====
-   Light falls DOWNWARD from each pendant lamp in a soft cone beam
-   (Janu: no sideways radial spread — beams descend diagonally as
-   they widen, like real pendant lights). Beam apexes are % of the
-   media box, matched to lamp positions in gorai-interior.webp
-   under each object-fit crop:
-   desktop 16/8 crop -> lamps at x 37.5/56/79.5%, shade bottoms near top;
-   mobile 4/5 crop -> lamps at x 26.6/61.3% (third lamp cropped out), y 15%.
-   Scroll progress (--lamp 0..1) lengthens + intensifies the beams
-   downward and grows the pools of light where they land; reverse
-   scroll retracts them. The layer lives inside the parallax-
-   transformed media wrapper, so beams track the photo exactly.
-   No-JS / reduced-motion: photo as photographed (lamps lit) with
-   static beams. */
-.visit{--lamp:.55}
+/* ===== Visit: natural lamp turn-on, photorealistic frame scrub =====
+   20 frames of the SAME interior (lamps off dim evening -> lamps on
+   warm), light arriving from the lamps downward/outward. No CSS
+   cone/beam overlays. Scroll scrubs frames, reverse dims.
+   No-JS / reduced-motion / frame failure: lit photo as photographed. */
 .visit-media{position:relative;transform:scale(1.12);will-change:transform}
 .visit-media img{display:block;transform:none}
-.lampglow{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:var(--lamp)}
-/* one downward cone beam per lamp: narrow at the shade, widening
-   diagonally as it descends, feathered edges, warm falloff */
-.lampglow i{position:absolute;display:block;top:5%;width:27%;height:calc(10% + var(--lamp)*62%);transform:translateX(-50%);transform-origin:50% 0;clip-path:polygon(41% 0,59% 0,100% 100%,0 100%);background:linear-gradient(to bottom,rgba(255,226,170,.9) 0%,rgba(255,196,118,.5) 34%,rgba(240,158,72,.22) 68%,rgba(232,140,52,0) 100%);filter:blur(9px)}
-/* brighter core of the beam */
-.lampglow i::before{content:"";position:absolute;inset:0;clip-path:polygon(46% 0,54% 0,78% 100%,22% 100%);background:linear-gradient(to bottom,rgba(255,240,205,.95) 0%,rgba(255,214,150,.45) 45%,rgba(255,196,118,0) 92%)}
-/* pool of light where the beam lands on shelves / counter */
-.lampglow i::after{content:"";position:absolute;left:50%;bottom:-7%;width:118%;height:20%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,205,135,.75) 0%,rgba(240,170,90,.32) 48%,rgba(232,140,52,0) 74%)}
-.lampglow .lg1{left:37.5%;transform:translateX(-50%) rotate(2.5deg)}
-.lampglow .lg2{left:56%;transform:translateX(-50%) rotate(-2deg)}
-.lampglow .lg3{left:79.5%;transform:translateX(-50%) rotate(3deg)}
-/* gentle downward warm wash only — no sideways radial spread */
-.lampwash{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:soft-light;opacity:calc(var(--lamp)*.55);background:linear-gradient(to bottom,rgba(255,196,118,.8) 0%,rgba(240,164,84,.34) 42%,rgba(160,96,44,0) 78%)}
-.lampglow.flicker{animation:lampflicker .8s steps(1,end) 1}
-@keyframes lampflicker{0%{opacity:.08}14%{opacity:.85}26%{opacity:.18}42%{opacity:.95}58%{opacity:.4}74%{opacity:1}100%{opacity:var(--lamp)}}
-.visit .box{z-index:2;box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,240,210,.28),inset 0 0 0 1px rgba(240,192,120,calc(.1 + var(--lamp)*.4)),0 0 calc(var(--lamp)*46px) rgba(240,178,92,calc(var(--lamp)*.32))}
-.lamphint{position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:3;background:rgba(18,12,7,.72);border:1px solid var(--line);color:var(--cream2);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:999px;opacity:0;transition:opacity .5s;pointer-events:none;white-space:nowrap}
-.js .lamphint.show{opacity:1}
-@media(max-width:640px){
-  .lampglow i{top:14%;width:54%;height:calc(8% + var(--lamp)*58%)}
-  .lampglow .lg1{left:26.6%}
-  .lampglow .lg2{left:61.3%}
-  .lampglow .lg3{display:none}
-  .lamphint{top:12px}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.visit{--lamp:.8}.lamphint{display:none}}
+.visit-media .lampframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity}
+.visit .pourbar{bottom:auto;top:16px;left:18px;right:18px}
+.visit.lit .pourbar{opacity:1}
+.visit .pourhint{bottom:auto;top:28px}
+.visit.lit .pourhint.show{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.visit .pourhint{display:none}}
 </style>
 </head>
 <body>
@@ -393,10 +363,9 @@ h1 em,h2.big em,.cta h2 em{text-shadow:0 1px 0 #8a5426,0 2px 0 #7a4a20,0 3px 0 #
 <div class="visit rv" id="visitCard">
 <div class="visit-media" data-plximg>
 <img id="visitImg" src="/images/samples/coffee/gorai-interior.webp" alt="Warm coffee house interior with rattan lamps, walnut tables and shelves of coffee bags" width="1400" height="933" loading="lazy">
-<div class="lampwash" aria-hidden="true"></div>
-<div class="lampglow" id="lampGlow" aria-hidden="true"><i class="lg1"></i><i class="lg2"></i><i class="lg3"></i></div>
+<img class="lampframe" id="lampA" alt="" aria-hidden="true"><img class="lampframe" id="lampB" alt="" aria-hidden="true">
 </div>
-<div class="lamphint" id="lampHint">Scroll — the lamps light up</div>
+<div class="pourhint" id="lampHint">Scroll — the lamps light up</div><div class="pourbar"><i id="lampBar"></i></div>
 <div class="box">
 <h3>Visit us by the Gorai</h3>
 <p>College Road, Kushtia · Open daily 8am–10pm<br>Slow bar, fresh beans, and a window seat with your name on it.</p>
@@ -575,59 +544,52 @@ h1 em,h2.big em,.cta h2 em{text-shadow:0 1px 0 #8a5426,0 2px 0 #7a4a20,0 3px 0 #
         document.addEventListener('visibilitychange',function(){ if(!document.hidden) kick(); });
       }
 
-      // Visit: rattan lamps light up as you scroll in, dim on reverse.
-      // Progress drives downward cone beams lengthening/intensifying
-      // (via --lamp), subtler image warmth, warm wash and card rim light. A subtle
-      // flicker plays once when the lights first catch. Enhancement
-      // only: no-JS / reduced-motion keeps the lit photo as-is.
+      // Visit: natural lamp turn-on via photorealistic frame scrub
+      // (same interior, lamps off -> on). Progress from card entering
+      // viewport; reverse scroll dims back. Enhancement only.
       (function(){
-        var card=document.getElementById('visitCard'),
-            vimg=document.getElementById('visitImg'),
-            glow=document.getElementById('lampGlow'),
-            hint=document.getElementById('lampHint');
-        if(!card||!vimg||!glow) return;
-        var shown=-1,target=0,raf=0,visible=false,lastT=0,flickered=false;
-        function progress(){
-          var r=card.getBoundingClientRect(), vh=window.innerHeight||800;
-          // 0 as the card enters the lower viewport, 1 once it is
-          // well into view; reverse scroll naturally dims it back.
-          return Math.max(0,Math.min(1,(vh*.9-r.top)/(vh*.66)));
+        var card=document.getElementById('visitCard'), base=document.getElementById('visitImg'),
+            A=document.getElementById('lampA'), B=document.getElementById('lampB'),
+            bar=document.getElementById('lampBar'), hint=document.getElementById('lampHint');
+        if(!card||!base||!A||!B||reduced) return;
+        var N=20, frames=[], loaded=0, ready=false, cur=-1, curB=-1,
+            shown=-1, raf=0, visible=false, lastT=0;
+        function src(i){ return '/images/samples/coffee/lamp/l'+(i<10?'0':'')+i+'.webp'; }
+        function loadOne(i){
+          var im=new Image(); im.decoding='async';
+          im.onload=function(){ var done=function(){ frames[i]=im; loaded++;
+            if(loaded>=6&&!ready){ ready=true; card.classList.add('lit'); kick(); } };
+            if(im.decode){ im.decode().then(done).catch(done); } else done(); };
+          im.src=src(i);
         }
-        function apply(p){
-          // Ease so most of the light arrives in the first half.
-          var e=1-Math.pow(1-p,1.6);
-          card.style.setProperty('--lamp',e.toFixed(3));
-          vimg.style.filter='brightness('+(.78+e*.3).toFixed(3)+') saturate('+(.86+e*.24).toFixed(3)+') sepia('+(e*.09).toFixed(3)+') contrast('+(1.02-e*.02).toFixed(3)+')';
-          if(hint) hint.classList.toggle('show',p<.12);
-          if(!flickered&&p>.14&&p<.9){
-            flickered=true;
-            glow.classList.add('flicker');
-            setTimeout(function(){ glow.classList.remove('flicker'); },850);
-          }
-          if(p<.04) flickered=false;
-        }
-        function render(now){
-          raf=0;
-          if(document.hidden){ lastT=0; return; }
-          target=progress();
-          var dt=lastT?Math.min(50,now-lastT):16.7; lastT=now;
-          if(shown<0) shown=target;
-          shown+=(target-shown)*(1-Math.exp(-dt/90));
-          if(Math.abs(target-shown)<.0006){ shown=target; lastT=0; }
-          apply(shown);
-          if(visible&&Math.abs(target-shown)>=.0006) kick();
-        }
-        function kick(){ if(!raf) raf=requestAnimationFrame(render); }
+        function preload(){ for(var i=0;i<6;i++) loadOne(i);
+          var next=6; (function stagger(){ if(next>=N) return;
+            loadOne(next++); loadOne(next++);
+            if('requestIdleCallback' in window) requestIdleCallback(stagger,{timeout:400});
+            else setTimeout(stagger,90); })(); }
         if('IntersectionObserver' in window){
-          new IntersectionObserver(function(es){
-            visible=es[0].isIntersecting;
-            if(visible) kick();
-          },{rootMargin:'25% 0px'}).observe(card);
-        }else{ visible=true; }
-        window.addEventListener('scroll',function(){ if(visible) kick(); },{passive:true});
-        window.addEventListener('resize',function(){ if(visible) kick(); });
+          var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ preload(); io.disconnect(); } },{rootMargin:'700px 0px'});
+          io.observe(card);
+          new IntersectionObserver(function(es){ visible=es[0].isIntersecting; if(visible) kick(); },{rootMargin:'25% 0px'}).observe(card);
+        }else{ preload(); visible=true; }
+        function progress(){ var r=card.getBoundingClientRect(), vh=window.innerHeight||800;
+          return Math.max(0,Math.min(1,(vh*.92-r.top)/(vh*.72))); }
+        function render(now){ raf=0; if(!ready||document.hidden){ lastT=0; return; }
+          var target=progress(), dt=lastT?Math.min(50,now-lastT):16.7; lastT=now;
+          if(shown<0) shown=target;
+          shown+=(target-shown)*(1-Math.exp(-dt/70));
+          if(Math.abs(target-shown)<.0004){ shown=target; lastT=0; }
+          var pos=shown*(N-1), i=Math.min(N-2,Math.floor(pos)), frac=pos-i;
+          if(frames[i]&&cur!==i){ A.src=frames[i].src; cur=i; }
+          if(frames[i+1]&&curB!==i+1){ B.src=frames[i+1].src; curB=i+1; }
+          A.style.opacity=1; B.style.opacity=frac.toFixed(3); base.style.opacity=0;
+          if(bar) bar.style.transform='scaleX('+shown.toFixed(4)+')';
+          if(hint) hint.classList.toggle('show',shown<.05);
+          if(visible&&Math.abs(target-shown)>.0004) kick(); }
+        function kick(){ if(!raf) raf=requestAnimationFrame(render); }
+        window.addEventListener('scroll',function(){ if(ready&&visible) kick(); },{passive:true});
+        window.addEventListener('resize',function(){ if(ready) kick(); });
         document.addEventListener('visibilitychange',function(){ if(!document.hidden&&visible) kick(); });
-        kick();
       })();
       makeScrub('story','pourWrap','pourA','pourB','pourBar','pourHint','pourBase',32,'pour','g');
       makeScrub('ritualScrub','milkWrap','milkA','milkB','milkBar','milkHint','milkBase',24,'milk','m');
