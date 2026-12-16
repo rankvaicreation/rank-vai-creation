@@ -30,7 +30,7 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--cream);overflow-x:clip;line-height:1.65}
 img{max-width:100%;display:block}
 a{color:inherit}
-.samplebar{background:#0d0906;color:var(--cream2);text-align:center;padding:9px 16px;font:600 13.5px/1.5 Manrope,system-ui,sans-serif;border-bottom:1px solid var(--line)}
+.samplebar{position:relative;z-index:2;background:#0d0906;color:var(--cream2);text-align:center;padding:9px 16px;font:600 13.5px/1.5 Manrope,system-ui,sans-serif;border-bottom:1px solid var(--line)}
 .samplebar a{color:var(--amber2);font-weight:800}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 /* nav */
@@ -100,6 +100,9 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .card{transform-style:preserve-3d;will-change:transform}
 .cards{perspective:1100px}
 @media(max-width:900px){.labcard{height:min(42vh,360px)}}
+#bg3d{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.6}
+#bg3d canvas{display:block;width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){#bg3d{display:none}}
 /* marquee */
 .marquee{border-block:1px solid var(--line);padding:14px 0;overflow:hidden;white-space:nowrap;background:#120d08}
 .marquee div{display:inline-block;animation:scrollx 26s linear infinite;font-family:'Instrument Serif',serif;font-size:21px;color:var(--cream2)}
@@ -279,6 +282,7 @@ h1 em,h2.big em,.cta h2 em{text-shadow:0 1px 0 #8a5426,0 2px 0 #7a4a20,0 3px 0 #
 </style>
 </head>
 <body>
+<div id="bg3d" aria-hidden="true"></div>
 <div class="bgbeans" aria-hidden="true"><i style="left:4%;top:12%;width:34px;height:46px;filter:blur(1px)"></i><i style="left:90%;top:22%;width:52px;height:70px;animation-delay:1.4s"></i><i style="left:8%;top:58%;width:58px;height:78px;opacity:.10;animation-delay:2.2s"></i><i style="left:93%;top:66%;width:30px;height:42px;filter:blur(1.5px);animation-delay:.7s"></i><i style="left:46%;top:88%;width:40px;height:54px;opacity:.08;animation-delay:3s"></i></div>
 <div class="samplebar">Sample demo website by <a href="/">Rank Vai Creation</a> — a fictional coffee house. Want one like this for your business? <a href="/?service=Web%20Development#request-free-service">Get yours →</a></div>
 <nav><div class="navin">
@@ -841,7 +845,7 @@ h1 em,h2.big em,.cta h2 em{text-shadow:0 1px 0 #8a5426,0 2px 0 #7a4a20,0 3px 0 #
         targetY+=velY; velY*=.95;                       // spin inertia
         targetX=clampTilt(targetX+velX); velX*=.9;      // tilt inertia
         idleT+=dt;
-        if(idleT>8){ targetY+=dt*.1; targetX+=(HOME_X-targetX)*dt*.045; } // hold user pose ~8s; idle spin resumes, tilt drifts home very slowly (double-tap resets)
+        if(idleT>2.2){ targetY+=dt*.22; targetX+=(HOME_X-targetX)*dt*.045; } // hold user pose ~8s; idle spin resumes, tilt drifts home very slowly (double-tap resets)
       }
       curY+=(targetY-curY)*.09; curX+=(targetX-curX)*.09;
       group.rotation.y=curY; group.rotation.x=curX;
@@ -878,6 +882,84 @@ h1 em,h2.big em,.cta h2 em{text-shadow:0 1px 0 #8a5426,0 2px 0 #7a4a20,0 3px 0 #
       kick();
     }
     function kick(){ if(!raf && visible && !document.hidden){ last=performance.now(); raf=requestAnimationFrame(frame); } }
+    kick();
+  }
+})();
+</script>
+
+<script type="module">
+/* Full-page real WebGL 3D: floating coffee beans behind every section.
+   Scroll moves the camera through the bean field; mouse adds parallax.
+   Reduced-motion / WebGL failure: nothing renders, page unchanged. */
+(function(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var holder=document.getElementById('bg3d'); if(!holder) return;
+  function start(){
+    import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js').then(function(THREE){
+      try{ init(THREE); }catch(e){}
+    }).catch(function(){});
+  }
+  if('requestIdleCallback' in window) requestIdleCallback(start,{timeout:3000}); else setTimeout(start,600);
+  function init(THREE){
+    var mobile=Math.min(window.innerWidth,window.innerHeight)<760;
+    var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+    renderer.outputColorSpace=THREE.SRGBColorSpace;
+    holder.appendChild(renderer.domElement);
+    var scene=new THREE.Scene();
+    var camera=new THREE.PerspectiveCamera(55,1,.1,60);
+    camera.position.set(0,0,11);
+    scene.add(new THREE.AmbientLight(0xffe6c4,.7));
+    var key=new THREE.DirectionalLight(0xffd9a0,2.2); key.position.set(4,6,6); scene.add(key);
+    var rim=new THREE.PointLight(0xd99a4e,30,30,1.8); rim.position.set(-6,-2,3); scene.add(rim);
+    var N=mobile?38:72;
+    var geo=new THREE.SphereGeometry(.22,18,14);
+    var mat=new THREE.MeshStandardMaterial({roughness:.5,metalness:.05});
+    var mesh=new THREE.InstancedMesh(geo,mat,N);
+    var dummy=new THREE.Object3D(), col=new THREE.Color(), beans=[];
+    for(var i=0;i<N;i++){
+      var side=i%2?1:-1;
+      beans.push({x:side*(2.6+Math.random()*5.2),y:(Math.random()-.5)*13,z:-2.5+Math.random()*4.5,
+        s:.55+Math.random()*1.15,rx:Math.random()*6.28,ry:Math.random()*6.28,
+        vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.7,ph:Math.random()*6.28});
+      col.setHSL(.07+Math.random()*.02,.62,.13+Math.random()*.13);
+      mesh.setColorAt(i,col);
+    }
+    if(mesh.instanceColor) mesh.instanceColor.needsUpdate=true;
+    scene.add(mesh);
+    // soft golden dust points for depth
+    var pn=mobile?90:170, pp=new Float32Array(pn*3);
+    for(var j=0;j<pn;j++){ pp[j*3]=(Math.random()-.5)*17; pp[j*3+1]=(Math.random()-.5)*13; pp[j*3+2]=-3+Math.random()*5; }
+    var pg=new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+    var dust=new THREE.Points(pg,new THREE.PointsMaterial({color:0xf0c078,size:.045,transparent:true,opacity:.55,depthWrite:false}));
+    scene.add(dust);
+    var mx=0,my=0,smx=0,smy=0;
+    window.addEventListener('pointermove',function(e){ if(e.pointerType==='mouse'){ mx=(e.clientX/window.innerWidth-.5); my=(e.clientY/window.innerHeight-.5); } },{passive:true});
+    function resize(){ var w=window.innerWidth,h=window.innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+    resize(); window.addEventListener('resize',resize);
+    var raf=0,last=performance.now(),t0=last;
+    function frame(now){
+      raf=0; if(document.hidden) return;
+      var dt=Math.min(.05,(now-last)/1000); last=now; var t=(now-t0)/1000;
+      var max=document.documentElement.scrollHeight-window.innerHeight;
+      var prog=max>0?window.scrollY/max:0;
+      smx+=(mx-smx)*.04; smy+=(my-smy)*.04;
+      camera.position.set(smx*1.6,-prog*4.2-smy*.8,11-prog*1.4);
+      camera.lookAt(0,-prog*4.2,0);
+      for(var i=0;i<N;i++){
+        var b=beans[i];
+        dummy.position.set(b.x+Math.sin(t*.35+b.ph)*.25,b.y+Math.sin(t*.5+b.ph*1.7)*.3,b.z);
+        dummy.rotation.set(b.rx+t*b.vx,b.ry+t*b.vy,b.ph);
+        dummy.scale.set(b.s,b.s*.72,b.s*1.35);
+        dummy.updateMatrix(); mesh.setMatrixAt(i,dummy.matrix);
+      }
+      mesh.instanceMatrix.needsUpdate=true;
+      dust.rotation.y=t*.014;
+      renderer.render(scene,camera);
+      kick();
+    }
+    function kick(){ if(!raf && !document.hidden){ last=performance.now(); raf=requestAnimationFrame(frame); } }
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden) kick(); });
     kick();
   }
 })();
