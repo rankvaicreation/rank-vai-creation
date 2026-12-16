@@ -138,7 +138,7 @@ h2.big em{color:var(--amber);font-style:italic}
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
 /* visit + cta */
 .visit{position:relative;border-radius:30px;overflow:hidden;border:1px solid var(--line)}
-.visit img{width:100%;aspect-ratio:16/8;object-fit:cover}
+.visit img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 12%}
 .visit .box{position:absolute;left:22px;bottom:22px;right:22px;max-width:460px;background:rgba(18,12,7,.82);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;padding:22px 24px}
 .visit h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:28px;margin:0 0 6px}
 .visit p{color:var(--cream2);font-size:14.5px;margin:0}
@@ -175,7 +175,7 @@ header.hero,section,.marquee,footer{position:relative;z-index:1}
 .beanpour{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .ph img{transform:scale(1.14);will-change:transform}
 .visit{perspective:1100px}
-.visit img{transform:scale(1.12);will-change:transform}
+.visit img{transform:none}
 .visit .box{transform-style:preserve-3d;will-change:transform;box-shadow:0 30px 60px rgba(0,0,0,.5)}
 .visit .box>*{transform:translateZ(26px)}
 /* ritual steps flip in */
@@ -264,9 +264,9 @@ h1 em,h2.big em,.cta h2 em{text-shadow:0 1px 0 #8a5426,0 2px 0 #7a4a20,0 3px 0 #
    Bulb ignition flicker first. No CSS
    cone/beam overlays. Scroll scrubs frames, reverse dims.
    No-JS / reduced-motion / frame failure: lit photo as photographed. */
-.visit-media{position:relative;transform:scale(1.12);will-change:transform}
+.visit-media{position:relative;transform:none}
 .visit-media img{display:block;transform:none}
-.visit-media .lampframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity}
+.visit-media .lampframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 12%;opacity:0;will-change:opacity}
 .visit .pourbar{bottom:auto;top:16px;left:18px;right:18px}
 .visit .pourhint{bottom:auto;top:28px}
 #visit.scrub{height:210vh;padding:0}
