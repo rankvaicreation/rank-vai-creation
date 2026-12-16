@@ -326,7 +326,7 @@ footer a{color:var(--amber2)}
   var holder=document.getElementById('cup3d');
   if(!holder) return;
   function start(){
-    import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').then(function(THREE){
+    import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js').then(function(THREE){
       try{ init(THREE); }catch(e){ /* photo fallback remains */ }
     }).catch(function(){ /* CDN/WebGL unavailable: photo fallback remains */ });
   }
