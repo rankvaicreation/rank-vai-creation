@@ -203,17 +203,19 @@ header.hero,section,.marquee,footer{position:relative;z-index:1}
 
 /* ===== Our Roast: scroll-scrubbed cinematic pour (JS enhancement) ===== */
 .pourwrap{position:relative}
-.pourframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity}
+.pourwrap>img{aspect-ratio:3/2}
+.pourframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity;transform:translateZ(0)}
 .pourbar{position:absolute;left:18px;right:18px;bottom:16px;height:3px;border-radius:99px;background:rgba(243,233,215,.22);z-index:4;overflow:hidden;opacity:0;transition:opacity .5s}
-.pourbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--amber2));border-radius:99px}
+.pourbar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left center;will-change:transform;background:linear-gradient(90deg,var(--amber),var(--amber2));border-radius:99px}
 .pourhint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:4;background:rgba(18,12,7,.72);border:1px solid var(--line);color:var(--cream2);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:999px;opacity:0;transition:opacity .5s;pointer-events:none;white-space:nowrap}
-#story.scrub{height:250vh;padding:0}
+#story.scrub{height:220vh;padding:0}
 #story.scrub .pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:84px 0 28px}
 #story.scrub .pourbar{opacity:1}
 #story.scrub .pourhint.show{opacity:1}
 #story.scrub .ph img{transform:none}
 @media(max-width:900px){
-  #story.scrub{height:230vh}
+  #story.scrub{height:198vh}
+  .pourbar{height:4px;left:14px;right:14px}
   #story.scrub .pin{padding:74px 0 18px;align-items:flex-start}
   #story.scrub .split{gap:20px}
   #story.scrub h2.big{font-size:32px;margin:8px 0 8px}
@@ -415,27 +417,42 @@ header.hero,section,.marquee,footer{position:relative;z-index:1}
       parallax();
 
       // Our Roast: scroll-scrubbed cinematic pour.
-      // 16 photorealistic frames (same roaster scene, beans cascading,
-      // pile growing, camera push-in) scrubbed by scroll progress through
-      // a pinned section — reverse scroll reverses the pour. Enhancement
-      // only: no-JS / reduced-motion / frame failure keeps the static
-      // roaster photo and normal section height.
+      // 32 photorealistic frames (same roaster scene, complete arc:
+      // trickle, full cascade, chute emptying, last beans, settled
+      // pile; motion-blur streaks, dust, camera push-in) scrubbed by
+      // scroll progress through a pinned section — reverse scroll
+      // reverses the pour. Enhancement only: no-JS / reduced-motion /
+      // frame failure keeps the static roaster photo and normal height.
       (function(){
         var sec=document.getElementById('story'), wrap=document.getElementById('pourWrap');
         if(!sec||!wrap||reduced) return;
         var A=document.getElementById('pourA'), B=document.getElementById('pourB'),
             bar=document.getElementById('pourBar'), hint=document.getElementById('pourHint'),
             base=document.getElementById('pourBase');
-        var N=16, frames=[], loaded=0, ready=false, cur=-1, target=0, shown=0, raf=0, visible=false;
-        function src(i){ return '/images/samples/coffee/pour/f'+(i<10?'0':'')+i+'.webp'; }
+        var N=32, frames=[], loaded=0, ready=false, cur=-1, curB=-1, target=0, shown=0, raf=0, visible=false, lastT=0;
+        function src(i){ return '/images/samples/coffee/pour/g'+(i<10?'0':'')+i+'.webp'; }
+        function loadOne(i){
+          var im=new Image();
+          im.decoding='async';
+          im.onload=function(){
+            var done=function(){ frames[i]=im; loaded++;
+              if(loaded>=6&&!ready){ ready=true; sec.classList.add('scrub'); hint.classList.add('show'); kick(); } };
+            if(im.decode){ im.decode().then(done).catch(done); } else done();
+          };
+          im.onerror=function(){ /* static photo remains */ };
+          im.src=src(i);
+        }
         function preload(){
-          for(var i=0;i<N;i++){ (function(i){
-            var im=new Image();
-            im.onload=function(){ frames[i]=im; loaded++;
-              if(loaded>=4&&!ready){ ready=true; sec.classList.add('scrub'); hint.classList.add('show'); kick(); } };
-            im.onerror=function(){ /* static photo remains */ };
-            im.src=src(i);
-          })(i); }
+          // First 6 frames priority, the rest staggered so touch scroll
+          // never competes with a burst of downloads/decodes.
+          for(var i=0;i<6;i++) loadOne(i);
+          var next=6;
+          (function stagger(){
+            if(next>=N) return;
+            loadOne(next++); loadOne(next++);
+            if('requestIdleCallback' in window) requestIdleCallback(stagger,{timeout:400});
+            else setTimeout(stagger,90);
+          })();
         }
         if('IntersectionObserver' in window){
           var io=new IntersectionObserver(function(es){
@@ -449,20 +466,23 @@ header.hero,section,.marquee,footer{position:relative;z-index:1}
           var total=Math.max(1,r.height-vh);
           return Math.max(0,Math.min(1,-r.top/total));
         }
-        function render(){
+        function render(now){
           raf=0;
-          if(!ready||document.hidden) return;
+          if(!ready||document.hidden){ lastT=0; return; }
           target=progress();
-          shown+=(target-shown)*0.16;
-          if(Math.abs(target-shown)<0.0004) shown=target;
+          // Delta-time smoothing: responsive on touch (no rubber lag),
+          // identical feel at 60Hz and 120Hz.
+          var dt=lastT?Math.min(50,now-lastT):16.7; lastT=now;
+          shown+=(target-shown)*(1-Math.exp(-dt/55));
+          if(Math.abs(target-shown)<0.0003){ shown=target; lastT=0; }
           var pos=shown*(N-1), i=Math.min(N-2,Math.floor(pos)), frac=pos-i;
           if(frames[i]&&cur!==i){ A.src=frames[i].src; cur=i; }
-          if(frames[i+1]) B.src=frames[i+1].src;
+          if(frames[i+1]&&curB!==i+1){ B.src=frames[i+1].src; curB=i+1; }
           A.style.opacity=1; B.style.opacity=frac.toFixed(3);
           if(base) base.style.opacity=0;
-          bar.style.width=(shown*100).toFixed(1)+'%';
-          if(shown>0.04) hint.classList.remove('show'); else hint.classList.add('show');
-          if(visible&&Math.abs(target-shown)>0.0004) kick();
+          bar.style.transform='scaleX('+shown.toFixed(4)+')';
+          if(shown>0.03) hint.classList.remove('show'); else hint.classList.add('show');
+          if(visible&&Math.abs(target-shown)>0.0003) kick();
         }
         function kick(){ if(!raf) raf=requestAnimationFrame(render); }
         window.addEventListener('scroll',function(){ if(ready) kick(); },{passive:true});
