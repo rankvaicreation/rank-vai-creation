@@ -195,6 +195,8 @@
   function build() {
     var style = document.createElement("style");
     style.textContent =
+      "header nav a{white-space:nowrap}header .topbar{flex-wrap:nowrap;gap:12px}header .brand{white-space:nowrap;flex:none}.rvc-lang{flex:none}" +
+      "@media(max-width:760px){header .topbar{flex-wrap:wrap}header nav a{white-space:normal}}" +
       ".rvc-lang{position:relative;display:inline-flex;margin-inline-start:10px;vertical-align:middle;z-index:1200}" +
       ".rvc-lang-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(120,90,200,.45);background:rgba(255,255,255,.85);color:#241b3a;font:600 13px/1 inherit;cursor:pointer;white-space:nowrap}" +
       ".rvc-lang-btn:hover{border-color:#7c5cd6}.rvc-lang-btn svg{width:15px;height:15px;flex:none}" +
