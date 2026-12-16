@@ -222,6 +222,39 @@ header.hero,section,.marquee,footer{position:relative;z-index:1}
   #story.scrub .sub{font-size:14.5px}
   #story.scrub .sub2{display:none}
 }
+
+/* ===== 3D design suggestions round: extruded type, metal borders, glass, tactile buttons ===== */
+h1 em,h2.big em,.cta h2 em{text-shadow:0 1px 0 #8a5426,0 2px 0 #7a4a20,0 3px 0 #6b3f1a,0 4px 0 #5a3414,0 6px 14px rgba(0,0,0,.55),0 14px 34px rgba(217,154,78,.28)}
+.step b{color:#f0c078;-webkit-text-stroke:0;text-shadow:0 1px 0 #b4713a,0 2px 0 #9a5f2e,0 3px 0 #7f4c22,0 4px 0 #663c1a,0 5px 0 #4e2d12,0 9px 20px rgba(0,0,0,.6)}
+/* brushed gold/copper metal borders + frosted glass depth */
+.card,.step,.labpanel{border:1px solid transparent;background:linear-gradient(165deg,rgba(52,38,24,.72),rgba(28,19,12,.78)) padding-box,linear-gradient(135deg,#f0c078,#8a5426 34%,#e8b26a 52%,#6b3f1a 78%,#d99a4e) border-box;backdrop-filter:blur(10px) saturate(1.25);-webkit-backdrop-filter:blur(10px) saturate(1.25);box-shadow:0 24px 50px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,240,210,.22),inset 0 -18px 34px rgba(0,0,0,.28)}
+.visit .box{background:rgba(24,16,10,.66);box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,240,210,.28),inset 0 0 0 1px rgba(240,192,120,.14)}
+/* tactile 3D buttons */
+.btn{box-shadow:0 5px 0 #7a4a20,0 12px 26px rgba(217,154,78,.32),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 16px rgba(122,74,32,.45);transition:transform .16s ease,box-shadow .16s ease}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 #7a4a20,0 20px 38px rgba(217,154,78,.4),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -8px 16px rgba(122,74,32,.45)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #7a4a20,0 6px 14px rgba(217,154,78,.3),inset 0 2px 8px rgba(90,52,20,.55)}
+.btn.ghost{box-shadow:0 5px 0 rgba(138,84,38,.55),inset 0 1px 0 rgba(255,240,210,.18)}
+.btn.ghost:hover{box-shadow:0 8px 0 rgba(138,84,38,.55),0 18px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,240,210,.22)}
+.btn.ghost:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(138,84,38,.55)}
+.cta .btn{box-shadow:0 6px 0 #7a4a20,0 24px 50px rgba(217,154,78,.38),inset 0 1px 0 rgba(255,255,255,.55)}
+/* rotating photorealistic bean accent near 01 Roast */
+.bean3d{position:absolute;right:8px;top:6px;width:78px;height:78px;z-index:2;pointer-events:none;perspective:600px}
+.bean3d img{width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 16px 22px rgba(0,0,0,.55));animation:beansway 6s ease-in-out infinite alternate;transform-style:preserve-3d}
+@keyframes beansway{from{transform:rotateY(-26deg) rotateZ(-7deg) translateY(-4px)}to{transform:rotateY(26deg) rotateZ(7deg) translateY(6px)}}
+@media(max-width:640px){.bean3d{width:58px;height:58px;right:2px}}
+/* ===== The Pour: scroll-scrubbed milk pour + latte art ===== */
+#pour.scrub{height:210vh;padding:0}
+#pour.scrub .pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:84px 0 28px}
+#pour.scrub .pourbar{opacity:1}
+#pour.scrub .pourhint.show{opacity:1}
+#pour.scrub .ph img{transform:none}
+@media(max-width:900px){
+  #pour.scrub{height:190vh}
+  #pour.scrub .pin{padding:74px 0 18px;align-items:flex-start}
+  #pour.scrub .split{gap:20px}
+  #pour.scrub h2.big{font-size:32px;margin:8px 0 8px}
+  #pour.scrub .sub{font-size:14.5px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -302,12 +335,23 @@ header.hero,section,.marquee,footer{position:relative;z-index:1}
 <div class="ph rv"><img data-plximg src="/images/samples/coffee/gorai-pour.webp" alt="Barista pouring steamed milk into a cup, creating rosetta latte art" width="1200" height="800" loading="lazy"></div>
 </div>
 <div class="steps">
-<div class="step rv"><b>01</b><h3>Roast</h3><p>Small 5&nbsp;kg batches in our copper drum, every Friday morning.</p></div>
+<div class="step rv"><span class="bean3d" aria-hidden="true"><img src="/images/samples/coffee/gorai-bean.webp" alt="" width="384" height="384" loading="lazy"></span><b>01</b><h3>Roast</h3><p>Small 5&nbsp;kg batches in our copper drum, every Friday morning.</p></div>
 <div class="step rv"><b>02</b><h3>Rest</h3><p>48 hours for the flavours to settle and the aroma to bloom.</p></div>
 <div class="step rv"><b>03</b><h3>Grind &amp; Pour</h3><p>Ground to order, extracted slow, milk steamed to silk.</p></div>
 <div class="step rv"><b>04</b><h3>Sip Slow</h3><p>Served warm under rattan light. The river can wait; so can you.</p></div>
 </div>
 </div></section>
+
+
+<section id="pour"><div class="pin"><div class="wrap split">
+<div class="rv">
+<div class="kicker">The Pour</div>
+<h2 class="big">Milk, poured slow.<br>Art, <em>appearing.</em></h2>
+<p class="sub">Scroll and watch the steel pitcher do its quiet work — silk-steamed milk folds into the espresso and the rosetta blooms, leaf by leaf, exactly as it does on our slow bar every morning.</p>
+<p class="sub sub2">No printing, no shortcuts. Just temperature, angle, and a steady hand.</p>
+</div>
+<div class="ph rv pourwrap" id="milkWrap"><img id="milkBase" src="/images/samples/coffee/gorai-pour.webp" alt="Barista pouring steamed milk from a steel pitcher into a cup, rosetta latte art forming" width="1200" height="800" loading="lazy"><img class="pourframe" id="milkA" alt="" aria-hidden="true"><img class="pourframe" id="milkB" alt="" aria-hidden="true"><div class="pourhint" id="milkHint">Scroll — latte art forms</div><div class="pourbar"><i id="milkBar"></i></div></div>
+</div></div></section>
 
 <section id="visit" style="padding:0"><div class="wrap">
 <div class="visit rv">
@@ -423,14 +467,14 @@ header.hero,section,.marquee,footer{position:relative;z-index:1}
       // scroll progress through a pinned section — reverse scroll
       // reverses the pour. Enhancement only: no-JS / reduced-motion /
       // frame failure keeps the static roaster photo and normal height.
-      (function(){
-        var sec=document.getElementById('story'), wrap=document.getElementById('pourWrap');
+      function makeScrub(secId,wrapId,aId,bId,barId,hintId,baseId,N,dir,prefix){
+        var sec=document.getElementById(secId), wrap=document.getElementById(wrapId);
         if(!sec||!wrap||reduced) return;
-        var A=document.getElementById('pourA'), B=document.getElementById('pourB'),
-            bar=document.getElementById('pourBar'), hint=document.getElementById('pourHint'),
-            base=document.getElementById('pourBase');
-        var N=32, frames=[], loaded=0, ready=false, cur=-1, curB=-1, target=0, shown=0, raf=0, visible=false, lastT=0;
-        function src(i){ return '/images/samples/coffee/pour/g'+(i<10?'0':'')+i+'.webp'; }
+        var A=document.getElementById(aId), B=document.getElementById(bId),
+            bar=document.getElementById(barId), hint=document.getElementById(hintId),
+            base=document.getElementById(baseId);
+        var frames=[], loaded=0, ready=false, cur=-1, curB=-1, target=0, shown=0, raf=0, visible=false, lastT=0;
+        function src(i){ return '/images/samples/coffee/'+dir+'/'+prefix+(i<10?'0':'')+i+'.webp'; }
         function loadOne(i){
           var im=new Image();
           im.decoding='async';
@@ -488,7 +532,9 @@ header.hero,section,.marquee,footer{position:relative;z-index:1}
         window.addEventListener('scroll',function(){ if(ready) kick(); },{passive:true});
         window.addEventListener('resize',function(){ if(ready) kick(); });
         document.addEventListener('visibilitychange',function(){ if(!document.hidden) kick(); });
-      })();
+      }
+      makeScrub('story','pourWrap','pourA','pourB','pourBar','pourHint','pourBase',32,'pour','g');
+      makeScrub('pour','milkWrap','milkA','milkB','milkBar','milkHint','milkBase',24,'milk','m');
       // Pause floating-bean CSS animation when its section is offscreen
       if('IntersectionObserver' in window){
         var bio=new IntersectionObserver(function(es){
