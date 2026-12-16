@@ -394,26 +394,26 @@ header.hero,section,.marquee,footer{position:relative;z-index:1}
       window.addEventListener('resize',parallax);
       parallax();
 
-      // Bean pour v2 (scroll/mouse-driven, video-like): NO idle falling.
-      // Scrolling through Our Roast (or moving mouse over the photo) makes
-      // the roaster pour a dense stream of beans; stopping eases it to rest.
+      // Bean pour v3 (scroll/mouse-driven, full natural cascade):
+      // NO idle falling. Scrolling pours the WHOLE load: hundreds of beans
+      // slide down the chute bed and cascade onto the pile in irregular
+      // bursts/clumps with depth, tumble and bounce — like the photo alive.
       (function(){
         var cv=document.getElementById('beanPour');
         if(!cv||!cv.getContext) return;
         var ctx=cv.getContext('2d'), W=0,H=0,beans=[],pool=[],visible=false,raf=0,last=0,spawnAcc=0;
-        var energy=0, lastScrollY=window.scrollY||0, lastMX=null,lastMY=null;
-        var MAX=460;
+        var energy=0, lastScrollY=window.scrollY||0, lastMX=null,lastMY=null, tGlobal=0;
+        function maxBeans(){ return W<760?680:980; }
         function feed(amount){ energy=Math.min(1,energy+amount); kick(); }
         window.addEventListener('scroll',function(){
           var y=window.scrollY||0, dy=Math.abs(y-lastScrollY); lastScrollY=y;
-          if(visible&&dy>0) feed(Math.min(.45,dy/260));
+          if(visible&&dy>0) feed(Math.min(.65,dy/170));
         },{passive:true});
-        // Desktop: mouse moving over the roaster photo also pours.
         cv.parentElement.addEventListener('pointermove',function(e){
           if(e.pointerType&&e.pointerType!=='mouse') return;
           if(lastMX!==null&&visible){
             var d=Math.hypot(e.clientX-lastMX,e.clientY-lastMY);
-            if(d>2) feed(Math.min(.30,d/420));
+            if(d>2) feed(Math.min(.4,d/300));
           }
           lastMX=e.clientX; lastMY=e.clientY;
         },{passive:true});
@@ -428,77 +428,129 @@ header.hero,section,.marquee,footer{position:relative;z-index:1}
         resize();
         if('ResizeObserver' in window) new ResizeObserver(resize).observe(cv.parentElement);
         window.addEventListener('resize',resize);
-        function spawn(n){
-          for(var i=0;i<n && beans.length<MAX;i++){
-            var b=pool.pop()||{};
-            // Chute mouth in the photo (percent-based: holds at every width,
-            // photo is object-fit:cover 4/3 so the chute stays near here).
-            var t=Math.random();
-            b.x=W*(0.435+t*0.085); b.y=H*(0.455+Math.random()*0.03);
-            b.vx=W*(0.02+Math.random()*0.16)*(Math.random()<.85?1:-.4);
-            b.vy=H*(0.10+Math.random()*0.22);
-            b.s=(0.0085+Math.random()*0.0095)*W;
-            b.rot=Math.random()*Math.PI*2; b.vr=(Math.random()-0.5)*9;
-            b.tone=Math.random();
-            // Land on the pile at the photo bottom, spread like a real heap.
-            b.land=H*(0.80+Math.random()*0.10);
-            b.life=1; b.settled=0;
-            beans.push(b);
+        // Pre-rendered bean sprites (tone/crease/highlight variants) so a
+        // cascade of ~1000 beans stays smooth on a mid phone.
+        var sprites=[];
+        (function makeSprites(){
+          var tones=[['#9a6836','#5a3418','#2a1506'],['#7d5026','#452610','#1e0f04'],
+                     ['#8a5a2c','#4a2a12','#200f04'],['#6e4423','#3a2010','#180b02'],
+                     ['#a8743c','#633a1a','#2e1808'],['#5f3a1e','#331c0c','#140a02']];
+          for(var i=0;i<36;i++){
+            var c=document.createElement('canvas'); c.width=c.height=72;
+            var g=c.getContext('2d'), t=tones[i%tones.length];
+            var squish=.62+Math.random()*.22, bend=(Math.random()-.5)*.7;
+            var grad=g.createRadialGradient(26,24,4,36,36,40);
+            grad.addColorStop(0,t[0]); grad.addColorStop(.55,t[1]); grad.addColorStop(1,t[2]);
+            g.fillStyle=grad;
+            g.beginPath(); g.ellipse(36,36,34*squish,34,0,0,Math.PI*2); g.fill();
+            g.strokeStyle='rgba(12,6,2,.85)'; g.lineWidth=4.5; g.lineCap='round';
+            g.beginPath(); g.moveTo(36,7);
+            g.quadraticCurveTo(36+bend*22,36,36,65); g.stroke();
+            g.fillStyle='rgba(255,224,175,'+(.10+Math.random()*.16)+')';
+            g.beginPath(); g.ellipse(27,22,6,11,-.5,0,Math.PI*2); g.fill();
+            sprites.push(c);
           }
+        })();
+        function spawnOne(clumpX,clumpY){
+          if(beans.length>=maxBeans()) return;
+          var b=pool.pop()||{};
+          var z=Math.pow(Math.random(),.8);          // depth 0 back .. 1 front
+          b.z=z;
+          // Spawn along the whole chute bed (top-left of chute -> lip),
+          // so the full load pours, not a thin stream from one point.
+          var t=(clumpX!==null&&Math.random()<.75)?clumpX:Math.random();
+          t=Math.max(0,Math.min(1,t+(Math.random()-.5)*.10));
+          b.x=W*(0.245+t*0.255)+(Math.random()-.5)*W*.028;
+          b.y=H*(0.315+t*0.245)+(Math.random()-.5)*H*.035+(clumpY||0);
+          // Initial slide velocity down the chute slope, irregular per bean.
+          var slide=.25+Math.random()*.75;
+          b.vx=W*(0.05+0.20*t)*slide*(0.6+Math.random()*.9);
+          b.vy=H*(0.04+0.16*t)*slide*(0.6+Math.random()*.9);
+          if(Math.random()<.06) b.vx*=-.35;          // occasional stray
+          b.s=W*(0.0075+Math.random()*0.0105)*(.55+z*.85); // wide size range
+          b.rot=Math.random()*Math.PI*2;
+          b.vr=(Math.random()-.5)*(2+Math.random()*11)*(Math.random()<.18?.25:1);
+          b.drag=.25+Math.random()*1.15;             // air-drag variance
+          b.grav=H*(2.1+Math.random()*1.1)*(.75+z*.45);
+          b.sprite=sprites[(Math.random()*sprites.length)|0];
+          b.alpha=.55+z*.45;
+          b.life=1; b.settled=0; b.roll=0;
+          beans.push(b);
+        }
+        function spawn(n){
+          // Irregular clumps: part of each batch bursts from one spot.
+          var clumps=1+((Math.random()*3)|0);
+          for(var c=0;c<clumps;c++){
+            var cx=Math.random(), cy=(Math.random()-.5)*H*.03;
+            var share=Math.max(1,Math.round(n*(.25+Math.random()*.5)));
+            for(var i=0;i<share;i++) spawnOne(cx,cy);
+          }
+          for(var j=0;j<n;j++) spawnOne(null,0);
+        }
+        function heapY(x){
+          var dx=(x/W-.50)/.17;
+          return H*(0.905-0.115*Math.exp(-dx*dx));
         }
         function drawBean(b){
+          var d=b.s*2.15;
           ctx.save(); ctx.translate(b.x,b.y); ctx.rotate(b.rot);
-          ctx.globalAlpha=Math.max(0,Math.min(1,b.life));
-          var g=ctx.createRadialGradient(-b.s*.3,-b.s*.35,b.s*.1,0,0,b.s*1.15);
-          if(b.tone>.6){ g.addColorStop(0,'#8a5a2c'); g.addColorStop(.55,'#4a2a12'); g.addColorStop(1,'#200f04'); }
-          else{ g.addColorStop(0,'#6e4423'); g.addColorStop(.55,'#3a2010'); g.addColorStop(1,'#180b02'); }
-          ctx.fillStyle=g;
-          ctx.beginPath(); ctx.ellipse(0,0,b.s*.72,b.s,0,0,Math.PI*2); ctx.fill();
-          ctx.strokeStyle='rgba(14,7,2,.8)'; ctx.lineWidth=Math.max(1,b.s*.16); ctx.lineCap='round';
-          ctx.beginPath(); ctx.moveTo(0,-b.s*.82);
-          ctx.quadraticCurveTo(b.s*.34,0,0,b.s*.82); ctx.stroke();
-          ctx.fillStyle='rgba(255,220,170,.20)';
-          ctx.beginPath(); ctx.ellipse(-b.s*.28,-b.s*.42,b.s*.2,b.s*.34,-.5,0,Math.PI*2); ctx.fill();
+          ctx.globalAlpha=Math.max(0,Math.min(1,b.life))*b.alpha;
+          ctx.drawImage(b.sprite,-d/2,-d/2,d,d);
           ctx.restore();
         }
         function frame(now){
           raf=0;
           if(!visible||document.hidden){ return; }
-          var dt=Math.min(.05,(now-last)/1000||.016); last=now;
-          // Energy eases out: pour ramps down smoothly after scrolling stops.
-          energy*=Math.pow(.22,dt);
-          if(energy<.015) energy=0;
-          // Dense video-like stream while energy is up; zero when still.
-          var rate=Math.pow(energy,1.25)*520;
+          var dt=Math.min(.05,(now-last)/1000||.016); last=now; tGlobal+=dt;
+          energy*=Math.pow(.34,dt);                  // smooth ease-out stop
+          if(energy<.012) energy=0;
+          // Bursty, non-uniform rate: surges and lulls like a real pour.
+          var surge=.45+.75*Math.max(0,Math.sin(tGlobal*2.7)+.6*Math.sin(tGlobal*6.3+1.7))/1.6
+                    + (Math.random()<.05?.9:0);
+          var rate=Math.pow(energy,1.15)*1500*surge;
           spawnAcc+=rate*dt;
           var n=Math.floor(spawnAcc); spawnAcc-=n; if(n>0) spawn(n);
           ctx.clearRect(0,0,W,H);
-          var grav=H*2.6;
           for(var i=beans.length-1;i>=0;i--){
             var b=beans[i];
             if(!b.settled){
-              b.vy+=grav*dt; b.x+=b.vx*dt; b.y+=b.vy*dt; b.rot+=b.vr*dt;
-              if(b.x<W*.06){b.x=W*.06;b.vx*=-.4;} if(b.x>W*.94){b.x=W*.94;b.vx*=-.4;}
-              if(b.y>=b.land){
-                b.y=b.land;
-                if(Math.abs(b.vy)>H*.55){ b.vy*=-0.14; b.vx*=.55; b.vr*=.4; }
-                else { b.settled=1; }
+              b.vy+=b.grav*dt;
+              var dr=Math.exp(-b.drag*dt);
+              b.vx*=dr; b.vy*=Math.exp(-b.drag*.35*dt);
+              b.x+=b.vx*dt; b.y+=b.vy*dt; b.rot+=b.vr*dt;
+              if(b.x<W*.03){b.x=W*.03;b.vx=Math.abs(b.vx)*.35;}
+              if(b.x>W*.97){b.x=W*.97;b.vx=-Math.abs(b.vx)*.35;}
+              var land=heapY(b.x)+(b.z-.5)*H*.03;
+              if(b.y>=land&&b.vy>0){
+                b.y=land;
+                if(b.vy>H*.5){                        // bounce + random roll
+                  b.vy*=-.10-Math.random()*.16;
+                  b.vx+=(Math.random()-.42)*W*.16;
+                  b.vr*=.45;
+                }else{
+                  b.settled=1;
+                  b.roll=(Math.random()-.5)*W*.05;    // settle roll on heap
+                }
               }
             }else{
-              b.life-=dt*1.5; // brief settle on the pile, then fade away
+              b.x+=b.roll*dt; b.roll*=Math.exp(-3*dt);
+              b.rot+=b.roll*dt*2;
+              b.life-=dt*.75;                         // pile lingers, then fades
             }
-            if(b.life<=0){ beans.splice(i,1); pool.push(b); continue; }
-            drawBean(b);
+            if(b.life<=0){ beans.splice(i,1); pool.push(b); }
           }
+          // Back layer first, front layer last (depth).
+          for(var a=0;a<beans.length;a++) if(beans[a].z<.5) drawBean(beans[a]);
+          for(var c2=0;c2<beans.length;c2++) if(beans[c2].z>=.5) drawBean(beans[c2]);
           if(energy>0||beans.length) kick();
-          else ctx.clearRect(0,0,W,H); // fully still: no idle falling
+          else ctx.clearRect(0,0,W,H);                // fully still, no idle
         }
         function kick(){ if(!raf&&visible&&!document.hidden){ last=performance.now(); raf=requestAnimationFrame(frame); } }
         if('IntersectionObserver' in window){
           new IntersectionObserver(function(es){
             visible=es[0].isIntersecting;
             if(visible){ resize(); lastScrollY=window.scrollY||0; }
-            else { energy=0; beans.length=0; ctx.clearRect(0,0,W,H); } // clean reset on re-entry
+            else { energy=0; beans.length=0; ctx.clearRect(0,0,W,H); }
           },{threshold:.12}).observe(cv.parentElement);
         }else{ visible=true; }
         document.addEventListener('visibilitychange',function(){ if(!document.hidden&&(energy>0||beans.length)) kick(); });
