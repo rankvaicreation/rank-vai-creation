@@ -5,6 +5,7 @@
 ## Services
 
 - [n8n Workflow Automation](https://rank-vai-creation.vercel.app/services/n8n-workflow-automation/): Custom n8n workflows that move data between your apps, chase invoices and remind clients — running the same way at midnight, weekends and holidays.
+- [Published n8n template](https://n8n.io/workflows/25038): "Classify emails and draft Gmail replies with GPT-4o, Telegram and Sheets" — founder Sohel Ahmed's workflow template published on the official n8n Creator Hub (December 2026), with more templates in review.
 - [AI Chatbots & AI Agents](https://rank-vai-creation.vercel.app/services/ai-chatbots-and-ai-agents/): A WhatsApp chatbot that answers customers in seconds, takes bookings and orders, and hands over to a human when it matters.
 - [Facebook & WhatsApp Automation](https://rank-vai-creation.vercel.app/services/facebook-whatsapp-automation/): Automatic replies, comment handling and lead capture on Facebook and WhatsApp — so no enquiry sits unanswered while your team is busy or asleep.
 - [SEO Services](https://rank-vai-creation.vercel.app/services/seo-services/): SEO services built on 10+ years of hands-on work: technical SEO, keyword-led content and automated weekly audits from our 16-node workflow.
