@@ -242,18 +242,18 @@ h1 em,h2.big em,.cta h2 em{text-shadow:0 1px 0 #8a5426,0 2px 0 #7a4a20,0 3px 0 #
 .bean3d img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 22px rgba(0,0,0,.55));animation:beansway 6s ease-in-out infinite alternate;transform-style:preserve-3d}
 @keyframes beansway{from{transform:rotateY(-26deg) rotateZ(-7deg) translateY(-4px)}to{transform:rotateY(26deg) rotateZ(7deg) translateY(6px)}}
 @media(max-width:640px){.bean3d{width:58px;height:58px;right:2px}}
-/* ===== The Pour: scroll-scrubbed milk pour + latte art ===== */
-#pour.scrub{height:210vh;padding:0}
-#pour.scrub .pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:84px 0 28px}
-#pour.scrub .pourbar{opacity:1}
-#pour.scrub .pourhint.show{opacity:1}
-#pour.scrub .ph img{transform:none}
+/* ===== The Ritual: scroll-scrubbed milk pour, hand moves, latte art forms ===== */
+#ritualScrub.scrub{height:210vh;padding:0}
+#ritualScrub.scrub .pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:84px 0 28px}
+#ritualScrub.scrub .pourbar{opacity:1}
+#ritualScrub.scrub .pourhint.show{opacity:1}
+#ritualScrub.scrub .ph img{transform:none}
 @media(max-width:900px){
-  #pour.scrub{height:190vh}
-  #pour.scrub .pin{padding:74px 0 18px;align-items:flex-start}
-  #pour.scrub .split{gap:20px}
-  #pour.scrub h2.big{font-size:32px;margin:8px 0 8px}
-  #pour.scrub .sub{font-size:14.5px}
+  #ritualScrub.scrub{height:190vh}
+  #ritualScrub.scrub .pin{padding:74px 0 18px;align-items:flex-start}
+  #ritualScrub.scrub .split{gap:20px}
+  #ritualScrub.scrub h2.big{font-size:32px;margin:8px 0 8px}
+  #ritualScrub.scrub .sub{font-size:14.5px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
@@ -325,15 +325,17 @@ h1 em,h2.big em,.cta h2 em{text-shadow:0 1px 0 #8a5426,0 2px 0 #7a4a20,0 3px 0 #
 </div>
 </div></section>
 
-<section id="ritual"><span class="floatbean" data-plx="-0.07" style="right:2%;top:3%;width:28px;height:40px;animation-delay:.9s"></span><span class="floatbean" data-plx="0.1" style="left:1.5%;bottom:4%;width:22px;height:32px;animation-delay:2.4s"></span><div class="wrap">
+<section id="ritual"><span class="floatbean" data-plx="-0.07" style="right:2%;top:3%;width:28px;height:40px;animation-delay:.9s"></span><span class="floatbean" data-plx="0.1" style="left:1.5%;bottom:4%;width:22px;height:32px;animation-delay:2.4s"></span><div id="ritualScrub"><div class="pin"><div class="wrap">
 <div class="split">
 <div class="rv">
 <div class="kicker">The Ritual</div>
 <h2 class="big">Four quiet steps<br>to a <em>perfect</em> cup.</h2>
 <p class="sub">No machines rushing, no shortcuts. Every Gorai cup follows the same slow ritual our baristas practise each morning before the doors open.</p>
 </div>
-<div class="ph rv"><img data-plximg src="/images/samples/coffee/gorai-pour.webp" alt="Barista pouring steamed milk into a cup, creating rosetta latte art" width="1200" height="800" loading="lazy"></div>
+<div class="ph rv pourwrap" id="milkWrap"><img id="milkBase" src="/images/samples/coffee/gorai-pour.webp" alt="Barista pouring steamed milk from a steel pitcher into a cup, rosetta latte art forming" width="1200" height="800" loading="lazy"><img class="pourframe" id="milkA" alt="" aria-hidden="true"><img class="pourframe" id="milkB" alt="" aria-hidden="true"><div class="pourhint" id="milkHint">Scroll — milk pours, art forms</div><div class="pourbar"><i id="milkBar"></i></div></div>
 </div>
+</div></div></div>
+<div class="wrap">
 <div class="steps">
 <div class="step rv"><span class="bean3d" aria-hidden="true"><img src="/images/samples/coffee/gorai-bean-alpha.webp" alt="" width="384" height="384" loading="lazy"></span><b>01</b><h3>Roast</h3><p>Small 5&nbsp;kg batches in our copper drum, every Friday morning.</p></div>
 <div class="step rv"><b>02</b><h3>Rest</h3><p>48 hours for the flavours to settle and the aroma to bloom.</p></div>
@@ -343,15 +345,6 @@ h1 em,h2.big em,.cta h2 em{text-shadow:0 1px 0 #8a5426,0 2px 0 #7a4a20,0 3px 0 #
 </div></section>
 
 
-<section id="pour"><div class="pin"><div class="wrap split">
-<div class="rv">
-<div class="kicker">The Pour</div>
-<h2 class="big">Milk, poured slow.<br>Art, <em>appearing.</em></h2>
-<p class="sub">Scroll and watch the steel pitcher do its quiet work — silk-steamed milk folds into the espresso and the rosetta blooms, leaf by leaf, exactly as it does on our slow bar every morning.</p>
-<p class="sub sub2">No printing, no shortcuts. Just temperature, angle, and a steady hand.</p>
-</div>
-<div class="ph rv pourwrap" id="milkWrap"><img id="milkBase" src="/images/samples/coffee/gorai-pour.webp" alt="Barista pouring steamed milk from a steel pitcher into a cup, rosetta latte art forming" width="1200" height="800" loading="lazy"><img class="pourframe" id="milkA" alt="" aria-hidden="true"><img class="pourframe" id="milkB" alt="" aria-hidden="true"><div class="pourhint" id="milkHint">Scroll — latte art forms</div><div class="pourbar"><i id="milkBar"></i></div></div>
-</div></div></section>
 
 <section id="visit" style="padding:0"><div class="wrap">
 <div class="visit rv">
@@ -534,7 +527,7 @@ h1 em,h2.big em,.cta h2 em{text-shadow:0 1px 0 #8a5426,0 2px 0 #7a4a20,0 3px 0 #
         document.addEventListener('visibilitychange',function(){ if(!document.hidden) kick(); });
       }
       makeScrub('story','pourWrap','pourA','pourB','pourBar','pourHint','pourBase',32,'pour','g');
-      makeScrub('pour','milkWrap','milkA','milkB','milkBar','milkHint','milkBase',24,'milk','m');
+      makeScrub('ritualScrub','milkWrap','milkA','milkB','milkBar','milkHint','milkBase',24,'milk','m');
       // Pause floating-bean CSS animation when its section is offscreen
       if('IntersectionObserver' in window){
         var bio=new IntersectionObserver(function(es){
