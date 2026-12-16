@@ -88,7 +88,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 /* 3D hero stage (Three.js enhancement; photo fallback stays underneath) */
 .labcard{height:min(52vh,470px);background:radial-gradient(90% 80% at 50% 30%,#3a2817,#1c130c 72%)}
 .labcard img{position:absolute;inset:0;height:100%}
-#cup3d{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;touch-action:pan-y;cursor:grab}
+#cup3d{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;touch-action:none;cursor:grab}
 #cup3d:active{cursor:grabbing}
 #cup3d canvas{display:block;width:100%;height:100%}
 .labcard.three-ready #cup3d{opacity:1}
@@ -148,13 +148,55 @@ h2.big em{color:var(--amber);font-style:italic}
 footer{border-top:1px solid var(--line);padding:38px 0 46px;color:var(--mut);font-size:14px}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a{color:var(--amber2)}
+
+/* ===== 3D throughout the page ===== */
+header.hero,section,.marquee,footer{position:relative;z-index:1}
+.bgbeans{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bgbeans i{position:absolute;display:block;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a5a2c,#3c2210 72%);opacity:.16;animation:beanfloat 9s ease-in-out infinite alternate}
+.bgbeans i::after{content:"";position:absolute;left:50%;top:8%;bottom:8%;width:2px;margin-left:-1px;border-radius:2px;background:rgba(20,12,6,.55);transform:rotate(14deg)}
+@keyframes beanfloat{from{transform:translateY(-16px) rotate(-14deg)}to{transform:translateY(22px) rotate(20deg)}}
+.bgbeans.paused i,.floatbean.paused{animation-play-state:paused}
+.floatbean{position:absolute;z-index:2;display:block;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a06a35,#4a2a12 74%);box-shadow:0 18px 34px rgba(0,0,0,.45);pointer-events:none;animation:beanfloat 7s ease-in-out infinite alternate}
+.floatbean::after{content:"";position:absolute;left:50%;top:7%;bottom:7%;width:3px;margin-left:-1.5px;border-radius:3px;background:rgba(20,12,6,.6);transform:rotate(16deg)}
+/* menu cards: depth layers + shine */
+.card{position:relative;overflow:hidden;transform-style:preserve-3d;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(240,192,120,.22),transparent 55%);opacity:0;transition:opacity .3s}
+.card:hover::after,.card.tilting::after{opacity:1}
+.card>*{transform:translateZ(30px)}
+.card h3{transform:translateZ(46px)}
+.card .p{transform:translateZ(58px)}
+/* image depth / parallax frames */
+.ph{transform-style:preserve-3d;perspective:1000px}
+.ph img{transform:scale(1.14);will-change:transform}
+.visit{perspective:1100px}
+.visit img{transform:scale(1.12);will-change:transform}
+.visit .box{transform-style:preserve-3d;will-change:transform;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.visit .box>*{transform:translateZ(26px)}
+/* ritual steps flip in */
+.steps{perspective:1200px}
+.step{transform-style:preserve-3d;background:linear-gradient(165deg,rgba(240,192,120,.07),rgba(0,0,0,.12));border:1px solid var(--line);border-top:2px solid var(--amber);border-radius:18px;padding:20px 18px;box-shadow:0 22px 44px rgba(0,0,0,.32)}
+.step b{transform:translateZ(44px)}
+.step h3,.step p{transform:translateZ(24px)}
+.js .step.rv{transform:perspective(1100px) rotateY(-72deg) rotateX(12deg) translateY(26px);transform-origin:left center}
+.js .step.rv.on{transform:none}
+.js .steps .step:nth-child(2){transition-delay:.12s}.js .steps .step:nth-child(3){transition-delay:.24s}.js .steps .step:nth-child(4){transition-delay:.36s}
+/* CTA magnetic depth button */
+.cta .btn{position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform;box-shadow:0 22px 48px rgba(217,154,78,.35)}
+.cta .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:btnshine 3.6s ease-in-out infinite}
+@keyframes btnshine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.labpanel{transform-style:preserve-3d;box-shadow:0 30px 60px rgba(0,0,0,.45);transition:transform .2s ease-out}
+.js .card.rv.on{transition:transform .18s ease-out,border-color .35s,opacity .3s}
+.visit .box{transition:transform .2s ease-out}
 /* reveal (JS enhancement only; content visible by default) */
-.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv{opacity:0;transform:perspective(1000px) translateY(38px) rotateX(16deg);transform-origin:center bottom;transition:opacity .9s ease,transform .95s cubic-bezier(.2,.7,.2,1)}
+.js h2.big.rv,.js .cta h2.rv{transform:perspective(900px) translateY(46px) rotateX(52deg)}
+.js .card.rv{transform:perspective(1000px) translateY(44px) rotateY(-16deg) rotateX(10deg)}
 .js .rv.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="bgbeans" aria-hidden="true"><i style="left:4%;top:12%;width:34px;height:46px;filter:blur(1px)"></i><i style="left:90%;top:22%;width:52px;height:70px;animation-delay:1.4s"></i><i style="left:8%;top:58%;width:58px;height:78px;opacity:.10;animation-delay:2.2s"></i><i style="left:93%;top:66%;width:30px;height:42px;filter:blur(1.5px);animation-delay:.7s"></i><i style="left:46%;top:88%;width:40px;height:54px;opacity:.08;animation-delay:3s"></i></div>
 <div class="samplebar">Sample demo website by <a href="/">Rank Vai Creation</a> — a fictional coffee house. Want one like this for your business? <a href="/?service=Web%20Development#request-free-service">Get yours →</a></div>
 <nav><div class="navin">
 <a class="logo" href="#">Gorai <em>Roast</em> Co.<small>Kushtia · Est. 2026</small></a>
@@ -183,7 +225,7 @@ footer a{color:var(--amber2)}
 <span class="spark" style="left:72%;bottom:12%;animation-delay:1.6s"></span>
 <span class="spark" style="left:55%;bottom:8%;animation-delay:3s"></span>
 <div id="cup3d" aria-label="Interactive 3D coffee cup — drag to rotate" role="img"></div>
-<div class="hint3d">Drag to rotate · 3D</div>
+<div class="hint3d">Drag to spin &amp; tilt · 3D</div>
 </div>
 <div class="labpanel">
 <div class="labhead"><h2>The Roast <em>Lab</em></h2><div class="price" id="roastPrice">৳320</div></div>
@@ -197,8 +239,8 @@ footer a{color:var(--amber2)}
 
 <div class="marquee" aria-hidden="true"><div>Fresh roast every Friday <em>✦</em> <span class="bn">নিজের হাতে রোস্ট</span> <em>✦</em> Single-origin Arabica <em>✦</em> Slow bar &amp; pour-over <em>✦</em> Beans to take home <em>✦</em> Fresh roast every Friday <em>✦</em> <span class="bn">নিজের হাতে রোস্ট</span> <em>✦</em> Single-origin Arabica <em>✦</em> Slow bar &amp; pour-over <em>✦</em> Beans to take home <em>✦</em> </div></div>
 
-<section id="story"><div class="wrap split">
-<div class="ph rv"><img src="/images/samples/coffee/gorai-roast.webp" alt="Freshly roasted coffee beans cascading from a copper drum roaster" width="1200" height="800" loading="lazy"></div>
+<section id="story"><span class="floatbean" data-plx="0.06" style="left:3%;top:8%;width:44px;height:60px"></span><span class="floatbean" data-plx="-0.09" style="right:4%;bottom:10%;width:30px;height:42px;animation-delay:1.8s;filter:blur(.6px)"></span><div class="wrap split">
+<div class="ph rv"><img data-plximg src="/images/samples/coffee/gorai-roast.webp" alt="Freshly roasted coffee beans cascading from a copper drum roaster" width="1200" height="800" loading="lazy"></div>
 <div class="rv">
 <div class="kicker">Our Roast</div>
 <h2 class="big">Roasted here,<br><em>never</em> shipped stale.</h2>
@@ -220,14 +262,14 @@ footer a{color:var(--amber2)}
 </div>
 </div></section>
 
-<section id="ritual"><div class="wrap">
+<section id="ritual"><span class="floatbean" data-plx="-0.07" style="right:5%;top:6%;width:38px;height:52px;animation-delay:.9s"></span><span class="floatbean" data-plx="0.1" style="left:4%;bottom:8%;width:26px;height:36px;animation-delay:2.4s"></span><div class="wrap">
 <div class="split">
 <div class="rv">
 <div class="kicker">The Ritual</div>
 <h2 class="big">Four quiet steps<br>to a <em>perfect</em> cup.</h2>
 <p class="sub">No machines rushing, no shortcuts. Every Gorai cup follows the same slow ritual our baristas practise each morning before the doors open.</p>
 </div>
-<div class="ph rv"><img src="/images/samples/coffee/gorai-pour.webp" alt="Barista pouring steamed milk into a cup, creating rosetta latte art" width="1200" height="800" loading="lazy"></div>
+<div class="ph rv"><img data-plximg src="/images/samples/coffee/gorai-pour.webp" alt="Barista pouring steamed milk into a cup, creating rosetta latte art" width="1200" height="800" loading="lazy"></div>
 </div>
 <div class="steps">
 <div class="step rv"><b>01</b><h3>Roast</h3><p>Small 5&nbsp;kg batches in our copper drum, every Friday morning.</p></div>
@@ -239,7 +281,7 @@ footer a{color:var(--amber2)}
 
 <section id="visit" style="padding:0"><div class="wrap">
 <div class="visit rv">
-<img src="/images/samples/coffee/gorai-interior.webp" alt="Warm coffee house interior with rattan lamps, walnut tables and shelves of coffee bags" width="1400" height="933" loading="lazy">
+<img data-plximg src="/images/samples/coffee/gorai-interior.webp" alt="Warm coffee house interior with rattan lamps, walnut tables and shelves of coffee bags" width="1400" height="933" loading="lazy">
 <div class="box">
 <h3>Visit us by the Gorai</h3>
 <p>College Road, Kushtia · Open daily 8am–10pm<br>Slow bar, fresh beans, and a window seat with your name on it.</p>
@@ -288,20 +330,68 @@ footer a{color:var(--amber2)}
     }
     if(slider){ slider.addEventListener('input',applyRoast); applyRoast(); }
 
-    // Menu card 3D tilt (hover / touch press), swipe stays native
+    // 3D throughout: card tilt+shine, visit glass tilt, magnetic CTA, parallax layers
     if(!reduced){
-      document.querySelectorAll('.card').forEach(function(card){
+      function addTilt(el,maxY,maxX,lift){
         function tilt(e){
-          var r=card.getBoundingClientRect();
+          var r=el.getBoundingClientRect();
           var x=((e.clientX-r.left)/r.width-.5), y=((e.clientY-r.top)/r.height-.5);
-          card.style.transform='perspective(900px) rotateY('+(x*10).toFixed(2)+'deg) rotateX('+(-y*8).toFixed(2)+'deg) translateY(-4px)';
+          el.classList.add('tilting');
+          el.style.setProperty('--mx',((x+.5)*100)+'%');
+          el.style.setProperty('--my',((y+.5)*100)+'%');
+          el.style.transform='perspective(900px) rotateY('+(x*maxY).toFixed(2)+'deg) rotateX('+(-y*maxX).toFixed(2)+'deg) translateY('+(-lift)+'px) scale(1.02)';
         }
-        card.addEventListener('pointermove',function(e){ if(e.pointerType==='mouse'||e.pointerType==='pen') tilt(e); });
-        card.addEventListener('pointerdown',function(e){ if(e.pointerType==='touch') tilt(e); });
+        el.addEventListener('pointermove',function(e){ if(e.pointerType==='mouse'||e.pointerType==='pen') tilt(e); });
+        el.addEventListener('pointerdown',function(e){ if(e.pointerType==='touch') tilt(e); });
         ['pointerleave','pointerup','pointercancel'].forEach(function(ev){
-          card.addEventListener(ev,function(){ card.style.transform=''; });
+          el.addEventListener(ev,function(){ el.style.transform=''; el.classList.remove('tilting'); });
         });
+      }
+      document.querySelectorAll('.card').forEach(function(c){ addTilt(c,18,14,6); });
+      document.querySelectorAll('.visit .box,.labpanel').forEach(function(c){ addTilt(c,10,8,3); });
+      // Magnetic CTA button
+      document.querySelectorAll('.cta .btn').forEach(function(btn){
+        btn.addEventListener('pointermove',function(e){
+          if(e.pointerType==='touch') return;
+          var r=btn.getBoundingClientRect();
+          var x=(e.clientX-r.left-r.width/2), y=(e.clientY-r.top-r.height/2);
+          btn.style.transform='perspective(700px) translate('+(x*.22).toFixed(1)+'px,'+(y*.34).toFixed(1)+'px) rotateY('+(x*.06).toFixed(2)+'deg) rotateX('+(-y*.09).toFixed(2)+'deg) scale(1.04)';
+        });
+        btn.addEventListener('pointerleave',function(){ btn.style.transform=''; });
       });
+      // Scroll parallax: images drift inside frames, floating beans at own speeds
+      var plxImgs=[].slice.call(document.querySelectorAll('[data-plximg]'));
+      var plxEls=[].slice.call(document.querySelectorAll('[data-plx]'));
+      var bgBeans=document.querySelector('.bgbeans');
+      var ticking=false;
+      function parallax(){
+        ticking=false;
+        var vh=window.innerHeight||800;
+        plxImgs.forEach(function(im){
+          var r=im.parentElement.getBoundingClientRect();
+          if(r.bottom<-80||r.top>vh+80) return;
+          var p=((r.top+r.height/2)-vh/2)/vh; // -1..1ish
+          im.style.transform='scale(1.14) translateY('+(p*-26).toFixed(1)+'px)';
+        });
+        plxEls.forEach(function(el){
+          var r=el.parentElement.getBoundingClientRect();
+          if(r.bottom<-80||r.top>vh+80) return;
+          var p=((r.top+r.height/2)-vh/2);
+          el.style.translate='0 '+(p*parseFloat(el.getAttribute('data-plx')||0)).toFixed(1)+'px';
+        });
+        if(bgBeans) bgBeans.style.transform='translateY('+((window.scrollY||0)*-.045).toFixed(1)+'px)';
+      }
+      window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(parallax); } },{passive:true});
+      window.addEventListener('resize',parallax);
+      parallax();
+      // Pause floating-bean CSS animation when its section is offscreen
+      if('IntersectionObserver' in window){
+        var bio=new IntersectionObserver(function(es){
+          es.forEach(function(e){ e.target.classList.toggle('paused',!e.isIntersecting); });
+        },{threshold:0});
+        document.querySelectorAll('.floatbean').forEach(function(el){ bio.observe(el); });
+        if(bgBeans) bio.observe(document.body);
+      }
     }
     // Scroll reveals — enhancement only, content visible without JS
     if(!reduced && 'IntersectionObserver' in window){
@@ -342,7 +432,7 @@ footer a{color:var(--amber2)}
     renderer.shadowMap.type=THREE.PCFSoftShadowMap;
     renderer.outputColorSpace=THREE.SRGBColorSpace;
     renderer.toneMapping=THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure=1.12;
+    renderer.toneMappingExposure=1.04;
     holder.appendChild(renderer.domElement);
 
     var scene=new THREE.Scene();
@@ -386,7 +476,7 @@ footer a{color:var(--amber2)}
     handle.castShadow=true; group.add(handle);
 
     // Coffee surface + crema ring
-    var coffeeMat=new THREE.MeshPhysicalMaterial({color:0x6b3d1a,roughness:.18,clearcoat:.8,clearcoatRoughness:.25});
+    var coffeeMat=new THREE.MeshPhysicalMaterial({color:0x6b3d1a,roughness:.42,clearcoat:.3,clearcoatRoughness:.6});
     var coffee=new THREE.Mesh(new THREE.CircleGeometry(1.03,64),coffeeMat);
     coffee.rotation.x=-Math.PI/2; coffee.position.y=1.62; group.add(coffee);
     var cremaMat=new THREE.MeshStandardMaterial({color:0xd9a45e,roughness:.5,transparent:true,opacity:.85});
@@ -406,7 +496,7 @@ footer a{color:var(--amber2)}
     for(var i=0;i<(isMobile?10:16);i++){
       var b=new THREE.Mesh(beanGeo,beanMat);
       b.scale.set(1,.72,1.35); b.castShadow=true;
-      b.userData={a:Math.random()*Math.PI*2,r:1.9+Math.random()*1.15,h:.5+Math.random()*2.1,s:.12+Math.random()*.22,ph:Math.random()*Math.PI*2};
+      b.userData={a:Math.random()*Math.PI*2,r:1.95+Math.random()*.75,h:.45+Math.random()*1.9,s:.12+Math.random()*.22,ph:Math.random()*Math.PI*2};
       beans.push(b); group.add(b);
     }
 
@@ -414,15 +504,15 @@ footer a{color:var(--amber2)}
     var cnv=document.createElement('canvas'); cnv.width=cnv.height=64;
     var ctx=cnv.getContext('2d');
     var grad=ctx.createRadialGradient(32,32,2,32,32,30);
-    grad.addColorStop(0,'rgba(255,244,220,.85)'); grad.addColorStop(1,'rgba(255,244,220,0)');
+    grad.addColorStop(0,'rgba(255,244,220,.42)'); grad.addColorStop(1,'rgba(255,244,220,0)');
     ctx.fillStyle=grad; ctx.fillRect(0,0,64,64);
     var steamTex=new THREE.CanvasTexture(cnv);
     var N=isMobile?46:80;
     var pos=new Float32Array(N*3), seed=[];
-    for(var j=0;j<N;j++){ seed.push({x:(Math.random()-.5)*1.1,z:(Math.random()-.5)*1.1,p:Math.random(),s:.14+Math.random()*.16}); }
+    for(var j=0;j<N;j++){ seed.push({x:(Math.random()-.5)*.8,z:(Math.random()-.5)*.8,p:Math.random(),s:.12+Math.random()*.14}); }
     var steamGeo=new THREE.BufferGeometry();
     steamGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
-    var steamMat=new THREE.PointsMaterial({size:.55,map:steamTex,transparent:true,opacity:.4,depthWrite:false,blending:THREE.AdditiveBlending});
+    var steamMat=new THREE.PointsMaterial({size:.95,map:steamTex,transparent:true,opacity:.22,depthWrite:false,blending:THREE.AdditiveBlending});
     var steam=new THREE.Points(steamGeo,steamMat); group.add(steam);
 
     // Roast-driven colours
@@ -435,23 +525,55 @@ footer a{color:var(--amber2)}
       return cDark.clone().lerp(cMidnight,(t-.66)/.34);
     }
 
-    // Interaction: drag rotate (touch-action pan-y keeps vertical scroll)
-    var targetY=.5,targetX=.06,curY=.5,curX=.06,dragging=false,lastX=0,lastY=0,velY=0;
-    holder.addEventListener('pointerdown',function(e){dragging=true;lastX=e.clientX;lastY=e.clientY;holder.setPointerCapture&&holder.setPointerCapture(e.pointerId);});
+    // Full orbit: drag left-right spins, drag up-down tilts (clamped), inertia on release,
+    // pinch zooms. Canvas is touch-action:none so vertical drag tilts the cup; once tilt hits
+    // its clamp, extra vertical drag scrolls the page, so visitors are never trapped.
+    var TILT_MIN=-.55,TILT_MAX=.78,HOME_X=.06;
+    var targetY=.5,targetX=HOME_X,curY=.5,curX=HOME_X;
+    var dragging=false,lastX=0,lastY=0,velY=0,velX=0,idleT=0;
+    var pointers={},pinchD=0,camZ=7.4,targetZ=7.4,parX=0,parY=0;
+    function clampTilt(v){ return Math.max(TILT_MIN,Math.min(TILT_MAX,v)); }
+    holder.addEventListener('pointerdown',function(e){
+      pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+      dragging=true; lastX=e.clientX; lastY=e.clientY; velY=0; velX=0; idleT=0;
+      if(Object.keys(pointers).length===2){
+        var pts=Object.values(pointers);
+        pinchD=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+      }
+      try{ holder.setPointerCapture(e.pointerId); }catch(err){}
+    });
     holder.addEventListener('pointermove',function(e){
+      if(pointers[e.pointerId]) pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+      if(Object.keys(pointers).length===2){
+        var pts=Object.values(pointers);
+        var d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+        if(pinchD>0) targetZ=Math.max(5.4,Math.min(9.6,targetZ-(d-pinchD)*.014));
+        pinchD=d; lastX=e.clientX; lastY=e.clientY; return;
+      }
       if(dragging){
         var dx=e.clientX-lastX, dy=e.clientY-lastY; lastX=e.clientX; lastY=e.clientY;
-        targetY+=dx*.012; velY=dx*.012;
-        targetX=Math.max(-.28,Math.min(.42,targetX+dy*.005));
+        targetY+=dx*.014; velY=dx*.014;
+        var want=targetX+dy*.009, clamped=clampTilt(want);
+        targetX=clamped; velX=clamped===want?dy*.009:0;
+        if(clamped!==want && Math.abs(dy)>2){
+          // Tilt is at its limit: hand the rest of the gesture to page scroll.
+          window.scrollBy(0,-dy);
+        }
+        idleT=0;
       }else if(e.pointerType==='mouse'){
         var r=holder.getBoundingClientRect();
-        targetY=.5+((e.clientX-r.left)/r.width-.5)*.9;
-        targetX=.06+((e.clientY-r.top)/r.height-.5)*.3;
+        parX=((e.clientX-r.left)/r.width-.5)*.55;
+        parY=((e.clientY-r.top)/r.height-.5)*.3;
       }
     });
-    ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
-      holder.addEventListener(ev,function(){dragging=false;});
-    });
+    function endPointer(e){
+      delete pointers[e.pointerId];
+      if(Object.keys(pointers).length<2) pinchD=0;
+      if(Object.keys(pointers).length===0) dragging=false;
+    }
+    ['pointerup','pointercancel'].forEach(function(ev){ holder.addEventListener(ev,endPointer); });
+    holder.addEventListener('pointerleave',function(){ parX=0; parY=0; });
+    holder.addEventListener('dblclick',function(){ targetX=HOME_X; targetZ=7.4; velX=0; });
 
     // Scroll effect
     var scrollT=0;
@@ -483,11 +605,19 @@ footer a{color:var(--amber2)}
       if(!visible||document.hidden) return;
       var dt=Math.min(.05,(now-last)/1000); last=now;
       var t=(now-t0)/1000;
-      if(!dragging){ targetY+=velY; velY*=.94; targetY+=dt*.14; } // gentle idle rotation
-      curY+=(targetY-curY)*.07; curX+=(targetX-curX)*.07;
+      if(!dragging){
+        targetY+=velY; velY*=.95;                       // spin inertia
+        targetX=clampTilt(targetX+velX); velX*=.9;      // tilt inertia
+        idleT+=dt;
+        if(idleT>2.2){ targetY+=dt*.14; targetX+=(HOME_X-targetX)*dt*.35; } // gentle idle spin, tilt eases home
+      }
+      curY+=(targetY-curY)*.09; curX+=(targetX-curX)*.09;
       group.rotation.y=curY; group.rotation.x=curX;
+      camZ+=(targetZ-camZ)*.08;
+      camera.position.set(parX,2.15-parY,camZ);
+      camera.lookAt(0,.95,0);
       group.position.y=Math.sin(t*1.15)*.055 - scrollT*.35;
-      var sc=1+scrollT*.1; group.scale.set(sc,sc,sc);
+      var sc=.94+scrollT*.08; group.scale.set(sc,sc,sc);
 
       var roast=(window.__goraiRoast&&typeof window.__goraiRoast.t==='number')?window.__goraiRoast.t:.5;
       coffeeMat.color.copy(roastColor(roast));
@@ -495,16 +625,16 @@ footer a{color:var(--amber2)}
       beanMat.color.copy(beanLight.clone().lerp(beanDark,roast));
       glowLight.intensity=3.5+roast*7;
       rim.intensity=11+roast*8;
-      steamMat.opacity=.26+roast*.34;
+      steamMat.opacity=.13+roast*.17;
 
       beans.forEach(function(b){
         var u=b.userData; u.a+=dt*u.s;
-        b.position.set(Math.cos(u.a)*u.r,u.h+Math.sin(t*1.3+u.ph)*.14,Math.sin(u.a)*u.r);
+        b.position.set(Math.cos(u.a)*u.r,u.h+Math.sin(t*1.3+u.ph)*.14,Math.sin(u.a)*u.r*.42-1.05); // ellipse kept behind cup: never crosses coffee surface
         b.rotation.x+=dt*.7; b.rotation.y+=dt*.9;
       });
       for(var k=0;k<N;k++){
         var sd=seed[k]; sd.p+=dt*sd.s*(0.8+roast*.7); if(sd.p>1)sd.p-=1;
-        var yy=1.7+sd.p*1.7;
+        var yy=1.7+sd.p*1.3;
         pos[k*3]=sd.x*(0.35+sd.p)+Math.sin(t*1.6+sd.p*7)*.14*sd.p;
         pos[k*3+1]=yy;
         pos[k*3+2]=sd.z*(0.35+sd.p);
