@@ -85,6 +85,14 @@ p{font-size:17px;line-height:1.75;color:#ffe4d1;max-width:48ch}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:44px}
 .card{background:rgba(255,255,255,.04);border:1px solid rgba(247,184,68,.2);border-radius:26px;overflow:hidden;will-change:transform}
 .card img{width:100%;height:380px;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.exp-stage{position:relative}
+.card .card-media{position:relative;height:380px;overflow:hidden;padding:0}
+.card-media img{height:100%}
+.mini-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .6s}
+.mini-on .mini-canvas{opacity:1}
+.mini-on>img{filter:blur(7px) brightness(.5) saturate(1.25)}
+.mini-hint{position:absolute;right:14px;bottom:12px;z-index:3;background:rgba(9,7,7,.55);border:1px solid rgba(247,184,68,.35);color:#ffe9d6;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;opacity:0;transition:opacity .6s;pointer-events:none}
+.mini-on .mini-hint{opacity:1}
 .card:hover img{transform:scale(1.08) rotate(-1.2deg)}
 .card div{padding:22px}.card h3{font-family:Georgia,serif;font-size:27px;margin:0 0 6px;font-weight:500}
 .price{color:var(--gold);font-weight:800}.card p{font-size:14.5px}
@@ -93,6 +101,10 @@ p{font-size:17px;line-height:1.75;color:#ffe4d1;max-width:48ch}
 .story{padding:0;min-height:100svh;display:flex;align-items:flex-end}
 .story img.bg{position:absolute;inset:0;width:100%;height:118%;object-fit:cover;will-change:transform}
 .story .shade{position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(9,7,7,.88) 82%)}
+#orchardCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.burst-wrap{position:relative;overflow:hidden;border-radius:30px}
+.burst-wrap img{display:block;width:100%}
+#burstCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .story-copy{position:relative;z-index:5;padding:110px 5vw 80px;max-width:760px}
 /* WHY */
 .why{background:var(--black)}
@@ -129,7 +141,7 @@ footer{position:relative;z-index:5;background:#0d0506;border-top:1px solid rgba(
 .exp-grid,.contact-grid{grid-template-columns:1fr}
 .exp-img{height:62svh}
 section{padding:76px 6vw}.story{padding:0}.story-copy{padding:80px 6vw 64px}
-.card img{height:330px}.btn.ghost{margin-left:0;margin-top:12px}
+.card img{height:330px}.card-media{height:330px}.btn.ghost{margin-left:0;margin-top:12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-ring{animation:none}}
 </style></head><body>
@@ -140,7 +152,7 @@ section{padding:76px 6vw}.story{padding:0}.story-copy{padding:80px 6vw 64px}
 
 <section class="hero" id="hero">
 <div class="glow"></div>
-<div class="hero-stage" id="heroStage"><div class="hero-ring"></div><img class="hero-backdrop" id="heroImg" src="apple.webp" alt="JUICEVERSE apple juice bottle with glossy red apple, cherries and liquid splash" fetchpriority="high"><canvas id="bottleCanvas" aria-label="Interactive 3D JUICEVERSE juice bottle. Drag horizontally to rotate it."></canvas><div class="bottle-ui"><span>Drag to rotate</span><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="resetView" aria-label="Reset bottle view">⟲</button></div></div>
+<div class="hero-stage" id="heroStage"><div class="hero-ring"></div><img class="hero-backdrop" id="heroImg" src="apple.webp" alt="JUICEVERSE apple juice bottle with glossy red apple, cherries and liquid splash" fetchpriority="high"><canvas id="bottleCanvas" aria-label="Interactive 3D JUICEVERSE juice bottle. Drag horizontally to rotate it."></canvas><div class="bottle-ui"><span id="dragHint">Drag to rotate</span><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="resetView" aria-label="Reset bottle view">⟲</button></div></div>
 <div class="hero-copy">
 <div class="num">01 · Premium Natural Juice</div>
 <h1>TASTE THE<br><em>NATURE</em></h1>
@@ -166,7 +178,7 @@ section{padding:76px 6vw}.story{padding:0}.story-copy{padding:80px 6vw 64px}
 </div>
 <p class="exp-note" id="expNote">Crisp red apples with a whisper of cherry — the signature.</p>
 <p><a class="btn" href="#collection">See the collection</a></p></div>
-<div class="exp-stage reveal"><img class="exp-img" id="expImg" src="apple.webp" alt="JUICEVERSE apple juice bottle surrounded by floating fruit and splash" loading="lazy"></div>
+<div class="exp-stage reveal" id="expStage"><img class="exp-img" id="expImg" src="apple.webp" alt="JUICEVERSE apple juice bottle surrounded by floating fruit and splash" loading="lazy"><canvas class="mini-canvas" id="expCanvas" data-mini="experience" data-mini-flavour="Apple" aria-label="Interactive 3D JUICEVERSE bottle. Drag to rotate."></canvas><span class="mini-hint">Drag to rotate</span></div>
 </div>
 </section>
 
@@ -187,16 +199,17 @@ section{padding:76px 6vw}.story{padding:0}.story-copy{padding:80px 6vw 64px}
 <div class="reveal"><div class="num">04 · Product Collection</div>
 <h2>Four flavours.<br><em>One universe.</em></h2></div>
 <div class="cards">
-<article class="card reveal"><img src="apple.webp" alt="JUICEVERSE apple juice bottle with red apple and splash" loading="lazy"><div><h3>Apple Juice</h3><span class="price">৳180 · 350ml</span><p>Crisp, deep red, unmistakably apple.</p><button data-flavour="Apple Juice">View details →</button></div></article>
-<article class="card reveal"><img src="orange.webp" alt="JUICEVERSE orange juice bottle with floating oranges" loading="lazy"><div><h3>Orange Juice</h3><span class="price">৳170 · 350ml</span><p>Golden, pulpy, sunshine in glass.</p><button data-flavour="Orange Juice">View details →</button></div></article>
-<article class="card reveal"><img src="mixed.webp" alt="JUICEVERSE mixed fruit juice bottle with grapes berries and citrus" loading="lazy"><div><h3>Mixed Fruit Juice</h3><span class="price">৳200 · 350ml</span><p>The whole orchard in one splash.</p><button data-flavour="Mixed Fruit Juice">View details →</button></div></article>
-<article class="card reveal"><img src="strawberry.webp" alt="JUICEVERSE strawberry juice bottle with floating strawberries" loading="lazy"><div><h3>Strawberry Juice</h3><span class="price">৳190 · 350ml</span><p>Ripe berries, mint, pink light.</p><button data-flavour="Strawberry Juice">View details →</button></div></article>
+<article class="card reveal"><div class="card-media"><img src="apple.webp" alt="JUICEVERSE apple juice bottle with red apple and splash" loading="lazy"><canvas class="mini-canvas" data-mini="card" data-mini-flavour="Apple" aria-label="Interactive 3D JUICEVERSE Apple bottle. Drag to rotate."></canvas><span class="mini-hint">Drag</span></div><div><h3>Apple Juice</h3><span class="price">৳180 · 350ml</span><p>Crisp, deep red, unmistakably apple.</p><button data-flavour="Apple Juice">View details →</button></div></article>
+<article class="card reveal"><div class="card-media"><img src="orange.webp" alt="JUICEVERSE orange juice bottle with floating oranges" loading="lazy"><canvas class="mini-canvas" data-mini="card" data-mini-flavour="Orange" aria-label="Interactive 3D JUICEVERSE Orange bottle. Drag to rotate."></canvas><span class="mini-hint">Drag</span></div><div><h3>Orange Juice</h3><span class="price">৳170 · 350ml</span><p>Golden, pulpy, sunshine in glass.</p><button data-flavour="Orange Juice">View details →</button></div></article>
+<article class="card reveal"><div class="card-media"><img src="mixed.webp" alt="JUICEVERSE mixed fruit juice bottle with grapes berries and citrus" loading="lazy"><canvas class="mini-canvas" data-mini="card" data-mini-flavour="Mixed Fruit" aria-label="Interactive 3D JUICEVERSE Mixed Fruit bottle. Drag to rotate."></canvas><span class="mini-hint">Drag</span></div><div><h3>Mixed Fruit Juice</h3><span class="price">৳200 · 350ml</span><p>The whole orchard in one splash.</p><button data-flavour="Mixed Fruit Juice">View details →</button></div></article>
+<article class="card reveal"><div class="card-media"><img src="strawberry.webp" alt="JUICEVERSE strawberry juice bottle with floating strawberries" loading="lazy"><canvas class="mini-canvas" data-mini="card" data-mini-flavour="Strawberry" aria-label="Interactive 3D JUICEVERSE Strawberry bottle. Drag to rotate."></canvas><span class="mini-hint">Drag</span></div><div><h3>Strawberry Juice</h3><span class="price">৳190 · 350ml</span><p>Ripe berries, mint, pink light.</p><button data-flavour="Strawberry Juice">View details →</button></div></article>
 </div>
 <p class="exp-note" id="cardNote" aria-live="polite"></p>
 </section>
 
 <section class="story" id="story">
 <img class="bg parallax" src="orchard.webp" alt="Apple orchard at sunrise with rows of trees full of red apples" loading="lazy">
+<canvas id="orchardCanvas" aria-hidden="true"></canvas>
 <div class="shade"></div>
 <div class="story-copy reveal"><div class="num">05 · Brand Story</div>
 <h2>From orchard light<br>to <em>liquid light.</em></h2>
@@ -213,7 +226,7 @@ section{padding:76px 6vw}.story{padding:0}.story-copy{padding:80px 6vw 64px}
 <div class="why-card reveal"><div class="n">iii.</div><h3>Natural Flavor</h3><p>No concentrate character — the fruit speaks for itself.</p></div>
 <div class="why-card reveal"><div class="n">iv.</div><h3>Premium Experience</h3><p>Glass, light and design worthy of what is inside.</p></div>
 </div>
-<img class="ing-banner parallax" src="explosion.webp" alt="Fresh fruits exploding above a glass of juice with splash droplets" loading="lazy">
+<div class="burst-wrap" id="burstWrap"><img class="ing-banner parallax" src="explosion.webp" alt="Fresh fruits exploding above a glass of juice with splash droplets" loading="lazy"><canvas id="burstCanvas" aria-hidden="true"></canvas></div>
 </section>
 
 <section class="contact" id="contact">
@@ -307,29 +320,99 @@ document.getElementById('newsForm').onsubmit=e=>{e.preventDefault();
 /* Three.js droplet field (lazy, decorative depth) */
 if(!reduced){const start=()=>import('./three.module.min.js').then(THREE=>{
  const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.4:1.8));
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.25:1));
  renderer.setSize(innerWidth,innerHeight);renderer.domElement.id='gl';document.body.appendChild(renderer.domElement);
  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,100);cam.position.z=14;
- const N=innerWidth<700?260:520,pos=new Float32Array(N*3),col=new Float32Array(N*3),palette=[[1,.35,.3],[1,.62,.2],[.97,.78,.35],[1,.85,.6]];
+ const N=innerWidth<700?140:220,pos=new Float32Array(N*3),col=new Float32Array(N*3),palette=[[1,.35,.3],[1,.62,.2],[.97,.78,.35],[1,.85,.6]];
  for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*30;pos[i*3+1]=(Math.random()-.5)*20;pos[i*3+2]=(Math.random()-.5)*12;
   const c=palette[i%4];col[i*3]=c[0];col[i*3+1]=c[1];col[i*3+2]=c[2];}
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));
  const pts=new THREE.Points(geo,new THREE.PointsMaterial({size:.11,vertexColors:true,transparent:true,opacity:.85,depthWrite:false,blending:THREE.AdditiveBlending}));
  scene.add(pts);
  const spheres=[];const sGeo=new THREE.SphereGeometry(.16,20,20);
- for(let i=0;i<14;i++){const m=new THREE.Mesh(sGeo,new THREE.MeshPhysicalMaterial({color:i%2?0xff8a24:0xd71935,roughness:.08,metalness:.1,transparent:true,opacity:.55,clearcoat:1}));
+ for(let i=0;i<6;i++){const m=new THREE.Mesh(sGeo,new THREE.MeshPhysicalMaterial({color:i%2?0xff8a24:0xd71935,roughness:.08,metalness:.1,transparent:true,opacity:.55,clearcoat:1}));
   m.position.set((Math.random()-.5)*24,(Math.random()-.5)*14,(Math.random()-.5)*6);m.userData={s:Math.random()*.008+.003,ph:Math.random()*6.28};scene.add(m);spheres.push(m);}
  scene.add(new THREE.AmbientLight(0xffffff,.7));
  const key=new THREE.PointLight(0xf7b844,60);key.position.set(6,5,7);scene.add(key);
  const rim=new THREE.PointLight(0xd71935,50);rim.position.set(-7,-3,5);scene.add(rim);
  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
  addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
- (function loop(t){requestAnimationFrame(loop);pts.rotation.y=t*.00003;pts.position.y=Math.sin(t*.0004)*.5+scrollY*.0009;
+ let lastBg=0;(function loop(t){requestAnimationFrame(loop);if(t-lastBg<33)return;lastBg=t;pts.rotation.y=t*.00003;pts.position.y=Math.sin(t*.0004)*.5+scrollY*.0009;
   spheres.forEach(s=>{s.position.y+=Math.sin(t*.001+s.userData.ph)*s.userData.s;s.rotation.y+=.01});
   cam.position.x+=(mx*2.2-cam.position.x)*.04;cam.position.y+=(-my*1.5-cam.position.y)*.04;cam.lookAt(0,0,0);
   renderer.render(scene,cam)})(0);
 }).catch(()=>{});
  if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:2500});else setTimeout(start,900);}
+/* orchard falling apples + scroll fruit burst (light 2D canvas, paused offscreen) */
+(function(){
+ const drawApple=(x,cx,cy,r,rot,alpha)=>{x.save();x.translate(cx,cy);x.rotate(rot);x.globalAlpha=alpha;
+  const g=x.createRadialGradient(-r*.35,-r*.4,r*.15,0,0,r*1.15);
+  g.addColorStop(0,'#ff7a5c');g.addColorStop(.45,'#d71935');g.addColorStop(1,'#7a0a1e');
+  x.fillStyle=g;x.beginPath();x.arc(-r*.32,r*.08,r*.72,0,7);x.arc(r*.32,r*.08,r*.72,0,7);x.fill();
+  x.strokeStyle='#5a3418';x.lineWidth=Math.max(2,r*.12);x.beginPath();x.moveTo(0,-r*.55);x.quadraticCurveTo(r*.1,-r*1.05,r*.35,-r*1.2);x.stroke();
+  x.fillStyle='#3f7d2c';x.beginPath();x.ellipse(r*.62,-r*.92,r*.5,r*.2,-.6,0,7);x.fill();
+  x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.ellipse(-r*.38,-r*.28,r*.16,r*.3,-.5,0,7);x.fill();x.restore();};
+ const drawFruit=(x,cx,cy,r,rot,c1,c2,alpha)=>{x.save();x.translate(cx,cy);x.rotate(rot);x.globalAlpha=alpha;
+  const g=x.createRadialGradient(-r*.35,-r*.4,r*.15,0,0,r*1.15);g.addColorStop(0,c1);g.addColorStop(1,c2);
+  x.fillStyle=g;x.beginPath();x.arc(0,0,r,0,7);x.fill();
+  x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.ellipse(-r*.35,-r*.4,r*.18,r*.3,-.5,0,7);x.fill();
+  x.fillStyle='#3f7d2c';x.beginPath();x.ellipse(r*.3,-r*.95,r*.45,r*.18,-.6,0,7);x.fill();x.restore();};
+
+ /* 1) apples dropping from orchard trees to the ground, looping */
+ const oc=document.getElementById('orchardCanvas');
+ if(oc&&!reduced){
+  const x=oc.getContext('2d');let W=0,H=0,running=false,raf=0,last=0;
+  const N=innerWidth<700?9:14,apples=[];
+  const spawn=(a,anywhere)=>{a.x=.04+Math.random()*.92;a.y=anywhere?Math.random()*.55:Math.random()*.18;
+   a.r=11+Math.random()*15;a.v=.028+Math.random()*.03;a.ph=Math.random()*6.28;a.rot=(Math.random()-.5)*.7;
+   a.vr=(Math.random()-.5)*.9;a.ground=.86+Math.random()*.1;a.state='fall';a.t=0;};
+  for(let i=0;i<N;i++){const a={};spawn(a,true);apples.push(a);}
+  const size=()=>{W=oc.clientWidth;H=oc.clientHeight;oc.width=W;oc.height=H;};
+  new ResizeObserver(size).observe(oc);size();
+  const tick=now=>{if(!running)return;raf=requestAnimationFrame(tick);
+   if(now-last<33)return;const dt=Math.min((now-last)/1000,.06);last=now;
+   x.clearRect(0,0,W,H);
+   apples.forEach(a=>{
+    if(a.state==='fall'){a.v+=dt*.11;a.y+=a.v*dt;a.rot+=a.vr*dt;
+     if(a.y>=a.ground){a.y=a.ground;a.state='rest';a.t=0;}}
+    else{a.t+=dt;if(a.t>1.6)spawn(a,false);}
+    const sway=Math.sin(now*.0016+a.ph)*10*(a.state==='fall'?1:.15);
+    const alpha=a.state==='rest'?Math.max(0,1-(a.t-.9)/.7):1;
+    // soft shadow grows as apple nears ground
+    const sh=Math.max(.15,1-(a.ground-a.y)*1.6);
+    x.save();x.globalAlpha=.32*sh*alpha;x.fillStyle='#1a0508';
+    x.beginPath();x.ellipse(a.x*W+sway,a.ground*H+a.r*.85,a.r*1.05*sh,a.r*.3*sh,0,0,7);x.fill();x.restore();
+    drawApple(x,a.x*W+sway,a.y*H,a.r,a.rot,alpha);});};
+  new IntersectionObserver(en=>{running=en[0].isIntersecting&&!document.hidden;
+   if(running){last=performance.now();raf=requestAnimationFrame(tick);}else cancelAnimationFrame(raf);},
+   {threshold:.05}).observe(oc);
+ }
+
+ /* 2) fruit burst: pieces explode outward + roll as user scrolls through */
+ const bc=document.getElementById('burstCanvas'),wrap=document.getElementById('burstWrap');
+ if(bc&&wrap){
+  const x=bc.getContext('2d');let W=0,H=0,visible=false,queued=false;
+  const cols=[['#ffb35c','#f07d10'],['#ff7a5c','#a80d26'],['#c86bb0','#8e2a6e'],['#b7e07a','#3f7d2c'],['#ff9db4','#e83a63'],['#ffe29a','#f7b844']];
+  const pieces=[];for(let i=0;i<26;i++){const a=(i/26)*Math.PI*2+Math.random()*.4;
+   pieces.push({a,d:.32+Math.random()*.62,r:9+Math.random()*20,c:cols[i%6],spin:(Math.random()-.5)*7,drop:i%3===0});}
+  const size=()=>{W=bc.clientWidth;H=bc.clientHeight;bc.width=W;bc.height=H;draw();};
+  const draw=()=>{if(!W)return;x.clearRect(0,0,W,H);
+   const r=wrap.getBoundingClientRect();
+   let prog=reduced?.65:(innerHeight*.92-r.top)/(innerHeight*.92+r.height*.55);
+   prog=Math.max(0,Math.min(1,prog));
+   const ease=1-Math.pow(1-prog,3),cx=W/2,cy=H*.62,maxD=Math.min(W,H)*.62;
+   pieces.forEach(p=>{const d=ease*p.d*maxD;
+    const px=cx+Math.cos(p.a)*d,py=cy+Math.sin(p.a)*d*.72-ease*ease*H*.1*(p.drop?.4:1);
+    const alpha=Math.min(1,prog*2.2);
+    if(p.drop){x.save();x.globalAlpha=alpha*.85;x.fillStyle=p.c[1];
+     x.beginPath();x.ellipse(px,py,p.r*.32,p.r*.5,p.a,0,7);x.fill();x.restore();}
+    else drawFruit(x,px,py,p.r*(0.55+ease*.55),p.spin*ease+p.a,p.c[0],p.c[1],alpha);});};
+  new ResizeObserver(size).observe(bc);size();
+  new IntersectionObserver(en=>{visible=en[0].isIntersecting;if(visible)draw();},{threshold:.02}).observe(wrap);
+  if(!reduced)addEventListener('scroll',()=>{if(visible&&!queued){queued=true;
+   requestAnimationFrame(()=>{queued=false;draw();});}},{passive:true});
+ }
+})();
 /* real 3D bottle: lazy module load */
 const loadBottle=()=>import('./bottle3d.js').catch(()=>document.getElementById('heroStage').classList.add('no-webgl'));
 if('requestIdleCallback' in window)requestIdleCallback(loadBottle,{timeout:1800});else setTimeout(loadBottle,500);
