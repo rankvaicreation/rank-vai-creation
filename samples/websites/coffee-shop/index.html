@@ -257,8 +257,10 @@ h1 em,h2.big em,.cta h2 em{text-shadow:0 1px 0 #8a5426,0 2px 0 #7a4a20,0 3px 0 #
 }
 
 /* ===== Visit: natural lamp turn-on, photorealistic frame scrub =====
-   20 frames of the SAME interior (lamps off dim evening -> lamps on
-   warm), light arriving from the lamps downward/outward. No CSS
+   24 frames of the SAME interior (lamps off dim evening -> lamps on
+   warm). Light ORIGINATES at the bulbs (ignition flicker + bright
+   core) and travels DOWNWARD: distance-from-bulb spatial mask,
+   shelves below lamps warm first, ceiling/window last. No CSS
    cone/beam overlays. Scroll scrubs frames, reverse dims.
    No-JS / reduced-motion / frame failure: lit photo as photographed. */
 .visit-media{position:relative;transform:scale(1.12);will-change:transform}
@@ -552,7 +554,7 @@ h1 em,h2.big em,.cta h2 em{text-shadow:0 1px 0 #8a5426,0 2px 0 #7a4a20,0 3px 0 #
             A=document.getElementById('lampA'), B=document.getElementById('lampB'),
             bar=document.getElementById('lampBar'), hint=document.getElementById('lampHint');
         if(!card||!base||!A||!B||reduced) return;
-        var N=20, frames=[], loaded=0, ready=false, cur=-1, curB=-1,
+        var N=24, frames=[], loaded=0, ready=false, cur=-1, curB=-1,
             shown=-1, raf=0, visible=false, lastT=0;
         function src(i){ return '/images/samples/coffee/lamp/l'+(i<10?'0':'')+i+'.webp'; }
         function loadOne(i){
