@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JUICEVERSE — Premium Cinematic 3D Juice Website Sample | Rank Vai Creation</title>
-<meta name="description" content="JUICEVERSE premium cinematic juice product website sample by Rank Vai Creation — photoreal bottle imagery, Three.js droplets, GSAP scroll motion. Fictional brand, customised for your business on order.">
+<meta name="description" content="JUICEVERSE premium cinematic juice product website sample by Rank Vai Creation — a real interactive 3D juice bottle you can drag and rotate, GSAP scroll motion. Fictional brand, customised for your business on order.">
 <link rel="canonical" href="https://rank-vai-creation.vercel.app/samples/websites/laal-juice-3d/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -50,6 +50,20 @@ p{font-size:17px;line-height:1.75;color:#ffe4d1;max-width:48ch}
 .vertical{position:absolute;right:16px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;z-index:6;font-size:11px;font-weight:800;letter-spacing:.55em;text-transform:uppercase;color:rgba(255,233,214,.75)}
 .scrollcue{position:absolute;bottom:26px;left:5vw;z-index:6;font-size:11px;font-weight:800;letter-spacing:.35em;text-transform:uppercase;color:var(--gold)}
 .stats{display:flex;gap:34px;margin-top:38px;flex-wrap:wrap}.stats b{font-family:Georgia,serif;font-size:30px;display:block;color:#fff}.stats span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#ffcf9e}
+
+/* REAL 3D BOTTLE STAGE */
+.hero-stage{width:min(38vw,540px);aspect-ratio:4/5}
+.hero-backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:34px;filter:blur(16px) saturate(1.25) brightness(.72);transform:scale(1.12);opacity:.9}
+.hero-stage::after{content:"";position:absolute;inset:0;border-radius:34px;background:radial-gradient(70% 55% at 50% 42%,transparent 40%,rgba(9,7,7,.55) 100%);pointer-events:none}
+#bottleCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .8s}
+.hero-stage.webgl-on #bottleCanvas{opacity:1}
+.hero-stage.dragging #bottleCanvas{cursor:grabbing}
+.hero-stage.no-webgl .hero-backdrop{filter:none;transform:none;opacity:1}
+.bottle-ui{position:absolute;z-index:5;left:50%;transform:translateX(-50%);bottom:16px;display:flex;gap:8px;align-items:center;background:rgba(9,7,7,.55);border:1px solid rgba(247,184,68,.4);border-radius:999px;padding:7px 10px;backdrop-filter:blur(10px);white-space:nowrap}
+.bottle-ui span{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#ffe9d6;padding:0 4px}
+.bottle-ui button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(247,184,68,.55);background:rgba(255,255,255,.07);color:#fff;font-size:17px;font-weight:800;cursor:pointer;line-height:1}
+.bottle-ui button:hover{background:rgba(215,25,53,.65)}
+.hero-stage.no-webgl .bottle-ui{display:none}
 /* EXPERIENCE */
 .experience{background:linear-gradient(var(--black),#1c0508 55%,var(--black));min-height:130svh}
 .exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
@@ -110,7 +124,7 @@ footer{position:relative;z-index:5;background:#0d0506;border-top:1px solid rgba(
 .links a:not(.navcta){display:none}.vertical{display:none}
 .hero{height:calc(100svh - 148px);min-height:560px;padding:0} .hero-copy{position:absolute;left:6vw;right:6vw;bottom:26px} .hero .btn.ghost{display:none} .scrollcue{display:none} .hero h1{font-size:50px;margin:8px 0} .hero .stats{display:none} .hero-copy p:not(.sub){font-size:14.5px;line-height:1.55} .hero .sub{font-size:20px}
 .hero-stage{right:0;left:0;top:0;transform:none;width:100%;height:100%;aspect-ratio:auto}
-.hero-img{border-radius:0;opacity:.66}.hero-ring{display:none}
+.hero-backdrop{border-radius:0}.hero-stage::after{border-radius:0}.hero-ring{display:none}.bottle-ui{bottom:auto;top:14px}
 .hero-copy{text-shadow:0 2px 26px rgba(0,0,0,.9)}
 .exp-grid,.contact-grid{grid-template-columns:1fr}
 .exp-img{height:62svh}
@@ -126,12 +140,12 @@ section{padding:76px 6vw}.story{padding:0}.story-copy{padding:80px 6vw 64px}
 
 <section class="hero" id="hero">
 <div class="glow"></div>
-<div class="hero-stage" id="heroStage"><div class="hero-ring"></div><img class="hero-img" id="heroImg" src="apple.webp" alt="JUICEVERSE apple juice bottle with glossy red apple, cherries and liquid splash" fetchpriority="high"></div>
+<div class="hero-stage" id="heroStage"><div class="hero-ring"></div><img class="hero-backdrop" id="heroImg" src="apple.webp" alt="JUICEVERSE apple juice bottle with glossy red apple, cherries and liquid splash" fetchpriority="high"><canvas id="bottleCanvas" aria-label="Interactive 3D JUICEVERSE juice bottle. Drag horizontally to rotate it."></canvas><div class="bottle-ui"><span>Drag to rotate</span><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="resetView" aria-label="Reset bottle view">⟲</button></div></div>
 <div class="hero-copy">
 <div class="num">01 · Premium Natural Juice</div>
 <h1>TASTE THE<br><em>NATURE</em></h1>
 <p class="sub">Freshness Beyond Imagination</p>
-<p>A realistic bottle, floating fruit and liquid light — pressed from orchard fruit and presented like a film. Move your finger or mouse: the scene answers.</p>
+<p>A realistic bottle, floating fruit and liquid light — pressed from orchard fruit and presented like a film. This bottle is real 3D — drag it, spin it 360°, zoom in on the glass.</p>
 <p><a class="btn" href="#collection">Explore Products</a><a class="btn ghost" href="#experience">Feel the splash</a></p>
 <div class="stats"><div><b>100%</b><span>Real fruit</span></div><div><b>0</b><span>Concentrate</span></div><div><b>4</b><span>Signature flavours</span></div></div>
 </div>
@@ -251,11 +265,8 @@ const heroImg=document.getElementById('heroImg'),stage=document.getElementById('
 if(!reduced){
  gsap.from('.hero-copy > *',{y:36,duration:1,stagger:.1,ease:'power3.out',delay:.1,clearProps:'transform'});
  gsap.from(stage,{scale:.94,duration:1.4,ease:'power3.out',clearProps:'transform'});
- gsap.to(heroImg,{y:-16,rotation:-.7,duration:2.8,yoyo:true,repeat:-1,ease:'sine.inOut'});
  addEventListener('pointermove',e=>{const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;
-  gsap.to(heroImg,{rotationY:dx*11,rotationX:-dy*8,x:dx*24,duration:.7,ease:'power2.out',transformPerspective:1100});
   gsap.to('.glow',{x:dx*-46,y:dy*-34,duration:1});});
- gsap.to(stage,{scale:1.1,rotation:2.4,y:-40,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
  gsap.to('.hero-copy',{y:-80,opacity:.12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
  /* experience scroll camera */
  gsap.fromTo('#expImg',{rotationY:-14,rotationX:5,scale:.9,y:70},{rotationY:10,rotationX:-3,scale:1.06,y:-50,ease:'none',transformPerspective:1200,scrollTrigger:{trigger:'.experience',start:'top bottom',end:'bottom top',scrub:1}});
@@ -270,13 +281,13 @@ if(!reduced){
 /* flavour switcher */
 const expImg=document.getElementById('expImg'),expNote=document.getElementById('expNote');
 document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');
- gsap.to(expImg,{opacity:0,scale:.96,rotationY:-8,duration:.28,onComplete(){expImg.src=b.dataset.img;expImg.alt='JUICEVERSE '+b.dataset.name+' juice bottle with floating fruit and splash';expNote.textContent=b.dataset.note;
-  gsap.to(expImg,{opacity:1,scale:1,rotationY:0,duration:.55,ease:'power3.out'});}});
+ document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(window.__juice3d)window.__juice3d.setFlavour(b.dataset.name);
+ expImg.src=b.dataset.img;expImg.alt='JUICEVERSE '+b.dataset.name+' juice bottle with floating fruit and splash';expNote.textContent=b.dataset.note;
+ gsap.fromTo(expImg,{opacity:.25,scale:.96,rotationY:-8},{opacity:1,scale:1,rotationY:0,duration:.55,ease:'power3.out'});
 });
 /* card details -> inquiry */
 document.querySelectorAll('[data-flavour]').forEach(b=>b.onclick=()=>{
- const sel=document.getElementById('fFlavour');sel.value=b.dataset.flavour;
+ const sel=document.getElementById('fFlavour');sel.value=b.dataset.flavour;if(window.__juice3d)window.__juice3d.setFlavour(b.dataset.flavour.replace(' Juice',''));
  document.getElementById('cardNote').textContent=b.dataset.flavour+' selected — complete the inquiry form below and we will reply by email.';
  document.getElementById('contact').scrollIntoView({behavior:reduced?'auto':'smooth'});});
 /* forms: validation + honest mailto */
@@ -319,4 +330,7 @@ if(!reduced){const start=()=>import('./three.module.min.js').then(THREE=>{
   renderer.render(scene,cam)})(0);
 }).catch(()=>{});
  if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:2500});else setTimeout(start,900);}
+/* real 3D bottle: lazy module load */
+const loadBottle=()=>import('./bottle3d.js').catch(()=>document.getElementById('heroStage').classList.add('no-webgl'));
+if('requestIdleCallback' in window)requestIdleCallback(loadBottle,{timeout:1800});else setTimeout(loadBottle,500);
 </script></body></html>
