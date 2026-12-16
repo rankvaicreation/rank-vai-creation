@@ -12,12 +12,12 @@
 <meta property="og:description" content="A premium sample coffee shop website by Rank Vai Creation. Fictional business, customised for you on order.">
 <meta property="og:url" content="https://rank-vai-creation.vercel.app/samples/websites/coffee-shop/">
 <meta property="og:site_name" content="Rank Vai Creation">
-<meta property="og:image" content="https://rank-vai-creation.vercel.app/images/samples/coffee/hero.webp">
+<meta property="og:image" content="https://rank-vai-creation.vercel.app/images/samples/coffee/gorai-cup.webp">
 <meta name="twitter:card" content="summary_large_image">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-124NK78K0Z"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-124NK78K0Z');</script>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261211o" />
-<link rel="preload" as="image" href="/images/samples/coffee/gorai-hero.webp">
+<link rel="preload" as="image" href="/images/samples/coffee/gorai-cup.webp">
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
 @font-face{font-family:Manrope;src:url(/assets/fonts/manrope.woff2) format('woff2');font-display:swap}
@@ -95,8 +95,8 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .labcard.three-ready img{opacity:0}
 .labcard img{transition:filter .5s ease,opacity .9s ease}
 .labcard.three-ready .steam,.labcard.three-ready .spark{opacity:0;animation:none}
-.hint3d{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;background:rgba(18,12,7,.72);border:1px solid var(--line);color:var(--cream2);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:999px;opacity:0;transition:opacity .6s;pointer-events:none;white-space:nowrap}
-.labcard.three-ready .hint3d{opacity:1}
+.hint3d{visibility:hidden;position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;background:rgba(18,12,7,.72);border:1px solid var(--line);color:var(--cream2);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:999px;opacity:0;transition:opacity .6s;pointer-events:none;white-space:nowrap}
+.labcard.three-ready .hint3d{opacity:1;visibility:visible}
 .card{transform-style:preserve-3d;will-change:transform}
 .cards{perspective:1100px}
 @media(max-width:900px){.labcard{height:min(42vh,360px)}}
@@ -107,6 +107,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 @keyframes scrollx{to{transform:translateX(-50%)}}
 /* sections */
 section{padding:84px 0}
+section[id],header[id]{scroll-margin-top:104px}
 .kicker{letter-spacing:.38em;text-transform:uppercase;font-size:11.5px;font-weight:800;color:var(--amber2)}
 h2.big{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,5vw,56px);line-height:1.08;margin:14px 0 16px}
 h2.big em{color:var(--amber);font-style:italic}
@@ -130,7 +131,7 @@ h2.big em{color:var(--amber);font-style:italic}
 /* ritual */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:42px}
 .step{border-top:2px solid var(--line);padding-top:20px;position:relative}
-.step b{font-family:'Instrument Serif',serif;font-size:44px;font-weight:400;color:transparent;-webkit-text-stroke:1.4px var(--amber);display:block;line-height:1}
+.step{overflow:hidden}.step b{font-family:'Instrument Serif',serif;font-size:42px;padding-left:2px;font-weight:400;color:transparent;-webkit-text-stroke:1.4px var(--amber);display:block;line-height:1}
 .step h3{margin:12px 0 6px;font-size:17px}
 .step p{color:var(--cream2);font-size:14.5px;margin:0}
 @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
@@ -144,7 +145,8 @@ h2.big em{color:var(--amber);font-style:italic}
 @media(max-width:640px){.visit img{aspect-ratio:4/5}.visit .box{left:14px;right:14px;bottom:14px}}
 .cta{text-align:center;padding:62px 0 70px}
 .cta h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(36px,6vw,64px);line-height:1.06;margin:0 0 16px}
-.cta h2 em{color:var(--amber);font-style:italic}
+.cta h2 em{color:var(--amber);font-style:italic;text-shadow:0 18px 38px rgba(217,154,78,.35)}
+.cta .wrap{transform-style:preserve-3d}.cta .kicker,.cta .sub{transform:translateZ(24px)}
 footer{border-top:1px solid var(--line);padding:38px 0 46px;color:var(--mut);font-size:14px}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a{color:var(--amber2)}
@@ -152,21 +154,24 @@ footer a{color:var(--amber2)}
 /* ===== 3D throughout the page ===== */
 header.hero,section,.marquee,footer{position:relative;z-index:1}
 .bgbeans{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.bgbeans i{position:absolute;display:block;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a5a2c,#3c2210 72%);opacity:.16;animation:beanfloat 9s ease-in-out infinite alternate}
-.bgbeans i::after{content:"";position:absolute;left:50%;top:8%;bottom:8%;width:2px;margin-left:-1px;border-radius:2px;background:rgba(20,12,6,.55);transform:rotate(14deg)}
+.bgbeans i{position:absolute;display:block;border-radius:50%/46%;background:radial-gradient(ellipse at 34% 28%,#6e4423 0%,#4a2a12 42%,#241105 100%);box-shadow:inset -6px -8px 14px rgba(0,0,0,.55),inset 4px 5px 9px rgba(240,192,120,.18);opacity:.17;transform:scale(.72);animation:beanfloat 9s ease-in-out infinite alternate}
+.bgbeans i::after{content:"";position:absolute;left:50%;top:6%;bottom:6%;width:22%;margin-left:-11%;border-radius:50%;border-left:2px solid rgba(16,8,2,.7);transform:rotate(10deg)}
 @keyframes beanfloat{from{transform:translateY(-16px) rotate(-14deg)}to{transform:translateY(22px) rotate(20deg)}}
 .bgbeans.paused i,.floatbean.paused{animation-play-state:paused}
-.floatbean{position:absolute;z-index:2;display:block;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a06a35,#4a2a12 74%);box-shadow:0 18px 34px rgba(0,0,0,.45);pointer-events:none;animation:beanfloat 7s ease-in-out infinite alternate}
-.floatbean::after{content:"";position:absolute;left:50%;top:7%;bottom:7%;width:3px;margin-left:-1.5px;border-radius:3px;background:rgba(20,12,6,.6);transform:rotate(16deg)}
+.floatbean{position:absolute;z-index:0;display:block;border-radius:50%/46%;background:radial-gradient(ellipse at 34% 28%,#7a4c26 0%,#4a2a12 45%,#200f04 100%);box-shadow:inset -7px -9px 15px rgba(0,0,0,.6),inset 4px 6px 10px rgba(240,192,120,.20),0 14px 26px rgba(0,0,0,.4);opacity:.82;transform:scale(.68);pointer-events:none;animation:beanfloat 7s ease-in-out infinite alternate}
+.floatbean::after{content:"";position:absolute;left:50%;top:6%;bottom:6%;width:22%;margin-left:-11%;border-radius:50%;border-left:3px solid rgba(16,8,2,.75);transform:rotate(10deg)}
 /* menu cards: depth layers + shine */
 .card{position:relative;overflow:hidden;transform-style:preserve-3d;box-shadow:0 24px 50px rgba(0,0,0,.35)}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(240,192,120,.22),transparent 55%);opacity:0;transition:opacity .3s}
 .card:hover::after,.card.tilting::after{opacity:1}
-.card>*{transform:translateZ(30px)}
-.card h3{transform:translateZ(46px)}
-.card .p{transform:translateZ(58px)}
+.card>*{transform:translateZ(14px)}
+.card h3{transform:translateZ(22px)}
+.card .p{transform:translateZ(28px)}
 /* image depth / parallax frames */
-.ph{transform-style:preserve-3d;perspective:1000px}
+.ph{transform-style:preserve-3d;perspective:1000px;position:relative;transition:transform .25s ease-out}
+.ph::before{content:"";position:absolute;inset:12px;z-index:1;border:1px solid rgba(217,154,78,.45);border-radius:18px;transform:translateZ(18px);pointer-events:none}
+.ph::after{content:"";position:absolute;inset:0;border-radius:26px;pointer-events:none;background:radial-gradient(460px circle at var(--mx,50%) var(--my,50%),rgba(240,192,120,.20),transparent 55%);opacity:0;transition:opacity .3s;z-index:2}
+.ph:hover::after,.ph.tilting::after{opacity:1}
 .ph img{transform:scale(1.14);will-change:transform}
 .visit{perspective:1100px}
 .visit img{transform:scale(1.12);will-change:transform}
@@ -178,7 +183,7 @@ header.hero,section,.marquee,footer{position:relative;z-index:1}
 .step b{transform:translateZ(44px)}
 .step h3,.step p{transform:translateZ(24px)}
 .js .step.rv{transform:perspective(1100px) rotateY(-72deg) rotateX(12deg) translateY(26px);transform-origin:left center}
-.js .step.rv.on{transform:none}
+.js .step.rv.on{transform:none!important}
 .js .steps .step:nth-child(2){transition-delay:.12s}.js .steps .step:nth-child(3){transition-delay:.24s}.js .steps .step:nth-child(4){transition-delay:.36s}
 /* CTA magnetic depth button */
 .cta .btn{position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform;box-shadow:0 22px 48px rgba(217,154,78,.35)}
@@ -189,9 +194,11 @@ header.hero,section,.marquee,footer{position:relative;z-index:1}
 .visit .box{transition:transform .2s ease-out}
 /* reveal (JS enhancement only; content visible by default) */
 .js .rv{opacity:0;transform:perspective(1000px) translateY(38px) rotateX(16deg);transform-origin:center bottom;transition:opacity .9s ease,transform .95s cubic-bezier(.2,.7,.2,1)}
-.js h2.big.rv,.js .cta h2.rv{transform:perspective(900px) translateY(46px) rotateX(52deg)}
+.js h2.big.rv,.js .cta h2.rv{transform:perspective(900px) translateY(34px) rotateX(26deg)}
 .js .card.rv{transform:perspective(1000px) translateY(44px) rotateY(-16deg) rotateX(10deg)}
-.js .rv.on{opacity:1;transform:none}
+.js .rv.on{opacity:1!important;transform:none!important}
+.js .rv.done{transition:none!important;transform:none!important;opacity:1!important}
+@media(max-width:760px){.floatbean{display:none}.bgbeans i{opacity:.08}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -218,7 +225,7 @@ header.hero,section,.marquee,footer{position:relative;z-index:1}
 </div>
 <div class="lab rv">
 <div class="labcard">
-<img id="drinkImg" src="/images/samples/coffee/gorai-hero.webp" alt="Layered latte in a double-walled glass at Gorai Roast Co." width="900" height="1350" fetchpriority="high">
+<img id="drinkImg" src="/images/samples/coffee/gorai-cup.webp" alt="Cream ceramic cup of latte art coffee on a saucer at Gorai Roast Co." width="900" height="1125" fetchpriority="high">
 <div class="labglow" id="drinkGlow"></div>
 <span class="steam"></span><span class="steam s2"></span><span class="steam s3"></span>
 <span class="spark" style="left:22%;bottom:18%"></span>
@@ -239,7 +246,7 @@ header.hero,section,.marquee,footer{position:relative;z-index:1}
 
 <div class="marquee" aria-hidden="true"><div>Fresh roast every Friday <em>✦</em> <span class="bn">নিজের হাতে রোস্ট</span> <em>✦</em> Single-origin Arabica <em>✦</em> Slow bar &amp; pour-over <em>✦</em> Beans to take home <em>✦</em> Fresh roast every Friday <em>✦</em> <span class="bn">নিজের হাতে রোস্ট</span> <em>✦</em> Single-origin Arabica <em>✦</em> Slow bar &amp; pour-over <em>✦</em> Beans to take home <em>✦</em> </div></div>
 
-<section id="story"><span class="floatbean" data-plx="0.06" style="left:3%;top:8%;width:44px;height:60px"></span><span class="floatbean" data-plx="-0.09" style="right:4%;bottom:10%;width:30px;height:42px;animation-delay:1.8s;filter:blur(.6px)"></span><div class="wrap split">
+<section id="story"><span class="floatbean" data-plx="0.06" style="left:1.5%;top:3%;width:30px;height:42px"></span><span class="floatbean" data-plx="-0.09" style="right:2%;bottom:4%;width:24px;height:34px;animation-delay:1.8s;filter:blur(.6px)"></span><div class="wrap split">
 <div class="ph rv"><img data-plximg src="/images/samples/coffee/gorai-roast.webp" alt="Freshly roasted coffee beans cascading from a copper drum roaster" width="1200" height="800" loading="lazy"></div>
 <div class="rv">
 <div class="kicker">Our Roast</div>
@@ -262,7 +269,7 @@ header.hero,section,.marquee,footer{position:relative;z-index:1}
 </div>
 </div></section>
 
-<section id="ritual"><span class="floatbean" data-plx="-0.07" style="right:5%;top:6%;width:38px;height:52px;animation-delay:.9s"></span><span class="floatbean" data-plx="0.1" style="left:4%;bottom:8%;width:26px;height:36px;animation-delay:2.4s"></span><div class="wrap">
+<section id="ritual"><span class="floatbean" data-plx="-0.07" style="right:2%;top:3%;width:28px;height:40px;animation-delay:.9s"></span><span class="floatbean" data-plx="0.1" style="left:1.5%;bottom:4%;width:22px;height:32px;animation-delay:2.4s"></span><div class="wrap">
 <div class="split">
 <div class="rv">
 <div class="kicker">The Ritual</div>
@@ -289,7 +296,7 @@ header.hero,section,.marquee,footer{position:relative;z-index:1}
 </div>
 </div></section>
 
-<section class="cta" id="order"><div class="wrap rv">
+<section class="cta" id="order"><span class="floatbean" data-plx="0.08" style="left:6%;top:16%;width:30px;height:42px"></span><span class="floatbean" data-plx="-0.1" style="right:7%;top:24%;width:24px;height:34px;animation-delay:1.5s"></span><span class="floatbean" data-plx="0.06" style="right:14%;bottom:14%;width:20px;height:28px;animation-delay:2.6s;filter:blur(.5px)"></span><div class="wrap rv">
 <div class="kicker">Order Ahead</div>
 <h2>Your cup is<br><em>already</em> warming.</h2>
 <p class="sub" style="margin:0 auto 30px">Message us your order and roast level — we'll have it poured the moment you arrive.</p>
@@ -347,8 +354,9 @@ header.hero,section,.marquee,footer{position:relative;z-index:1}
           el.addEventListener(ev,function(){ el.style.transform=''; el.classList.remove('tilting'); });
         });
       }
-      document.querySelectorAll('.card').forEach(function(c){ addTilt(c,18,14,6); });
-      document.querySelectorAll('.visit .box,.labpanel').forEach(function(c){ addTilt(c,10,8,3); });
+      document.querySelectorAll('.card').forEach(function(c){ addTilt(c,11,9,6); });
+      document.querySelectorAll('.visit .box,.labpanel').forEach(function(c){ addTilt(c,12,9,3); });
+      document.querySelectorAll('.ph').forEach(function(c){ addTilt(c,9,7,4); });
       // Magnetic CTA button
       document.querySelectorAll('.cta .btn').forEach(function(btn){
         btn.addEventListener('pointermove',function(e){
@@ -396,11 +404,27 @@ header.hero,section,.marquee,footer{position:relative;z-index:1}
     // Scroll reveals — enhancement only, content visible without JS
     if(!reduced && 'IntersectionObserver' in window){
       document.documentElement.classList.add('js');
+      function finishRv(el){
+        el.classList.add('on');
+        setTimeout(function(){ el.classList.add('done'); el.style.transform='none'; },1050);
+      }
       var io=new IntersectionObserver(function(es){
-        es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
-      },{threshold:.12});
-      document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
-      setTimeout(function(){ document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('on'); }); },4000);
+        es.forEach(function(e){ if(e.isIntersecting){ finishRv(e.target); io.unobserve(e.target); } });
+      },{threshold:.05,rootMargin:'0px 0px -4% 0px'});
+      document.querySelectorAll('.rv').forEach(function(el){
+        io.observe(el);
+        el.addEventListener('transitionend',function(){ if(el.classList.contains('on')){ el.classList.add('done'); el.style.transform='none'; } });
+      });
+      // Sweep: anything already in/near viewport must reveal, even if observer missed it.
+      var sweep=setInterval(function(){
+        var vh=window.innerHeight||800, left=0;
+        document.querySelectorAll('.rv:not(.on)').forEach(function(el){
+          var r=el.getBoundingClientRect();
+          if(r.top<vh*.96 && r.bottom>0){ finishRv(el); io.unobserve(el); } else left++;
+        });
+        if(!left) clearInterval(sweep);
+      },700);
+      setTimeout(function(){ document.querySelectorAll('.rv').forEach(finishRv); },4000);
     }
   }catch(e){
     document.documentElement.classList.remove('js');
@@ -475,15 +499,57 @@ header.hero,section,.marquee,footer{position:relative;z-index:1}
     handle.position.set(1.18,1.05,0); handle.rotation.z=-Math.PI*.58;
     handle.castShadow=true; group.add(handle);
 
-    // Coffee surface + crema ring
-    var coffeeMat=new THREE.MeshPhysicalMaterial({color:0x6b3d1a,roughness:.42,clearcoat:.3,clearcoatRoughness:.6});
+    // Coffee surface: painted latte-art canvas texture (soft gradient + irregular crema
+    // swirls, no hard concentric rings). Repainted when roast level changes.
+    var coffeeCanvas=document.createElement('canvas'); coffeeCanvas.width=coffeeCanvas.height=512;
+    var coffeeTex=new THREE.CanvasTexture(coffeeCanvas);
+    coffeeTex.colorSpace=THREE.SRGBColorSpace; coffeeTex.anisotropy=4;
+    var coffeeMat=new THREE.MeshPhysicalMaterial({map:coffeeTex,roughness:.38,clearcoat:.35,clearcoatRoughness:.55});
     var coffee=new THREE.Mesh(new THREE.CircleGeometry(1.03,64),coffeeMat);
     coffee.rotation.x=-Math.PI/2; coffee.position.y=1.62; group.add(coffee);
-    var cremaMat=new THREE.MeshStandardMaterial({color:0xd9a45e,roughness:.5,transparent:true,opacity:.85});
-    var crema=new THREE.Mesh(new THREE.RingGeometry(.78,1.0,64),cremaMat);
-    crema.rotation.x=-Math.PI/2; crema.position.y=1.625; group.add(crema);
-    var swirl=new THREE.Mesh(new THREE.TorusGeometry(.42,.07,12,48),cremaMat);
-    swirl.rotation.x=Math.PI/2; swirl.position.y=1.63; swirl.scale.z=.35; group.add(swirl);
+    var lastPaintT=-1;
+    function paintCoffee(t){
+      if(Math.abs(t-lastPaintT)<.02) return; lastPaintT=t;
+      var c=coffeeCanvas.getContext('2d'), S=512, cx=S/2, cy=S/2;
+      var seed=1234567; function rnd(){ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; }
+      var base=roastColor(t), lite=base.clone().lerp(new THREE.Color(0xd9a45e),.55-(t*.3)),
+          dark=base.clone().multiplyScalar(.55), cream=new THREE.Color(0xf3e2c2);
+      function css(col,a){ return 'rgba('+Math.round(col.r*255)+','+Math.round(col.g*255)+','+Math.round(col.b*255)+','+a+')'; }
+      c.clearRect(0,0,S,S);
+      var g=c.createRadialGradient(cx-40,cy-50,30,cx,cy,S*.52);
+      g.addColorStop(0,css(lite,1)); g.addColorStop(.55,css(base,1)); g.addColorStop(1,css(dark,1));
+      c.fillStyle=g; c.fillRect(0,0,S,S);
+      // irregular crema marbling: many soft offset arcs, never a closed ring
+      c.lineCap='round';
+      for(var i=0;i<110;i++){
+        var ang=rnd()*Math.PI*2, rad=18+rnd()*205, span=.35+rnd()*1.5;
+        var ox=(rnd()-.5)*46, oy=(rnd()-.5)*46;
+        c.beginPath();
+        c.strokeStyle=css(rnd()>.42?cream:lite,.05+rnd()*.13*(1-t*.55));
+        c.lineWidth=3+rnd()*15;
+        c.arc(cx+ox,cy+oy,rad,ang,ang+span);
+        c.stroke();
+      }
+      // rosetta-ish leaf strokes down the middle
+      for(var j=0;j<9;j++){
+        var yy=cy-118+j*27, w=86-Math.abs(j-4)*13;
+        c.beginPath();
+        c.strokeStyle=css(cream,.34-t*.16); c.lineWidth=7-(Math.abs(j-4)*.5);
+        c.moveTo(cx-w,yy+16); c.quadraticCurveTo(cx,yy-20,cx+w,yy+16); c.stroke();
+      }
+      c.beginPath(); c.strokeStyle=css(cream,.4-t*.18); c.lineWidth=5;
+      c.moveTo(cx,cy-140); c.quadraticCurveTo(cx+8,cy,cx,cy+148); c.stroke();
+      // fine speckles + soft dark rim vignette
+      for(var k=0;k<420;k++){
+        var a2=rnd()*Math.PI*2, r2=Math.sqrt(rnd())*245;
+        c.fillStyle=css(rnd()>.5?cream:dark,.05+rnd()*.1);
+        c.beginPath(); c.arc(cx+Math.cos(a2)*r2,cy+Math.sin(a2)*r2,.8+rnd()*2.2,0,7); c.fill();
+      }
+      var v=c.createRadialGradient(cx,cy,S*.34,cx,cy,S*.52);
+      v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(20,9,2,.5)');
+      c.fillStyle=v; c.fillRect(0,0,S,S);
+      coffeeTex.needsUpdate=true;
+    }
 
     // Ground shadow catcher
     var ground=new THREE.Mesh(new THREE.PlaneGeometry(14,14),new THREE.ShadowMaterial({opacity:.32}));
@@ -609,7 +675,7 @@ header.hero,section,.marquee,footer{position:relative;z-index:1}
         targetY+=velY; velY*=.95;                       // spin inertia
         targetX=clampTilt(targetX+velX); velX*=.9;      // tilt inertia
         idleT+=dt;
-        if(idleT>2.2){ targetY+=dt*.14; targetX+=(HOME_X-targetX)*dt*.35; } // gentle idle spin, tilt eases home
+        if(idleT>8){ targetY+=dt*.1; targetX+=(HOME_X-targetX)*dt*.045; } // hold user pose ~8s; idle spin resumes, tilt drifts home very slowly (double-tap resets)
       }
       curY+=(targetY-curY)*.09; curX+=(targetX-curX)*.09;
       group.rotation.y=curY; group.rotation.x=curX;
@@ -620,8 +686,7 @@ header.hero,section,.marquee,footer{position:relative;z-index:1}
       var sc=.94+scrollT*.08; group.scale.set(sc,sc,sc);
 
       var roast=(window.__goraiRoast&&typeof window.__goraiRoast.t==='number')?window.__goraiRoast.t:.5;
-      coffeeMat.color.copy(roastColor(roast));
-      cremaMat.opacity=.9-roast*.55;
+      paintCoffee(roast);
       beanMat.color.copy(beanLight.clone().lerp(beanDark,roast));
       glowLight.intensity=3.5+roast*7;
       rim.intensity=11+roast*8;
@@ -640,7 +705,7 @@ header.hero,section,.marquee,footer{position:relative;z-index:1}
         pos[k*3+2]=sd.z*(0.35+sd.p);
       }
       steamGeo.attributes.position.needsUpdate=true;
-      swirl.rotation.z=t*.12;
+      coffee.rotation.z=t*.05;
 
       renderer.render(scene,camera);
       if(firstFrame){ firstFrame=false; card.classList.add('three-ready'); }
