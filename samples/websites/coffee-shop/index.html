@@ -258,9 +258,10 @@ h1 em,h2.big em,.cta h2 em{text-shadow:0 1px 0 #8a5426,0 2px 0 #7a4a20,0 3px 0 #
 
 /* ===== Visit: natural lamp turn-on, photorealistic frame scrub =====
    24 frames of the SAME interior (lamps off dim evening -> lamps on
-   warm). Light ORIGINATES at the bulbs (ignition flicker + bright
-   core) and travels DOWNWARD: distance-from-bulb spatial mask,
-   shelves below lamps warm first, ceiling/window last. No CSS
+   warm). Light travels DOWNWARD ONLY: narrow cone mask from each
+   bulb (21deg half-angle, heavily feathered), lit frontier descends
+   shelf by shelf, sides/window stay dim until late ambient fill.
+   Bulb ignition flicker first. No CSS
    cone/beam overlays. Scroll scrubs frames, reverse dims.
    No-JS / reduced-motion / frame failure: lit photo as photographed. */
 .visit-media{position:relative;transform:scale(1.12);will-change:transform}
