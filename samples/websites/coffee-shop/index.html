@@ -268,9 +268,13 @@ h1 em,h2.big em,.cta h2 em{text-shadow:0 1px 0 #8a5426,0 2px 0 #7a4a20,0 3px 0 #
 .visit-media img{display:block;transform:none}
 .visit-media .lampframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity}
 .visit .pourbar{bottom:auto;top:16px;left:18px;right:18px}
-.visit.lit .pourbar{opacity:1}
 .visit .pourhint{bottom:auto;top:28px}
-.visit.lit .pourhint.show{opacity:1}
+#visit.scrub{height:210vh;padding:0}
+#visit.scrub .pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:84px 0 28px}
+#visit.scrub .wrap{width:100%}
+#visit.scrub .visit .pourbar{opacity:1}
+#visit.scrub .visit .pourhint.show{opacity:1}
+@media(max-width:900px){#visit.scrub{height:190vh}#visit.scrub .pin{padding:74px 0 18px;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.visit .pourhint{display:none}}
 </style>
 </head>
@@ -362,10 +366,10 @@ h1 em,h2.big em,.cta h2 em{text-shadow:0 1px 0 #8a5426,0 2px 0 #7a4a20,0 3px 0 #
 
 
 
-<section id="visit" style="padding:0"><div class="wrap">
-<div class="visit rv" id="visitCard">
+<section id="visit" style="padding:0"><div class="pin"><div class="wrap">
+<div class="visit" id="visitCard">
 <div class="visit-media" data-plximg>
-<img id="visitImg" src="/images/samples/coffee/gorai-interior.webp" alt="Warm coffee house interior with rattan lamps, walnut tables and shelves of coffee bags" width="1400" height="933" loading="lazy">
+<img id="visitImg" data-offsrc="/images/samples/coffee/lamp/l00.webp" src="/images/samples/coffee/gorai-interior.webp" alt="Warm coffee house interior with rattan lamps, walnut tables and shelves of coffee bags" width="1400" height="933" loading="lazy">
 <img class="lampframe" id="lampA" alt="" aria-hidden="true"><img class="lampframe" id="lampB" alt="" aria-hidden="true">
 </div>
 <div class="pourhint" id="lampHint">Scroll — the lamps light up</div><div class="pourbar"><i id="lampBar"></i></div>
@@ -374,7 +378,7 @@ h1 em,h2.big em,.cta h2 em{text-shadow:0 1px 0 #8a5426,0 2px 0 #7a4a20,0 3px 0 #
 <p>College Road, Kushtia · Open daily 8am–10pm<br>Slow bar, fresh beans, and a window seat with your name on it.</p>
 </div>
 </div>
-</div></section>
+</div></div></section>
 
 <section class="cta" id="order"><span class="floatbean" data-plx="0.08" style="left:6%;top:16%;width:30px;height:42px"></span><span class="floatbean" data-plx="-0.1" style="right:7%;top:24%;width:24px;height:34px;animation-delay:1.5s"></span><span class="floatbean" data-plx="0.06" style="right:14%;bottom:14%;width:20px;height:28px;animation-delay:2.6s;filter:blur(.5px)"></span><div class="wrap rv">
 <div class="kicker">Order Ahead</div>
@@ -500,6 +504,7 @@ h1 em,h2.big em,.cta h2 em{text-shadow:0 1px 0 #8a5426,0 2px 0 #7a4a20,0 3px 0 #
           im.src=src(i);
         }
         function preload(){
+          if(base&&base.dataset&&base.dataset.offsrc) base.src=base.dataset.offsrc;
           // First 6 frames priority, the rest staggered so touch scroll
           // never competes with a burst of downloads/decodes.
           for(var i=0;i<6;i++) loadOne(i);
@@ -547,53 +552,10 @@ h1 em,h2.big em,.cta h2 em{text-shadow:0 1px 0 #8a5426,0 2px 0 #7a4a20,0 3px 0 #
         document.addEventListener('visibilitychange',function(){ if(!document.hidden) kick(); });
       }
 
-      // Visit: natural lamp turn-on via photorealistic frame scrub
-      // (same interior, lamps off -> on). Progress from card entering
-      // viewport; reverse scroll dims back. Enhancement only.
-      (function(){
-        var card=document.getElementById('visitCard'), base=document.getElementById('visitImg'),
-            A=document.getElementById('lampA'), B=document.getElementById('lampB'),
-            bar=document.getElementById('lampBar'), hint=document.getElementById('lampHint');
-        if(!card||!base||!A||!B||reduced) return;
-        var N=24, frames=[], loaded=0, ready=false, cur=-1, curB=-1,
-            shown=-1, raf=0, visible=false, lastT=0;
-        function src(i){ return '/images/samples/coffee/lamp/l'+(i<10?'0':'')+i+'.webp'; }
-        function loadOne(i){
-          var im=new Image(); im.decoding='async';
-          im.onload=function(){ var done=function(){ frames[i]=im; loaded++;
-            if(loaded>=6&&!ready){ ready=true; card.classList.add('lit'); kick(); } };
-            if(im.decode){ im.decode().then(done).catch(done); } else done(); };
-          im.src=src(i);
-        }
-        function preload(){ for(var i=0;i<6;i++) loadOne(i);
-          var next=6; (function stagger(){ if(next>=N) return;
-            loadOne(next++); loadOne(next++);
-            if('requestIdleCallback' in window) requestIdleCallback(stagger,{timeout:400});
-            else setTimeout(stagger,90); })(); }
-        if('IntersectionObserver' in window){
-          var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ preload(); io.disconnect(); } },{rootMargin:'700px 0px'});
-          io.observe(card);
-          new IntersectionObserver(function(es){ visible=es[0].isIntersecting; if(visible) kick(); },{rootMargin:'25% 0px'}).observe(card);
-        }else{ preload(); visible=true; }
-        function progress(){ var r=card.getBoundingClientRect(), vh=window.innerHeight||800;
-          return Math.max(0,Math.min(1,(vh*.92-r.top)/(vh*.72))); }
-        function render(now){ raf=0; if(!ready||document.hidden){ lastT=0; return; }
-          var target=progress(), dt=lastT?Math.min(50,now-lastT):16.7; lastT=now;
-          if(shown<0) shown=target;
-          shown+=(target-shown)*(1-Math.exp(-dt/70));
-          if(Math.abs(target-shown)<.0004){ shown=target; lastT=0; }
-          var pos=shown*(N-1), i=Math.min(N-2,Math.floor(pos)), frac=pos-i;
-          if(frames[i]&&cur!==i){ A.src=frames[i].src; cur=i; }
-          if(frames[i+1]&&curB!==i+1){ B.src=frames[i+1].src; curB=i+1; }
-          A.style.opacity=1; B.style.opacity=frac.toFixed(3); base.style.opacity=0;
-          if(bar) bar.style.transform='scaleX('+shown.toFixed(4)+')';
-          if(hint) hint.classList.toggle('show',shown<.05);
-          if(visible&&Math.abs(target-shown)>.0004) kick(); }
-        function kick(){ if(!raf) raf=requestAnimationFrame(render); }
-        window.addEventListener('scroll',function(){ if(ready&&visible) kick(); },{passive:true});
-        window.addEventListener('resize',function(){ if(ready) kick(); });
-        document.addEventListener('visibilitychange',function(){ if(!document.hidden&&visible) kick(); });
-      })();
+      // Visit: lamps ignite and light descends shelf by shelf,
+      // pinned scrub like the pour sections (progress 0 = lamps
+      // OFF as card pins, complete only after full pinned scroll).
+      makeScrub('visit','visitCard','lampA','lampB','lampBar','lampHint','visitImg',24,'lamp','l');
       makeScrub('story','pourWrap','pourA','pourB','pourBar','pourHint','pourBase',32,'pour','g');
       makeScrub('ritualScrub','milkWrap','milkA','milkB','milkBar','milkHint','milkBase',24,'milk','m');
       // Pause floating-bean CSS animation when its section is offscreen
