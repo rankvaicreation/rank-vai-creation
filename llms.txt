@@ -25,10 +25,11 @@
 
 ## Blog
 
-- [Blog](https://rank-vai-creation.vercel.app/blog/): All 108 articles — AI automation, n8n workflows, chatbots, SEO and website growth.
+- [Blog](https://rank-vai-creation.vercel.app/blog/): All 109 articles — AI automation, n8n workflows, chatbots, SEO and website growth.
 
 ## Articles
 
+- [Hire a Software Development Company: 8 Questions to Ask Before You Sign](https://rank-vai-creation.vercel.app/articles/hire-a-software-development-company-8-questions-before-you-sign/): Hire a software development company with confidence: 8 questions on scope, ownership, testing, integrations and running costs before you sign.
 - [AI Receptionist for Auto Repair Shops: Book Bays While Techs Are Under the Hood](https://rank-vai-creation.vercel.app/articles/ai-receptionist-for-auto-repair-shops-book-bays/): AI receptionist for auto repair shops: answer every call, capture vehicle details and book bays while techs work. Hire checks included.
 - [Hire an AI Chatbot Developer: 8 Checks Before One Talks to Your Customers](https://rank-vai-creation.vercel.app/articles/hire-an-ai-chatbot-developer-8-checks-before-it-talks-to-customers/): Hire an AI chatbot developer with confidence: 8 checks on grounding, handoff, testing, ownership and running costs before one talks to customers.
 - [AI Receptionist for Veterinary Clinics: Book Routine Visits, Route Emergencies to Humans](https://rank-vai-creation.vercel.app/articles/ai-receptionist-for-veterinary-clinics-book-routine-visits/): An AI receptionist for veterinary clinics books routine visits and refill requests, and routes every emergency call straight to a human.
