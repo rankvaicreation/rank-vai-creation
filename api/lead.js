@@ -14,13 +14,25 @@ function rateLimited(ip) {
   return list.length > 5;
 }
 const clean = (v, n) => String(v == null ? "" : v).slice(0, n).trim();
+// 17 Dec 2026: probe posts (name/contact "x", cloud metadata / localhost
+// URLs in summary) reached the sheet + inbox. Reject internal-address
+// payloads and placeholder leads before forwarding anywhere.
+const INTERNAL = /(169\.254\.|127\.0\.0\.1|0\.0\.0\.0|::1|localhost|metadata\.google|latest\/meta-data)/i;
+const PLACEHOLDER = /^(x+|test|testing|probe|none|n\/a|unknown|asdf+|qwerty)$/i;
+function validContact(c) {
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c)) return true;
+  const digits = c.replace(/\D/g, "");
+  return digits.length >= 7 && digits.length <= 15 && /^[+\d][\d\s\-()]*$/.test(c);
+}
 
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") return res.status(405).json({ error: "method_not_allowed" });
   const origin = req.headers.origin || "";
   const host = req.headers.host || "";
-  if (origin && host && !origin.endsWith(host)) return res.status(403).json({ error: "forbidden" });
+  let originHost = "";
+  try { originHost = new URL(origin).host; } catch (e) { /* no/invalid origin */ }
+  if (!originHost || originHost !== host) return res.status(403).json({ error: "forbidden" });
   const ip = (req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
   if (rateLimited(ip)) return res.status(429).json({ error: "busy" });
 
@@ -36,8 +48,20 @@ module.exports = async (req, res) => {
     pages: clean(body.pages, 500),
     kind: clean(body.kind, 40) || "lead",
   };
-  if (lead.kind === "lead" && (!lead.name || !lead.contact)) {
-    return res.status(400).json({ error: "missing_name_or_contact" });
+  if (!["lead", "meeting", "summary"].includes(lead.kind)) {
+    return res.status(400).json({ error: "invalid_kind" });
+  }
+  if (INTERNAL.test([lead.name, lead.contact, lead.service, lead.summary, lead.pages].join(" "))) {
+    return res.status(400).json({ error: "invalid_lead" });
+  }
+  if (lead.kind !== "summary") {
+    if (!lead.name || !lead.contact) {
+      return res.status(400).json({ error: "missing_name_or_contact" });
+    }
+    if (lead.name.replace(/[^\p{L}]/gu, "").length < 2 || PLACEHOLDER.test(lead.name) ||
+        PLACEHOLDER.test(lead.contact) || !validContact(lead.contact)) {
+      return res.status(400).json({ error: "invalid_lead" });
+    }
   }
 
   // 1) Google Sheets + Apps Script (free, same system as reviews).
