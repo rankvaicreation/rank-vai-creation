@@ -25,10 +25,11 @@
 
 ## Blog
 
-- [Blog](https://rank-vai-creation.vercel.app/blog/): All 110 articles — AI automation, n8n workflows, chatbots, SEO and website growth.
+- [Blog](https://rank-vai-creation.vercel.app/blog/): All 111 articles — AI automation, n8n workflows, chatbots, SEO and website growth.
 
 ## Articles
 
+- [Hire a Google Ads Specialist: 8 Checks Before Your Budget Starts Running](https://rank-vai-creation.vercel.app/articles/hire-a-google-ads-specialist-8-checks-before-budget-runs/): Hire a Google Ads specialist with confidence: 8 checks on account ownership, tracking, wasted spend and reporting before your budget starts running.
 - [AI Receptionist for Property Management Companies: Answer Tenant and Leasing Calls Around the Clock](https://rank-vai-creation.vercel.app/articles/ai-receptionist-for-property-management-companies/): An AI receptionist for property management companies answers tenant and leasing calls 24/7, triages maintenance emergencies and books viewings.
 - [Hire a Software Development Company: 8 Questions to Ask Before You Sign](https://rank-vai-creation.vercel.app/articles/hire-a-software-development-company-8-questions-before-you-sign/): Hire a software development company with confidence: 8 questions on scope, ownership, testing, integrations and running costs before you sign.
 - [AI Receptionist for Auto Repair Shops: Book Bays While Techs Are Under the Hood](https://rank-vai-creation.vercel.app/articles/ai-receptionist-for-auto-repair-shops-book-bays/): AI receptionist for auto repair shops: answer every call, capture vehicle details and book bays while techs work. Hire checks included.
