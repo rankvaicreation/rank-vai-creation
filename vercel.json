@@ -38,6 +38,36 @@
   ],
   "redirects": [
     {
+      "source": "/services",
+      "destination": "/#services",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/",
+      "destination": "/#services",
+      "statusCode": 308
+    },
+    {
+      "source": "/contact",
+      "destination": "/#contact",
+      "statusCode": 308
+    },
+    {
+      "source": "/contact/",
+      "destination": "/#contact",
+      "statusCode": 308
+    },
+    {
+      "source": "/order",
+      "destination": "/#contact",
+      "statusCode": 308
+    },
+    {
+      "source": "/order/",
+      "destination": "/#contact",
+      "statusCode": 308
+    },
+    {
       "source": "/articles/welcome-to-rank-vai-creation",
       "destination": "https://rank-vai-creation.vercel.app/",
       "statusCode": 301
