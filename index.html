@@ -1363,8 +1363,12 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
               </select>
             </div>
             <div class="field">
-              <label for="fBiz">Your business</label>
-              <input id="fBiz" type="text" placeholder="e.g. Online clothing store in Dhaka" autocomplete="organization" />
+              <label for="fBiz">Your name or business</label>
+              <input id="fBiz" type="text" placeholder="e.g. Rahim Uddin — online clothing store in Dhaka" autocomplete="organization" required />
+            </div>
+            <div class="field">
+              <label for="fContact">Your WhatsApp number or email</label>
+              <input id="fContact" type="text" placeholder="e.g. +8801XXXXXXXXX or you@example.com" autocomplete="email" required />
             </div>
             <div class="field">
               <label for="fMsg">The task you want to automate</label>
@@ -1372,7 +1376,7 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
             </div>
             <div class="form-actions">
               <button type="submit" class="btn btn-grad">Send via WhatsApp</button>
-              <a class="btn btn-ghost" id="emailInstead" href="mailto:sohel.mirpur27@gmail.com?subject=Project%20enquiry%20—%20Rank%20Vai%20Creation" aria-label="Email your project enquiry to Sohel Ahmed instead of using WhatsApp">Email instead</a>
+              <button type="button" class="btn btn-ghost" id="emailInstead" aria-label="Email your project enquiry to Sohel Ahmed instead of using WhatsApp">Email instead</button>
             </div>
             <p class="form-note">Your request is sent to us from this page, and WhatsApp or your email app also opens with the message ready.</p>
           </form>
@@ -2134,11 +2138,13 @@ document.getElementById("enquiryForm").addEventListener("submit", function(e){
   e.preventDefault();
   var svc = document.getElementById("fService").value;
   var biz = document.getElementById("fBiz").value.trim();
+  var contact = document.getElementById("fContact").value.trim();
   var msg = document.getElementById("fMsg").value.trim();
   var text = "Hello Rank Vai Creation, I need: " + svc + ".";
-  if (biz) text += " My business: " + biz + ".";
+  if (biz) text += " My name/business: " + biz + ".";
+  if (contact) text += " Reach me at: " + contact + ".";
   if (msg) text += " The task: " + msg;
-  sendLead(biz,"",svc,text);
+  sendLead(biz,contact,svc,text);
   window.open("https://wa.me/8801307261565?text=" + encodeURIComponent(text), "_blank", "noopener");
 });
 
@@ -2156,6 +2162,18 @@ if (auditServiceName) {
     aServiceField.style.display = "";
   }
 }
+document.getElementById("emailInstead").addEventListener("click", function(){
+  var form = document.getElementById("enquiryForm");
+  if (!form.checkValidity()){ form.reportValidity(); return; }
+  var svc = document.getElementById("fService").value;
+  var biz = document.getElementById("fBiz").value.trim();
+  var contact = document.getElementById("fContact").value.trim();
+  var msg = document.getElementById("fMsg").value.trim();
+  var text = "Hello Rank Vai Creation, I need: " + svc + ".\nMy name/business: " + biz + "\nReach me at: " + contact;
+  if (msg) text += "\nThe task: " + msg;
+  sendLead(biz,contact,svc,text);
+  window.location.href = "mailto:sohel.mirpur27@gmail.com?subject=" + encodeURIComponent("Project enquiry — Rank Vai Creation") + "&body=" + encodeURIComponent(text);
+});
 function auditFormValues(){
   return {
     name: document.getElementById("aName").value.trim(),
@@ -2185,6 +2203,7 @@ document.getElementById("auditEmailBtn").addEventListener("click", function(){
   var form = document.getElementById("auditForm");
   if (!form.checkValidity()){ form.reportValidity(); return; }
   var v = auditFormValues();
+  sendLead(v.name,v.contact,v.type,auditFormMessage(v));
   var subject = "Free service request: " + v.type;
   if (auditServiceName) subject += " — " + auditServiceName;
   window.location.href = "mailto:sohel.mirpur27@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(auditFormMessage(v));
@@ -2243,6 +2262,7 @@ function auditModalMessage(v){
 auditModalForm.addEventListener("submit", function(e){
   e.preventDefault();
   var v = auditModalValues();
+  sendLead(v.name,v.contact,v.type,auditModalMessage(v));
   var subject = "Free service request: " + v.type;
   window.location.href = "mailto:sohel.mirpur27@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(auditModalMessage(v));
 });
@@ -2250,6 +2270,7 @@ document.getElementById("auditModalWa").addEventListener("click", function(e){
   e.preventDefault();
   if (!auditModalForm.checkValidity()){ auditModalForm.reportValidity(); return; }
   var v = auditModalValues();
+  sendLead(v.name,v.contact,v.type,auditModalMessage(v));
   window.open("https://wa.me/8801307261565?text=" + encodeURIComponent(auditModalMessage(v)), "_blank", "noopener");
 });
 
