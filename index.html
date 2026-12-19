@@ -248,14 +248,15 @@ nav.main a.btn-head:hover{background:var(--grad);color:#fff;transform:translateY
 .n8n-proof .np-template a:hover{text-decoration:underline}
 .n8n-proof .np-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
 .n8n-proof .np-chips li{font-size:12.5px;font-weight:700;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
-.n8n-proof .np-badge{flex:none;display:inline-flex;align-items:center;gap:9px;font-family:"Sora","Sora Fallback",sans-serif;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(100deg,#EA4B71,#D946EF);padding:10px 18px;border-radius:999px;box-shadow:0 12px 24px -12px rgba(234,75,113,.65)}
+.n8n-proof>p{flex:1 1 100%;min-width:0}
+.n8n-proof .np-badge{flex:0 1 auto;max-width:100%;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:"Sora","Sora Fallback",sans-serif;font-weight:800;font-size:14px;line-height:1.35;text-align:center;white-space:normal;overflow-wrap:break-word;color:#fff;background:linear-gradient(100deg,#EA4B71,#D946EF);padding:10px 18px;border-radius:999px;box-shadow:0 12px 24px -12px rgba(234,75,113,.65)}
 .n8n-proof .np-body{flex:1 1 420px;min-width:0}
 .n8n-proof h3{font-size:clamp(22px,3vw,28px);line-height:1.22;font-weight:800;letter-spacing:-.01em;margin-bottom:8px}
 .n8n-proof h3 a{color:var(--ink);text-decoration:none;background:linear-gradient(transparent 62%,#f5d0fe 62%);padding:0 4px;border-radius:4px}
 .n8n-proof h3 a:hover{color:var(--violet)}
 .n8n-proof p{margin:0;color:var(--ink2);font-size:15.5px}
 .n8n-proof .np-cta{flex:none}
-@media (max-width:700px){.n8n-proof{padding:22px}.n8n-proof .np-cta{width:100%}.n8n-proof .np-cta .btn{width:100%}}
+@media (max-width:700px){.n8n-proof{padding:22px}.n8n-proof .np-badge{flex:1 1 100%;width:100%;margin-left:0!important;font-size:13px;padding:10px 14px;border-radius:18px}.n8n-proof h3{overflow-wrap:break-word}.n8n-proof .np-cta{width:100%}.n8n-proof .np-cta .btn{width:100%}}
 
 /* sample agents highlight */
 .samples-hl{padding:56px 0 8px}
