@@ -124,7 +124,7 @@
     ["#services .sec-head h2", [
       "আমাদের <span class='it acc'>সার্ভিস</span>", "हमारी <span class='it acc'>सेवाएँ</span>",
       "<span class='it acc'>خدماتنا</span>", "提供<span class='it acc'>サービス</span>"]],
-    [".n8n-proof h3", [
+    [".n8n-proof h3 a", [
       "আমাদের ওয়ার্কফ্লো শুধু চলেই না।<br>n8n-এর নিজের রিভিউতেও পাস করে।",
       "हमारे वर्कफ़्लो सिर्फ़ चलते नहीं।<br>वे n8n की अपनी समीक्षा भी पास करते हैं।",
       "سير عملنا لا يعمل فقط.<br>بل يجتاز مراجعة n8n نفسها.",
@@ -189,7 +189,7 @@
       if (tok.indexOf("<span") === 0) { var sp = document.createElement("span"); sp.className = m[1]; stack[stack.length-1].appendChild(sp); stack.push(sp); }
       else if (tok === "</span>") { if (stack.length > 1) stack.pop(); }
       else if (tok.indexOf("<br") === 0) stack[stack.length-1].appendChild(document.createElement("br"));
-      else stack[stack.length-1].appendChild(document.createTextNode(tok.replace(/&amp;/g, "&")));
+      else stack[stack.length-1].appendChild(document.createTextNode(tok.replace(/&amp;/g, "&").replace(/&rsquo;/g, "\u2019").replace(/&lsquo;/g, "\u2018").replace(/&quot;/g, '"')));
     }
   }
   function build() {
