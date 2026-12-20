@@ -132,11 +132,12 @@ function schemaTypes(blocks) {
 }
 
 // Lead notification (20 Dec 2026, Janu's direction): every successful audit
-// emails Janu the tested URL + scores via the same Sheets/Apps Script system
-// as api/lead.js, with FormSubmit fallback. Never breaks/slows the audit:
-// capped wait, failures swallowed, repeats deduped 10 min per IP+URL.
-const APPS_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycby3m7SvYNPWIY3SfpZMUAuVOBY8j50OGVbOhF2-JrS8EyEzsUITYUL1nmn94LG8YhBD2w/exec";
+// emails Janu the tested URL + scores. EMAIL ONLY — Janu corrected same
+// night: audit reports go to his email, NOT the Google Sheet (Sheet is
+// separate, for other lead forms via api/lead.js, unchanged). So this uses
+// FormSubmit email only and never calls the Sheets/Apps Script endpoint.
+// Never breaks/slows the audit: capped wait, failures swallowed, repeats
+// deduped 10 min per IP+URL.
 const notified = new Map();
 async function notifyAudit(req, ip, result) {
   try {
@@ -158,23 +159,7 @@ async function notifyAudit(req, ip, result) {
       "Referrer: " + String(req.headers.referer || req.headers.referrer || "(none)").slice(0, 300),
       "User agent: " + String(req.headers["user-agent"] || "(none)").slice(0, 300),
     ].join("\n");
-    const lead = {
-      type: "lead",
-      name: "SEO audit tool visitor",
-      contact: result.finalUrl,
-      service: "Free AI SEO Audit Tool — " + result.finalUrl + " (score " + result.overall + "/100)",
-      summary, language: "", pages: result.finalUrl, kind: "lead",
-    };
     const send = (async () => {
-      try {
-        const r = await fetch(APPS_SCRIPT_URL, {
-          method: "POST", headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify(lead), redirect: "follow",
-        });
-        const data = await r.json().catch(() => ({}));
-        if (data && data.ok && data.lead && data.emailSent) return "sheet+email";
-        if (data && data.ok && data.lead) return "sheet-noemail";
-      } catch (e) { /* fall through */ }
       try {
         const r = await fetch("https://formsubmit.co/ajax/sohel.mirpur27@gmail.com", {
           method: "POST",
@@ -186,11 +171,13 @@ async function notifyAudit(req, ip, result) {
             overall_score: result.overall + "/100", category_scores: cats,
             top_fixes: topFixes, time_dhaka: when,
             referrer: String(req.headers.referer || "(none)").slice(0, 300),
-            source: "Rank Vai Creation Free AI SEO Audit Tool",
+            user_agent: String(req.headers["user-agent"] || "(none)").slice(0, 300),
+            report: summary,
+            source: "Rank Vai Creation Free AI SEO Audit Tool (email-only lead, no Sheet)",
           }),
         });
         const data = await r.json().catch(() => ({}));
-        if (r.ok && !/activat/i.test(String(data.message || ""))) return "formsubmit";
+        if (r.ok && !/activat/i.test(String(data.message || ""))) return "email";
       } catch (e) { /* swallow */ }
       return "failed";
     })();
