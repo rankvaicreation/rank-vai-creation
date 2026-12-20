@@ -320,9 +320,10 @@
 
 ## Software & Mobile App Samples
 
-- [Sample Software & Mobile Apps](https://rank-vai-creation.vercel.app/samples/software/): Six samples including our real live website AI voice assistant, a live voice translation setup service for Zoom/Google Meet, business dashboard, inventory/POS, appointment booking and mobile app demos.
+- [Sample Software & Mobile Apps](https://rank-vai-creation.vercel.app/samples/software/): Seven samples including our real live website AI voice assistant, a free AI SEO audit tool, a live voice translation setup service for Zoom/Google Meet, business dashboard, inventory/POS, appointment booking and mobile app demos.
 - [Website AI Voice Assistant (real, live)](https://rank-vai-creation.vercel.app/samples/software/ai-voice-assistant/)
 - [Live Voice Translation for Zoom & Google Meet (setup service)](https://rank-vai-creation.vercel.app/samples/software/live-voice-translation/)
+- [Free AI SEO Audit Tool (real, live)](https://rank-vai-creation.vercel.app/samples/software/seo-audit-tool/)
 - [Sample Business Dashboard](https://rank-vai-creation.vercel.app/samples/software/business-dashboard/)
 - [Sample Inventory & POS System](https://rank-vai-creation.vercel.app/samples/software/inventory-pos/)
 - [Sample Appointment Booking App](https://rank-vai-creation.vercel.app/samples/software/appointment-booking/)
