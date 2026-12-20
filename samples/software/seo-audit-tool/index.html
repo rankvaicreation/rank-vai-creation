@@ -84,7 +84,7 @@ footer{text-align:center;color:#55565e;padding:6px 0 44px;font-size:14.5px}
 <input id="url" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" value="">
 <button id="go" type="button">Audit my site</button>
 </div>
-<p class="hint">We fetch your homepage, robots.txt, sitemap.xml and llms.txt live, right now. Nothing is stored.</p>
+<p class="hint">We fetch your homepage, robots.txt, sitemap.xml and llms.txt live, right now. We may review audited URLs to improve the tool and offer help.</p>
 <div class="err" id="err"></div>
 <div class="loading" id="loading"><div class="spin"></div>Checking your website… technical, content, schema, AI-search and performance.</div>
 <div id="results">
@@ -160,6 +160,7 @@ async function run(){
   }
 }
 btn.addEventListener('click',run);
+try{var q=new URLSearchParams(location.search).get('url');if(q){input.value=q;run();}}catch(e){}
 input.addEventListener('keydown',function(e){if(e.key==='Enter')run()});
 })();
 </script>

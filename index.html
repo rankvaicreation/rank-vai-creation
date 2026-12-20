@@ -257,6 +257,15 @@ nav.main a.btn-head:hover{background:var(--grad);color:#fff;transform:translateY
 .n8n-proof p{margin:0;color:var(--ink2);font-size:15.5px}
 .n8n-proof .np-cta{flex:none}
 @media (max-width:700px){.n8n-proof{padding:22px}.n8n-proof .np-badge{flex:1 1 100%;width:100%;margin-left:0!important;font-size:13px;padding:10px 14px;border-radius:18px}.n8n-proof h3{overflow-wrap:break-word}.n8n-proof .np-cta{width:100%}.n8n-proof .np-cta .btn{width:100%}}
+.seo-tool-band{margin:34px 0 6px;background:linear-gradient(120deg,#4C1D95,#7C3AED 55%,#DB2777);border-radius:var(--r-lg);box-shadow:var(--lift);padding:34px;color:#fff}
+.seo-tool-band .kicker{color:#FBCFE8}
+.seo-tool-band h2{color:#fff;font-size:clamp(26px,4vw,38px);line-height:1.15;margin:6px 0 10px}
+.seo-tool-band p{color:rgba(255,255,255,.92);font-size:16.5px;max-width:46em;margin:0 0 20px}
+.seo-tool-form{display:flex;gap:10px;flex-wrap:wrap}
+.seo-tool-form input{flex:1;min-width:min(280px,100%);font-size:17px;padding:15px 18px;border:0;border-radius:14px;color:#17171c;background:#fff}
+.seo-tool-form button{background:#17171c;color:#fff;border:0;font-weight:900;font-size:17px;padding:15px 28px;border-radius:14px;cursor:pointer}
+.seo-tool-note{font-size:13.5px!important;color:rgba(255,255,255,.8)!important;margin:12px 0 0!important}
+@media (max-width:700px){.seo-tool-band{padding:24px 20px}.seo-tool-form button{width:100%}}
 
 /* sample agents highlight */
 .samples-hl{padding:56px 0 8px}
@@ -740,6 +749,19 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
       </div>
       <div class="np-cta"><a class="btn btn-dark btn-sm" href="https://n8n.io/workflows/25038" target="_blank" rel="noopener">View the published template <span class="arr">→</span></a></div>
       <div class="np-cta" style="margin-top:14px"><a href="https://www.aipartnershub.com/bd/agency/rank-vai-creation" target="_blank" rel="noopener"><img src="https://www.aipartnershub.com/api/badge/rank-vai-creation" alt="Rank Vai Creation on AI Partners Hub" loading="lazy" style="max-width:100%;height:auto"></a></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="seo-tool-band" aria-label="Free AI SEO Audit Tool">
+      <span class="kicker">Free tool — no signup</span>
+      <h2>Free AI SEO Audit — test your website in seconds</h2>
+      <p>Enter your website and our audit engine scores its technical health, content, schema, AI-search readiness and performance basics — with a prioritised fix list. Built by us, free for you.</p>
+      <form class="seo-tool-form" action="/samples/software/seo-audit-tool/" method="get">
+        <input type="text" name="url" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" aria-label="Your website address" required />
+        <button type="submit">Audit my site →</button>
+      </form>
+      <p class="seo-tool-note">We may review audited URLs to improve the tool and offer help.</p>
     </div>
   </div>
 

@@ -131,6 +131,73 @@ function schemaTypes(blocks) {
   return { types: [...types].sort(), errors };
 }
 
+// Lead notification (20 Dec 2026, Janu's direction): every successful audit
+// emails Janu the tested URL + scores via the same Sheets/Apps Script system
+// as api/lead.js, with FormSubmit fallback. Never breaks/slows the audit:
+// capped wait, failures swallowed, repeats deduped 10 min per IP+URL.
+const APPS_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycby3m7SvYNPWIY3SfpZMUAuVOBY8j50OGVbOhF2-JrS8EyEzsUITYUL1nmn94LG8YhBD2w/exec";
+const notified = new Map();
+async function notifyAudit(req, ip, result) {
+  try {
+    const key = ip + "|" + result.finalUrl;
+    const now = Date.now();
+    if (now - (notified.get(key) || 0) < 10 * 60 * 1000) return "deduped";
+    notified.set(key, now);
+    const when = new Date().toLocaleString("en-GB", { timeZone: "Asia/Dhaka" }) + " (Asia/Dhaka)";
+    const cats = Object.entries(result.categoryScores).map(([k, v]) => k + " " + v).join(", ");
+    const topFixes = result.fixes.slice(0, 5).map((f, i) => (i + 1) + ". [" + f.category + "] " + f.name + " — " + f.detail).join("\n") || "None";
+    const summary = [
+      "Free AI SEO Audit Tool run",
+      "Tested URL: " + result.url,
+      "Final URL: " + result.finalUrl,
+      "Overall score: " + result.overall + "/100",
+      "Category scores: " + cats,
+      "Top fixes:\n" + topFixes,
+      "Time: " + when,
+      "Referrer: " + String(req.headers.referer || req.headers.referrer || "(none)").slice(0, 300),
+      "User agent: " + String(req.headers["user-agent"] || "(none)").slice(0, 300),
+    ].join("\n");
+    const lead = {
+      type: "lead",
+      name: "SEO audit tool visitor",
+      contact: result.finalUrl,
+      service: "Free AI SEO Audit Tool — " + result.finalUrl + " (score " + result.overall + "/100)",
+      summary, language: "", pages: result.finalUrl, kind: "lead",
+    };
+    const send = (async () => {
+      try {
+        const r = await fetch(APPS_SCRIPT_URL, {
+          method: "POST", headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(lead), redirect: "follow",
+        });
+        const data = await r.json().catch(() => ({}));
+        if (data && data.ok && data.lead && data.emailSent) return "sheet+email";
+        if (data && data.ok && data.lead) return "sheet-noemail";
+      } catch (e) { /* fall through */ }
+      try {
+        const r = await fetch("https://formsubmit.co/ajax/sohel.mirpur27@gmail.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            _subject: "SEO audit tool: " + result.finalUrl + " scored " + result.overall + "/100",
+            _template: "table",
+            tested_url: result.url, final_url: result.finalUrl,
+            overall_score: result.overall + "/100", category_scores: cats,
+            top_fixes: topFixes, time_dhaka: when,
+            referrer: String(req.headers.referer || "(none)").slice(0, 300),
+            source: "Rank Vai Creation Free AI SEO Audit Tool",
+          }),
+        });
+        const data = await r.json().catch(() => ({}));
+        if (r.ok && !/activat/i.test(String(data.message || ""))) return "formsubmit";
+      } catch (e) { /* swallow */ }
+      return "failed";
+    })();
+    return await Promise.race([send, new Promise((r) => setTimeout(() => r("timeout"), 6000))]);
+  } catch (e) { return "failed"; }
+}
+
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") return res.status(405).json({ error: "Please use the audit form on the tool page." });
@@ -347,7 +414,7 @@ module.exports = async (req, res) => {
   const fixes = checks.filter((c) => (c.status === "fail" || c.status === "warn") && c.fix)
     .sort((a, b) => (a.status === b.status ? b.weight - a.weight : a.status === "fail" ? -1 : 1));
 
-  return res.status(200).json({
+  const result = {
     url: target.href,
     finalUrl: page.finalUrl,
     checkedAt: new Date().toISOString(),
@@ -368,5 +435,7 @@ module.exports = async (req, res) => {
       words: p.words, internalLinks: internal, externalLinks: external,
       htmlKb: Math.round(kb * 10) / 10, responseSeconds: page.elapsed,
     },
-  });
+  };
+  result.notification = await notifyAudit(req, ip, result);
+  return res.status(200).json(result);
 };
