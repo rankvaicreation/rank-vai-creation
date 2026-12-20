@@ -56,6 +56,8 @@ h2.sec{font-size:clamp(21px,3.4vw,28px);margin:40px 0 8px}
 .tag{display:inline-block;font-size:12px;font-weight:900;padding:2px 9px;border-radius:999px;background:#F0EAFB;color:#4C1D95;margin-right:6px}
 .tag.fail{background:#FEE2E2;color:#991B1B}.tag.warn{background:#FEF3C7;color:#92400E}.tag.pass{background:#DCFCE7;color:#166534}
 .detail{color:#44454d;margin:4px 0}.fixline{margin:4px 0;font-weight:600}
+.pdfbtn{display:block;width:100%;background:#FDE047;color:#17171c;border:3px solid #17171c;font-weight:900;font-size:18px;padding:16px 24px;border-radius:14px;cursor:pointer;margin:22px 0 6px;box-shadow:0 6px 18px rgba(0,0,0,.20)}
+.pdfbtn:active{transform:translateY(1px)}
 .note{background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:14px 18px;font-size:14.5px;margin:20px 0}
 ul.tick{list-style:none;padding:0;margin:14px 0}ul.tick li{padding:7px 0 7px 30px;position:relative}
 ul.tick li:before{content:"✓";position:absolute;left:0;color:#16A34A;font-weight:900}
@@ -76,7 +78,8 @@ footer{text-align:center;color:#55565e;padding:6px 0 44px;font-size:14.5px}
 <div class="links"><a href="/">Home</a><a href="/samples/">All samples</a><a href="/samples/software/">Software samples</a><a href="/blog/">Blog</a></div></nav>
 <span style="display:inline-block;background:#FDE047;color:#17171c;font-size:clamp(18px,4.5vw,22px);font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:12px 24px;border-radius:999px;margin:6px 0 4px;box-shadow:0 6px 18px rgba(0,0,0,.25);border:3px solid #17171c">Free tool &bull; No sign-up</span>
 <h1>Free AI SEO Audit Tool</h1>
-<p class="lede">Enter your website and our audit engine checks it the way an SEO consultant would — technical health, content, schema, AI-search (GEO) readiness and performance basics — then gives you a score and a prioritised fix list. No signup, no card.</p>
+<p style="font-size:18px;font-weight:800;color:#4C1D95;margin:0 0 6px">Real, working software — proudly built by Rank Vai Creation.</p>
+<p class="lede">Enter your website and our audit engine checks it the way an SEO consultant would — technical health, content, schema, AI-search (GEO) readiness and performance basics — then gives you a score, a prioritised fix list and a downloadable PDF report. Free, no sign-up, no card.</p>
 
 <div class="tool">
 <label for="url">Your website address</label>
@@ -98,6 +101,8 @@ footer{text-align:center;color:#55565e;padding:6px 0 44px;font-size:14.5px}
 <h2 class="sec">Already passing</h2>
 <div id="passed"></div>
 <div class="note"><b>Honest note — what this tool does not measure:</b> <span id="unchecked"></span> Scores cover only what was actually fetched from your site just now.</div>
+<button class="pdfbtn" id="pdfBtn" type="button">⬇ Download PDF Report — free</button>
+<p class="hint" style="text-align:center">Save this report as a PDF on your phone or computer. No signup.</p>
 </div>
 </div>
 
@@ -126,6 +131,141 @@ err=document.getElementById('err'),loading=document.getElementById('loading'),
 results=document.getElementById('results');
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function showErr(m){err.textContent=m;err.style.display='block'}
+var lastData=null;
+// PDF-BEGIN
+function pdfSanitize(s){return String(s==null?'':s).replace(/[\u2013\u2014]/g,'-').replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/\u2026/g,'...').replace(/[^\x20-\x7E]/g,'').replace(/\s+/g,' ').trim()}
+function pdfEsc(s){return pdfSanitize(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')}
+function pdfWrap(text,size,width,indent){
+  var max=Math.max(10,Math.floor((width-(indent||0))/(size*0.50)));
+  var words=pdfSanitize(text).split(' '),lines=[],cur='';
+  words.forEach(function(w){
+    while(w.length>max){if(cur){lines.push(cur);cur=''}lines.push(w.slice(0,max));w=w.slice(max)}
+    if(!cur)cur=w;else if((cur+' '+w).length<=max)cur+=' '+w;else{lines.push(cur);cur=w}
+  });
+  if(cur)lines.push(cur);
+  return lines.length?lines:[''];
+}
+function buildPdfBytes(data){
+  var W=595,H=842,M=48,CW=W-M*2;
+  var items=[];
+  function add(text,size,bold,color,space,indent){items.push({t:'text',text:text,size:size||11,bold:!!bold,color:color||[0.09,0.09,0.11],space:space||0,indent:indent||0})}
+  function bar(label,score){items.push({t:'bar',label:label,score:score,space:4})}
+  var host='website';
+  try{host=new URL(data.finalUrl).hostname}catch(e){}
+  add('SEO Audit Report',24,true,[0.30,0.11,0.58],0);
+  add('Audited website: '+data.finalUrl,11,true,null,6);
+  add('Date: '+new Date(data.checkedAt||Date.now()).toLocaleString(),10,false,[0.35,0.35,0.40],2);
+  add('Overall score: '+data.overall+' / 100',20,true,[0.30,0.11,0.58],16);
+  add('Category scores',14,true,null,14);
+  var order=['Technical','Content','Schema','GEO','Performance'];
+  var labels={GEO:'GEO / AI Search',Performance:'Performance basics'};
+  order.forEach(function(c){var s=data.categoryScores?data.categoryScores[c]:null;bar(labels[c]||c,s==null?0:s)});
+  if(data.facts){add('Sitemap URLs: '+data.facts.sitemapUrls+'   Schema: '+((data.facts.schemaTypes||[]).join(', ')||'none'),10,false,[0.35,0.35,0.40],10)}
+  add('Fix these first',14,true,null,18);
+  if(data.fixes&&data.fixes.length){
+    data.fixes.forEach(function(f,i){
+      add((i+1)+'. ['+(f.status==='fail'?'Fix now':'Improve')+' - '+f.category+'] '+f.name,11.5,true,f.status==='fail'?[0.60,0.05,0.05]:[0.57,0.25,0.05],10);
+      if(f.detail)add(f.detail,10.5,false,[0.25,0.25,0.29],2,14);
+      if(f.fix)add('Fix: '+f.fix,10.5,true,null,2,14);
+    });
+  }else add('Nothing to fix from the checked items. Well done.',11,false,null,6);
+  add('Already passing',14,true,null,18);
+  (data.passed||[]).forEach(function(f){
+    add('- ['+f.category+'] '+f.name+(f.detail?' - '+f.detail:''),10.5,false,[0.10,0.35,0.15],4,6);
+  });
+  add('Honest note - what this tool does not measure',13,true,null,18);
+  add(((data.unchecked||[]).join('; '))+'. Scores cover only what was actually fetched from the site at audit time.',10.5,false,[0.35,0.30,0.10],4);
+  add('Want us to fix these for you?',14,true,[0.30,0.11,0.58],20);
+  add('Rank Vai Creation - AI automation, SEO and websites.',11,false,null,4);
+  add('WhatsApp: +880 1307-261565   https://wa.me/8801307261565',11,true,null,2);
+  add('Website: https://rank-vai-creation.vercel.app/',11,false,null,2);
+
+  // paginate into draw ops
+  var pages=[],ops=[],y=H-118;
+  function newPage(){pages.push(ops);ops=[];y=H-70}
+  function ensure(h){if(y-h<M+24)newPage()}
+  items.forEach(function(it){
+    if(it.t==='bar'){
+      ensure(30);y-=((it.space||0)+12);
+      ops.push({k:'text',x:M,y:y,text:it.label,size:11,bold:true,color:[0.09,0.09,0.11]});
+      ops.push({k:'rect',x:M+150,y:y-2,w:280,h:10,color:[0.93,0.91,0.98]});
+      ops.push({k:'rect',x:M+150,y:y-2,w:Math.max(0,Math.min(100,it.score))*2.8,h:10,color:[0.43,0.16,0.85]});
+      ops.push({k:'text',x:M+440,y:y,text:String(it.score),size:11,bold:true,color:[0.09,0.09,0.11]});
+      y-=12;return;
+    }
+    var lh=it.size*1.35;
+    pdfWrap(it.text,it.size,CW,it.indent).forEach(function(line,idx){
+      ensure(lh+ (idx===0?it.space:0));
+      if(idx===0)y-=it.space;
+      y-=lh;
+      ops.push({k:'text',x:M+it.indent,y:y,text:line,size:it.size,bold:it.bold,color:it.color});
+    });
+  });
+  pages.push(ops);
+
+  var objects=[];
+  function obj(body){objects.push(body);return objects.length}
+  // placeholders: 1 catalog,2 pages,3 font,4 fontbold, then page/content pairs
+  objects.push('');objects.push('');
+  objects.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  objects.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  var pageIds=[];
+  pages.forEach(function(pageOps,pi){
+    var s='';
+    // header band on first page, slim band after
+    if(pi===0){
+      s+='0.30 0.11 0.58 rg 0 '+(H-92)+' '+W+' 92 re f\n';
+      s+='1 1 1 rg BT /F2 20 Tf '+M+' '+(H-48)+' Td (Rank Vai Creation) Tj ET\n';
+      s+='0.85 0.80 1 rg BT /F1 11 Tf '+M+' '+(H-68)+' Td (Free AI SEO Audit Tool - rank-vai-creation.vercel.app) Tj ET\n';
+    }else{
+      s+='0.30 0.11 0.58 rg 0 '+(H-36)+' '+W+' 36 re f\n';
+      s+='1 1 1 rg BT /F2 11 Tf '+M+' '+(H-23)+' Td (Rank Vai Creation - SEO Audit Report) Tj ET\n';
+    }
+    pageOps.forEach(function(op){
+      if(op.k==='rect'){
+        s+=op.color.join(' ')+' rg '+op.x.toFixed(1)+' '+op.y.toFixed(1)+' '+op.w.toFixed(1)+' '+op.h+' re f\n';
+      }else{
+        s+=op.color.join(' ')+' rg BT /'+(op.bold?'F2':'F1')+' '+op.size+' Tf '+op.x.toFixed(1)+' '+op.y.toFixed(1)+' Td ('+pdfEsc(op.text)+') Tj ET\n';
+      }
+    });
+    s+='0.45 0.45 0.50 rg BT /F1 9 Tf '+M+' 30 Td (Rank Vai Creation - WhatsApp +880 1307-261565 - Page '+(pi+1)+' of '+pages.length+') Tj ET\n';
+    var contentId=obj('<< /Length '+s.length+' >>\nstream\n'+s+'endstream');
+    var pageId=obj('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Contents '+contentId+' 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>');
+    pageIds.push(pageId);
+  });
+  objects[0]='<< /Type /Catalog /Pages 2 0 R >>';
+  objects[1]='<< /Type /Pages /Kids ['+pageIds.map(function(id){return id+' 0 R'}).join(' ')+'] /Count '+pageIds.length+' >>';
+
+  var out='%PDF-1.4\n',offsets=[0];
+  objects.forEach(function(body,i){
+    offsets.push(out.length);
+    out+=(i+1)+' 0 obj\n'+body+'\nendobj\n';
+  });
+  var xref=out.length;
+  out+='xref\n0 '+(objects.length+1)+'\n0000000000 65535 f \n';
+  for(var i=1;i<=objects.length;i++){
+    var o=String(offsets[i]);while(o.length<10)o='0'+o;
+    out+=o+' 00000 n \n';
+  }
+  out+='trailer\n<< /Size '+(objects.length+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+  var bytes=new Uint8Array(out.length);
+  for(var j=0;j<out.length;j++)bytes[j]=out.charCodeAt(j)&0xff;
+  return bytes;
+}
+// PDF-END
+
+document.getElementById('pdfBtn').addEventListener('click',function(){
+  if(!lastData)return;
+  try{
+    var bytes=buildPdfBytes(lastData);
+    var blob=new Blob([bytes],{type:'application/pdf'});
+    var host='website';try{host=new URL(lastData.finalUrl).hostname.replace(/[^a-z0-9.-]/gi,'')}catch(e){}
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='seo-audit-'+host+'.pdf';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  }catch(e){showErr('PDF could not be created on this device. Please take a screenshot of the report instead.')}
+});
 async function run(){
   err.style.display='none';results.style.display='none';
   var url=input.value.trim();
@@ -151,6 +291,7 @@ async function run(){
       return '<div class="pass"><h3><span class="tag pass">Pass</span><span class="tag">'+esc(f.category)+'</span>'+esc(f.name)+'</h3><p class="detail">'+esc(f.detail)+'</p></div>';
     }).join('');
     document.getElementById('unchecked').textContent=data.unchecked.join('; ')+'.';
+    lastData=data;
     results.style.display='block';
     results.scrollIntoView({behavior:'smooth',block:'start'});
   }catch(e){
