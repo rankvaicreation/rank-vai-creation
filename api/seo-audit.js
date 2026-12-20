@@ -132,15 +132,12 @@ function schemaTypes(blocks) {
 }
 
 // Lead notification (20 Dec 2026, Janu's direction): every successful audit
-// emails Janu the tested URL + scores. EMAIL ONLY — Janu corrected same
-// night: audit reports go to his email, NOT the Google Sheet (Sheet is
-// separate, for other lead forms via api/lead.js, unchanged). Primary path
-// is the Apps Script {type:'audit-email'} handler, which only sends email
-// and writes no Sheet row. FormSubmit fallback removed 20 Dec 2026 night:
-// Janu clicked Activate and got their 500 server-issue page — unreliable. The old
-// {type:'lead'} path is never used here because it writes a Sheet row.
-// Never breaks/slows the audit: capped wait, failures swallowed, repeats
-// deduped 10 min per IP+URL.
+// emails Janu the tested URL + scores via the same Apps Script lead system
+// as api/lead.js ({type:'lead'} — verified emailing him 20 Dec 23:33 Dhaka;
+// a Sheet row also happens, which Janu accepted same night rather than do
+// any Apps Script deploy steps himself). No FormSubmit (their activation
+// gave Janu a 500 page). Never breaks/slows the audit: capped wait,
+// failures swallowed, repeats deduped 10 min per IP+URL.
 const APPS_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycby3m7SvYNPWIY3SfpZMUAuVOBY8j50OGVbOhF2-JrS8EyEzsUITYUL1nmn94LG8YhBD2w/exec";
 const notified = new Map();
@@ -153,21 +150,33 @@ async function notifyAudit(req, ip, result) {
     const when = new Date().toLocaleString("en-GB", { timeZone: "Asia/Dhaka" }) + " (Asia/Dhaka)";
     const cats = Object.entries(result.categoryScores).map(([k, v]) => k + " " + v).join(", ");
     const topFixes = result.fixes.slice(0, 5).map((f, i) => (i + 1) + ". [" + f.category + "] " + f.name + " — " + f.detail).join("\n") || "None";
+    const summary = [
+      "Free AI SEO Audit Tool run",
+      "Tested URL: " + result.url,
+      "Final URL: " + result.finalUrl,
+      "Overall score: " + result.overall + "/100",
+      "Category scores: " + cats,
+      "Top fixes:\n" + topFixes,
+      "Time: " + when,
+      "Referrer: " + String(req.headers.referer || req.headers.referrer || "(none)").slice(0, 300),
+      "User agent: " + String(req.headers["user-agent"] || "(none)").slice(0, 300),
+    ].join("\n");
+    const lead = {
+      type: "lead",
+      name: "SEO audit tool visitor",
+      contact: result.finalUrl,
+      service: "Free AI SEO Audit Tool — " + result.finalUrl + " (score " + result.overall + "/100)",
+      summary, language: "", pages: result.finalUrl, kind: "lead",
+    };
     const send = (async () => {
       try {
         const r = await fetch(APPS_SCRIPT_URL, {
           method: "POST", headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify({
-            type: "audit-email",
-            url: result.url, finalUrl: result.finalUrl,
-            overall: result.overall, cats, topFixes, when,
-            referrer: String(req.headers.referer || req.headers.referrer || "(none)").slice(0, 300),
-            userAgent: String(req.headers["user-agent"] || "(none)").slice(0, 300),
-          }),
-          redirect: "follow",
+          body: JSON.stringify(lead), redirect: "follow",
         });
         const data = await r.json().catch(() => ({}));
-        if (data && data.ok && data.auditEmail && data.emailSent) return "email";
+        if (data && data.ok && data.lead && data.emailSent) return "sheet+email";
+        if (data && data.ok && data.lead) return "sheet-noemail";
       } catch (e) { /* swallow — audit must not break */ }
       return "failed";
     })();
