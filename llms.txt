@@ -25,10 +25,11 @@
 
 ## Blog
 
-- [Blog](https://rank-vai-creation.vercel.app/blog/): All 114 articles — AI automation, n8n workflows, chatbots, SEO and website growth.
+- [Blog](https://rank-vai-creation.vercel.app/blog/): All 115 articles — AI automation, n8n workflows, chatbots, SEO and website growth.
 
 ## Articles
 
+- [n8n Workflow Automation Services: 7 Signs Your DIY Workflows Need a Professional Rebuild](https://rank-vai-creation.vercel.app/articles/n8n-workflow-automation-services-signs-diy-workflows-need-rebuild/): n8n workflow automation services: seven signs your DIY workflows fail silently, duplicate records or need a professional rebuild before they cost you.
 - [AI Receptionist for Hotels: Answer Booking Calls While Your Front Desk Serves Guests](https://rank-vai-creation.vercel.app/articles/ai-receptionist-for-hotels-answer-booking-calls/): An AI receptionist for hotels answers booking calls day and night, captures direct bookings and routes guest requests while your desk serves guests.
 - [SEO Services for Dentists: Get Found When Patients Search 'Dentist Near Me'](https://rank-vai-creation.vercel.app/articles/seo-services-for-dentists-get-found-when-patients-search/): SEO services for dentists: Google Business Profile, treatment pages and reviews that turn "dentist near me" searches into booked patients.
 - [AI Receptionist for Medical Clinics: Book Patients While Your Front Desk Is Busy](https://rank-vai-creation.vercel.app/articles/ai-receptionist-for-medical-clinics-book-patients/): An AI receptionist for medical clinics answers patient calls 24/7, books real appointments and escalates anything clinical to your team.
