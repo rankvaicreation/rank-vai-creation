@@ -201,6 +201,14 @@ nav.main a.btn-head:hover{background:var(--grad);color:#fff;transform:translateY
 .hero-note b{color:var(--ink)}
 .hero-fig{position:relative;max-width:980px;margin:0 auto;transform-style:preserve-3d;will-change:transform}
 .hero-fig img{border-radius:var(--r-lg) var(--r-lg) 0 0;width:100%;height:auto;border:1px solid var(--line);border-bottom:none;box-shadow:var(--lift)}
+.hero-carousel{position:relative;aspect-ratio:3/2;border-radius:var(--r-lg) var(--r-lg) 0 0;overflow:hidden;border:1px solid var(--line);border-bottom:none;box-shadow:var(--lift);background:#e9e4f5}
+.hero-carousel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;border:none;border-radius:0;box-shadow:none;opacity:0;transition:opacity .9s ease}
+.hero-carousel img.active{opacity:1}
+.hero-carousel img:nth-child(2),.hero-carousel img:nth-child(3){object-position:center 12%}
+.hero-dots{position:absolute;right:16px;top:14px;display:flex;gap:8px;z-index:4;background:rgba(20,12,40,.55);padding:7px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+.hero-dots button{width:10px;height:10px;min-height:10px;flex:none;border-radius:50%;border:none;padding:0;background:rgba(255,255,255,.55);cursor:pointer}
+.hero-dots button.active{background:#fff;transform:scale(1.25)}
+@media (prefers-reduced-motion:reduce){.hero-carousel img{transition:none}}
 .hero-fig--portrait{max-width:420px;margin-bottom:58px}
 .hero-photo{position:relative}
 .hero-fig--portrait img{border-radius:var(--r-lg);border-bottom:1px solid var(--line);width:100%;height:auto}
@@ -707,7 +715,13 @@ footer.site{border-top:1px solid var(--line);padding:42px 0 96px;background:var(
       </div>
       <p class="hero-note"><b>Book a free consultation</b> is a free WhatsApp chat with Sohel about your project. <b>Free Audit</b> is different: send us your website or shop link and we check it for free, then send you the problems we find.</p>
       <figure class="hero-fig">
-        <img src="images/hero-team-office.webp" alt="Sohel Ahmed working with his Rank Vai Creation team around a table in the office, reviewing a project on a laptop" width="1920" height="1280" fetchpriority="high" />
+        <div class="hero-carousel" id="heroCarousel" aria-label="Rank Vai Creation photos">
+          <img class="active" src="images/hero-team-office.webp" alt="Sohel Ahmed working with his Rank Vai Creation team around a table in the office, reviewing a project on a laptop" width="1920" height="1280" fetchpriority="high" />
+          <img src="assets/sohel-creator-studio.webp" alt="Sohel Ahmed, Founder of Rank Vai Creation, in the agency studio with a microphone" width="1200" height="960" loading="lazy" />
+          <img src="assets/sohel-blue-ambiance.webp" alt="Sohel Ahmed seated in his office" width="1200" height="675" loading="lazy" />
+          <img src="assets/sohel-studio-colleague.jpg" alt="Sohel Ahmed with a Rank Vai Creation team member in the studio" width="960" height="768" loading="lazy" />
+          <div class="hero-dots" role="tablist" aria-label="Choose hero photo"></div>
+        </div>
         <span class="float-chip fc1" aria-hidden="true"><span class="cdot"></span>16-node n8n workflow</span>
         <span class="float-chip fc2" aria-hidden="true"><span class="cdot"></span>Reports delivered automatically</span>
       </figure>
@@ -2609,5 +2623,33 @@ route();
 </script>
 <script src="/assets/voice-assistant.js?v=20261213u" defer></script>
 <script src="/assets/i18n.js?v=20261219a" defer></script>
+
+<script>
+(function(){
+  var box=document.getElementById("heroCarousel"); if(!box) return;
+  var slides=box.querySelectorAll("img"), dotsBox=box.querySelector(".hero-dots"), i=0, timer=null;
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  slides.forEach(function(_,n){
+    var b=document.createElement("button"); b.type="button";
+    b.setAttribute("aria-label","Show photo "+(n+1));
+    if(n===0)b.classList.add("active");
+    b.addEventListener("click",function(){show(n);restart();});
+    dotsBox.appendChild(b);
+  });
+  var dots=dotsBox.querySelectorAll("button");
+  function show(n){
+    slides[i].classList.remove("active"); dots[i].classList.remove("active");
+    i=(n+slides.length)%slides.length;
+    slides[i].classList.add("active"); dots[i].classList.add("active");
+  }
+  function restart(){ if(reduce) return; clearInterval(timer); timer=setInterval(function(){show(i+1);},3500); }
+  box.addEventListener("mouseenter",function(){clearInterval(timer);});
+  box.addEventListener("mouseleave",restart);
+  box.addEventListener("touchstart",function(){clearInterval(timer);},{passive:true});
+  box.addEventListener("touchend",restart,{passive:true});
+  document.addEventListener("visibilitychange",function(){ if(document.hidden)clearInterval(timer); else restart(); });
+  restart();
+})();
+</script>
 </body>
 </html>
