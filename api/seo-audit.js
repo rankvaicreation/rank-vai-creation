@@ -136,7 +136,8 @@ function schemaTypes(blocks) {
 // night: audit reports go to his email, NOT the Google Sheet (Sheet is
 // separate, for other lead forms via api/lead.js, unchanged). Primary path
 // is the Apps Script {type:'audit-email'} handler, which only sends email
-// and writes no Sheet row; FormSubmit email is the fallback. The old
+// and writes no Sheet row. FormSubmit fallback removed 20 Dec 2026 night:
+// Janu clicked Activate and got their 500 server-issue page — unreliable. The old
 // {type:'lead'} path is never used here because it writes a Sheet row.
 // Never breaks/slows the audit: capped wait, failures swallowed, repeats
 // deduped 10 min per IP+URL.
@@ -152,17 +153,6 @@ async function notifyAudit(req, ip, result) {
     const when = new Date().toLocaleString("en-GB", { timeZone: "Asia/Dhaka" }) + " (Asia/Dhaka)";
     const cats = Object.entries(result.categoryScores).map(([k, v]) => k + " " + v).join(", ");
     const topFixes = result.fixes.slice(0, 5).map((f, i) => (i + 1) + ". [" + f.category + "] " + f.name + " — " + f.detail).join("\n") || "None";
-    const summary = [
-      "Free AI SEO Audit Tool run",
-      "Tested URL: " + result.url,
-      "Final URL: " + result.finalUrl,
-      "Overall score: " + result.overall + "/100",
-      "Category scores: " + cats,
-      "Top fixes:\n" + topFixes,
-      "Time: " + when,
-      "Referrer: " + String(req.headers.referer || req.headers.referrer || "(none)").slice(0, 300),
-      "User agent: " + String(req.headers["user-agent"] || "(none)").slice(0, 300),
-    ].join("\n");
     const send = (async () => {
       try {
         const r = await fetch(APPS_SCRIPT_URL, {
@@ -178,26 +168,7 @@ async function notifyAudit(req, ip, result) {
         });
         const data = await r.json().catch(() => ({}));
         if (data && data.ok && data.auditEmail && data.emailSent) return "email";
-      } catch (e) { /* fall through to FormSubmit */ }
-      try {
-        const r = await fetch("https://formsubmit.co/ajax/sohel.mirpur27@gmail.com", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            _subject: "SEO audit tool: " + result.finalUrl + " scored " + result.overall + "/100",
-            _template: "table",
-            tested_url: result.url, final_url: result.finalUrl,
-            overall_score: result.overall + "/100", category_scores: cats,
-            top_fixes: topFixes, time_dhaka: when,
-            referrer: String(req.headers.referer || "(none)").slice(0, 300),
-            user_agent: String(req.headers["user-agent"] || "(none)").slice(0, 300),
-            report: summary,
-            source: "Rank Vai Creation Free AI SEO Audit Tool (email-only lead, no Sheet)",
-          }),
-        });
-        const data = await r.json().catch(() => ({}));
-        if (r.ok && !/activat/i.test(String(data.message || ""))) return "email";
-      } catch (e) { /* swallow */ }
+      } catch (e) { /* swallow — audit must not break */ }
       return "failed";
     })();
     return await Promise.race([send, new Promise((r) => setTimeout(() => r("timeout"), 6000))]);
