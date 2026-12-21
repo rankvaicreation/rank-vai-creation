@@ -7,7 +7,7 @@
   </url>
   <url>
     <loc>https://rank-vai-creation.vercel.app/blog/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -916,6 +916,12 @@
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://rank-vai-creation.vercel.app/articles/website-redesign-services-7-tests-before-you-pay-for-rebuild/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rank-vai-creation.vercel.app/articles/ai-receptionist-for-hvac-companies-sort-emergency-calls-book-the-rest/</loc>
