@@ -153,8 +153,3 @@ grant execute on function public.create_notification(text,text,uuid,text) to aut
 
 -- CSV variable-data rows on an order (owner or admin; admin pipeline reads
 -- them back for per-row artwork, so they must persist in the database).
-create or replace function public.save_csv_rows(p_order_id text, p_rows jsonb)
-returns public.orders language plpgsql security definer set search_path = public as $$
-declare o public.orders%rowtype; row_out public.orders;
-begin
-  perform require_active();

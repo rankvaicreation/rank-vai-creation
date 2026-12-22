@@ -1,3 +1,8 @@
+create or replace function public.save_csv_rows(p_order_id text, p_rows jsonb)
+returns public.orders language plpgsql security definer set search_path = public as $$
+declare o public.orders%rowtype; row_out public.orders;
+begin
+  perform require_active();
   if jsonb_typeof(p_rows) <> 'array' then raise exception 'rows must be a JSON array'; end if;
   select * into o from public.orders where id = p_order_id;
   if not found or (o.customer_id <> auth.uid() and not public.is_admin()) then
