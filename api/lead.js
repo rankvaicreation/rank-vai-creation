@@ -49,6 +49,9 @@ module.exports = async (req, res) => {
     // Visitor source (22 Dec 2026): referrer / landing / UTM / timezone
     // captured in the browser, plus Vercel's IP-geo country as a hint.
     source: clean(body.source, 600),
+    // Visitor intel (22 Dec 2026): device/browser, pre-call pages + time,
+    // repeat visitor, call duration, language spoken — all automatic.
+    intel: clean(body.intel, 1000),
     kind: clean(body.kind, 40) || "lead",
   };
   const geoCountry = clean(req.headers["x-vercel-ip-country"], 8);
@@ -60,7 +63,7 @@ module.exports = async (req, res) => {
   if (!["lead", "meeting", "summary"].includes(lead.kind)) {
     return res.status(400).json({ error: "invalid_kind" });
   }
-  if (INTERNAL.test([lead.name, lead.contact, lead.service, lead.summary, lead.pages, lead.source].join(" "))) {
+  if (INTERNAL.test([lead.name, lead.contact, lead.service, lead.summary, lead.pages, lead.source, lead.intel].join(" "))) {
     return res.status(400).json({ error: "invalid_lead" });
   }
   if (lead.kind !== "summary") {
@@ -76,6 +79,7 @@ module.exports = async (req, res) => {
   // Append source to the summary too: the Apps Script email/Sheet shows
   // the summary field for sure, even if it ignores the extra source key.
   if (lead.source) lead.summary = (lead.summary + "\nSource: " + lead.source).slice(0, 2000);
+  if (lead.intel) lead.summary = (lead.summary + "\nVisitor: " + lead.intel).slice(0, 3000);
 
   // 1) Google Sheets + Apps Script (free, same system as reviews).
   try {
@@ -107,6 +111,7 @@ module.exports = async (req, res) => {
         language: lead.language,
         pages_viewed: lead.pages,
         visitor_source: lead.source || "(unknown)",
+        visitor_intel: lead.intel || "(unknown)",
         source: "Rank Vai Creation website voice assistant",
       }),
     });

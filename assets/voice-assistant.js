@@ -48,6 +48,93 @@
     try { sessionStorage.setItem("rvc-va-source", s); } catch (e) {}
     return s;
   })();
+  /* Visitor intel (22 Dec 2026): automatic, nothing asked of the visitor —
+     device/browser, pages viewed + time on site before the call, repeat
+     visitor (localStorage), call duration and language actually spoken.
+     Sent with every lead / call-summary payload for the email + Sheet. */
+  var sessionStart = (function () {
+    try {
+      var t = +sessionStorage.getItem("rvc-va-session-start") || 0;
+      if (!t) { t = Date.now(); sessionStorage.setItem("rvc-va-session-start", String(t)); }
+      return t;
+    } catch (e) { return Date.now(); }
+  })();
+  var visitorRecord = (function () {
+    var rec = { visits: 1, firstSeen: new Date().toISOString(), lastSeen: "" };
+    try {
+      var old = JSON.parse(localStorage.getItem("rvc-va-visitor") || "null");
+      var counted = sessionStorage.getItem("rvc-va-visit-counted");
+      if (old && old.firstSeen) {
+        rec.firstSeen = old.firstSeen;
+        rec.visits = (old.visits || 1) + (counted ? 0 : 1);
+        rec.lastSeen = old.lastSeen || "";
+      }
+      if (!counted) sessionStorage.setItem("rvc-va-visit-counted", "1");
+      localStorage.setItem("rvc-va-visitor", JSON.stringify({
+        visits: rec.visits, firstSeen: rec.firstSeen, lastSeen: new Date().toISOString()
+      }));
+    } catch (e) {}
+    return rec;
+  })();
+  function recordPageView(path) {
+    try {
+      var list = JSON.parse(sessionStorage.getItem("rvc-va-pages") || "[]");
+      if (list[list.length - 1] !== path) list.push(path);
+      sessionStorage.setItem("rvc-va-pages", JSON.stringify(list.slice(-15)));
+    } catch (e) {}
+  }
+  function pagesViewed() {
+    try { return JSON.parse(sessionStorage.getItem("rvc-va-pages") || "[]"); }
+    catch (e) { return []; }
+  }
+  recordPageView(location.pathname);
+  function deviceInfo() {
+    var ua = navigator.userAgent || "";
+    var type = /iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))
+      ? "tablet" : (/Mobi|iPhone|iPod|Android.*Mobile|Windows Phone/i.test(ua) ? "mobile" : "desktop");
+    var os = /Windows/i.test(ua) ? "Windows" : /Android/i.test(ua) ? "Android"
+      : /iPhone|iPad|iPod/i.test(ua) ? "iOS" : /Mac OS X/i.test(ua) ? "macOS"
+      : /Linux/i.test(ua) ? "Linux" : "unknown OS";
+    var browser = /Edg\//i.test(ua) ? "Edge" : /OPR\/|Opera/i.test(ua) ? "Opera"
+      : /SamsungBrowser/i.test(ua) ? "Samsung Internet" : /Firefox\//i.test(ua) ? "Firefox"
+      : /CriOS|Chrome\//i.test(ua) ? "Chrome" : /Safari\//i.test(ua) ? "Safari" : "unknown browser";
+    var scr = "";
+    try { scr = " " + window.screen.width + "x" + window.screen.height; } catch (e) {}
+    return type + ", " + browser + " on " + os + (scr ? ", screen" + scr : "");
+  }
+  function fmtDur(secs) {
+    secs = Math.max(0, Math.round(secs));
+    if (secs < 60) return secs + "s";
+    var m = Math.floor(secs / 60), r = secs % 60;
+    if (m < 60) return m + "m" + (r ? " " + r + "s" : "");
+    return Math.floor(m / 60) + "h " + (m % 60) + "m";
+  }
+  var preCallPages = [], preCallSecs = 0, spokenCounts = {};
+  function noteSpoken(text) {
+    var t = String(text || "");
+    var lang = /[\u0980-\u09FF]/.test(t) ? "Bangla" : /[\u0900-\u097F]/.test(t) ? "Hindi"
+      : /[\u0600-\u06FF]/.test(t) ? "Arabic" : /[A-Za-z]{2,}/.test(t) ? "English" : "";
+    if (lang) spokenCounts[lang] = (spokenCounts[lang] || 0) + t.length;
+  }
+  function spokenLanguage() {
+    var best = "", n = 0;
+    Object.keys(spokenCounts).forEach(function (k) {
+      if (spokenCounts[k] > n) { n = spokenCounts[k]; best = k; }
+    });
+    if (best) return best + " (detected from speech)";
+    return currentLang && currentLang.name !== "auto" ? currentLang.name + " (chosen)" : "auto (not detected yet)";
+  }
+  function visitorIntel() {
+    var parts = ["Device: " + deviceInfo()];
+    parts.push(visitorRecord.visits > 1
+      ? "Repeat visitor: visit #" + visitorRecord.visits + ", first seen " + visitorRecord.firstSeen.slice(0, 10)
+      : "New visitor (first visit)");
+    parts.push("Time on site before call: " + fmtDur(preCallSecs));
+    parts.push("Pages viewed before call: " + (preCallPages.join(" > ") || location.pathname));
+    if (callStartedAt) parts.push("Call duration so far: " + fmtDur((Date.now() - callStartedAt) / 1000));
+    parts.push("Language spoken: " + spokenLanguage());
+    return parts.join(" | ").slice(0, 1000);
+  }
   var PAGES = {
     home: { url: "/", label: "Homepage" },
     samples: { url: "/samples/", label: "All Samples (5 categories)" },
@@ -259,6 +346,7 @@
         } catch (e) { /* one page script must never kill the call */ }
       });
       if (push) history.pushState({ rvcSoft: 1 }, "", url);
+      try { recordPageView(new URL(url, location.href).pathname); } catch (e) {}
       var hash = url.indexOf("#") !== -1 ? url.slice(url.indexOf("#")) : "";
       var anchorEl = hash ? document.querySelector(hash) : null;
       // Land at the TOP like manual navigation (so e.g. the 5 sample
@@ -534,6 +622,7 @@
     payload.language = currentLang && currentLang.name !== "auto" ? currentLang.name : "auto";
     payload.pages = callPages.join(", ");
     payload.source = visitorSource;
+    payload.intel = visitorIntel();
     return fetch("/api/lead", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -611,6 +700,7 @@
     payload.language = currentLang && currentLang.name !== "auto" ? currentLang.name : "auto";
     payload.pages = callPages.join(", ");
     payload.source = visitorSource;
+    payload.intel = visitorIntel();
     try {
       if (navigator.sendBeacon) {
         navigator.sendBeacon("/api/lead", new Blob([JSON.stringify(payload)], { type: "application/json" }));
@@ -691,6 +781,7 @@
     if (sc.inputTranscription && sc.inputTranscription.text) {
       if (!meLine) meLine = addLine("rvc-va-me", "You: ");
       meLine.textContent += sc.inputTranscription.text;
+      noteSpoken(sc.inputTranscription.text);
     }
     if (sc.outputTranscription && sc.outputTranscription.text) {
       if (!aiLine) aiLine = addLine("rvc-va-ai", "Assistant: ");
@@ -750,6 +841,9 @@
     callActive = true;
     setupDone = false;
     callPages = []; callTopics = []; leadSaved = false; summarySent = false; callStartedAt = Date.now();
+    preCallPages = pagesViewed();
+    preCallSecs = (callStartedAt - sessionStart) / 1000;
+    spokenCounts = {};
 
     fetch("/api/live-token", { method: "POST" })
       .then(function (r) { if (!r.ok) throw new Error("busy"); return r.json(); })
