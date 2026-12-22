@@ -46,12 +46,21 @@ module.exports = async (req, res) => {
     summary: clean(body.summary, 1500),
     language: clean(body.language, 40),
     pages: clean(body.pages, 500),
+    // Visitor source (22 Dec 2026): referrer / landing / UTM / timezone
+    // captured in the browser, plus Vercel's IP-geo country as a hint.
+    source: clean(body.source, 600),
     kind: clean(body.kind, 40) || "lead",
   };
+  const geoCountry = clean(req.headers["x-vercel-ip-country"], 8);
+  const geoCity = clean(decodeURIComponent(req.headers["x-vercel-ip-city"] || ""), 60);
+  if (geoCountry) {
+    lead.source = (lead.source ? lead.source + " | " : "") +
+      "Country (IP): " + geoCountry + (geoCity ? " (" + geoCity + ")" : "");
+  }
   if (!["lead", "meeting", "summary"].includes(lead.kind)) {
     return res.status(400).json({ error: "invalid_kind" });
   }
-  if (INTERNAL.test([lead.name, lead.contact, lead.service, lead.summary, lead.pages].join(" "))) {
+  if (INTERNAL.test([lead.name, lead.contact, lead.service, lead.summary, lead.pages, lead.source].join(" "))) {
     return res.status(400).json({ error: "invalid_lead" });
   }
   if (lead.kind !== "summary") {
@@ -63,6 +72,10 @@ module.exports = async (req, res) => {
       return res.status(400).json({ error: "invalid_lead" });
     }
   }
+
+  // Append source to the summary too: the Apps Script email/Sheet shows
+  // the summary field for sure, even if it ignores the extra source key.
+  if (lead.source) lead.summary = (lead.summary + "\nSource: " + lead.source).slice(0, 2000);
 
   // 1) Google Sheets + Apps Script (free, same system as reviews).
   try {
@@ -93,6 +106,7 @@ module.exports = async (req, res) => {
         summary: lead.summary,
         language: lead.language,
         pages_viewed: lead.pages,
+        visitor_source: lead.source || "(unknown)",
         source: "Rank Vai Creation website voice assistant",
       }),
     });

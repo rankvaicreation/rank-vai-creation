@@ -9,6 +9,45 @@
   window.__rvcVoiceAssistant = true;
 
   var WA = "https://wa.me/8801307261565";
+
+  /* Visitor source capture (22 Dec 2026): first-touch referrer, landing
+     page, UTM params, timezone + browser language, sent with every lead /
+     call-summary payload so the email + Sheet show where a caller came
+     from. Stored in sessionStorage so in-site navigation keeps the
+     original source. */
+  var visitorSource = (function () {
+    try {
+      var saved = sessionStorage.getItem("rvc-va-source");
+      if (saved) return saved;
+    } catch (e) {}
+    var parts = [];
+    var ref = document.referrer || "";
+    if (ref) {
+      try {
+        var rh = new URL(ref).hostname;
+        parts.push("Referrer: " + (rh === location.hostname ? "same site (" + ref + ")" : ref));
+      } catch (e) { parts.push("Referrer: " + ref); }
+    } else {
+      parts.push("Referrer: direct / none");
+    }
+    parts.push("Landing: " + location.pathname + location.search);
+    try {
+      var q = new URLSearchParams(location.search);
+      var utm = [];
+      ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach(function (k) {
+        if (q.get(k)) utm.push(k.replace("utm_", "") + "=" + q.get(k));
+      });
+      if (utm.length) parts.push("UTM: " + utm.join(", "));
+    } catch (e) {}
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (tz) parts.push("Timezone: " + tz);
+    } catch (e) {}
+    if (navigator.language) parts.push("Browser language: " + navigator.language);
+    var s = parts.join(" | ").slice(0, 600);
+    try { sessionStorage.setItem("rvc-va-source", s); } catch (e) {}
+    return s;
+  })();
   var PAGES = {
     home: { url: "/", label: "Homepage" },
     samples: { url: "/samples/", label: "All Samples (5 categories)" },
@@ -494,6 +533,7 @@
   function postLead(payload) {
     payload.language = currentLang && currentLang.name !== "auto" ? currentLang.name : "auto";
     payload.pages = callPages.join(", ");
+    payload.source = visitorSource;
     return fetch("/api/lead", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -570,6 +610,7 @@
     };
     payload.language = currentLang && currentLang.name !== "auto" ? currentLang.name : "auto";
     payload.pages = callPages.join(", ");
+    payload.source = visitorSource;
     try {
       if (navigator.sendBeacon) {
         navigator.sendBeacon("/api/lead", new Blob([JSON.stringify(payload)], { type: "application/json" }));
