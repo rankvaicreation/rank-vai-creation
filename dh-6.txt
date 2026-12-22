@@ -1,0 +1,36 @@
+create or replace function public.create_order(
+  p_product_id text, p_config jsonb, p_qty int,
+  p_design_state jsonb default null)
+returns public.orders language plpgsql security definer set search_path = public as $$
+declare pr public.products%rowtype; w numeric; h numeric; unit numeric;
+  disc numeric; goods numeric; subtotal numeric; vat numeric; mat_mult numeric := 1;
+  m jsonb; row_out public.orders;
+begin
+  if auth.uid() is null then raise exception 'login required'; end if;
+  select * into pr from public.products where id = p_product_id and active;
+  if not found then raise exception 'unknown product'; end if;
+  if p_qty < pr.min_qty then raise exception 'below minimum quantity'; end if;
+  w := (p_config->>'w')::numeric; h := (p_config->>'h')::numeric;
+  if w is null or h is null or w <= 0 or h <= 0 then
+    raise exception 'width and height must be positive'; end if;
+  for m in select * from jsonb_array_elements(pr.materials) loop
+    if m->>'name' = p_config->>'material' then mat_mult := (m->>'multiplier')::numeric; end if;
+  end loop;
+  unit := pr.base_price
+        * power(greatest(0.15, (w*h) / pr.ref_area), pr.area_exponent) * mat_mult
+        * case when p_config->>'orientation' = 'Portrait' then pr.portrait_factor else 1 end;
+  disc := case when p_qty >= 1000 then 0.30 when p_qty >= 500 then 0.22
+               when p_qty >= 250 then 0.15 when p_qty >= 100 then 0.10 else 0 end;
+  goods := unit * (1 - disc) * p_qty;
+  subtotal := goods + pr.setup_fee; vat := subtotal * 0.18;
+  -- id comes from order_number_seq (table default); the returned row's id
+  -- is the only id the browser may use.
+  insert into public.orders (customer_id, product_id, config, design_state, qty,
+    unit_ex_vat, subtotal_ex_vat, vat_amount, total_vat_incl, status)
+  values (auth.uid(), p_product_id, p_config, p_design_state, p_qty,
+    round(unit*(1-disc),2), round(subtotal,2), round(vat,2), round(subtotal+vat,2), 'Proof')
+  returning * into row_out;
+  return row_out;
+end $$;
+
+-- Save a proof (order_id may be null = before checkout). If attached to an
