@@ -146,6 +146,21 @@
       "source": "/meeting-translator",
       "destination": "/meeting-translator/",
       "statusCode": 308
+    },
+    {
+      "source": "/bangladesh",
+      "destination": "/bangladesh/",
+      "statusCode": 308
+    },
+    {
+      "source": "/ai-automation-agency-bangladesh",
+      "destination": "/bangladesh/",
+      "statusCode": 308
+    },
+    {
+      "source": "/ai-automation-agency-bangladesh/",
+      "destination": "/bangladesh/",
+      "statusCode": 308
     }
   ]
 }

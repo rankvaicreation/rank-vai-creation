@@ -14,6 +14,8 @@
 - [AI Automation Training](https://rank-vai-creation.vercel.app/services/ai-automation-training/): Live AI automation classes in Bangla, taught by Sohel six days a week — real workflows explained node by node, the same systems we build for clients.
 - [Digital Marketing](https://rank-vai-creation.vercel.app/services/digital-marketing/): Google and Facebook ads plus the creative work behind them — video, graphics and content writing — from one team.
 
+- [AI Automation Agency Bangladesh](https://rank-vai-creation.vercel.app/bangladesh/): Bangla AI chatbot, AI voice agent and n8n automation for Bangladeshi businesses, since 2017, with live voice demo.
+
 ## Trust & policies
 
 - [Privacy Policy](https://rank-vai-creation.vercel.app/privacy-policy/): How Rank Vai Creation collects, uses and protects your information when you contact us or work with us.
