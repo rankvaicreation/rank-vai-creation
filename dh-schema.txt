@@ -238,7 +238,7 @@ create policy "jobs admin" on public.production_jobs
 create policy "own notifications" on public.notifications
   for select using (customer_id = auth.uid() or public.is_admin());
 
--- Helpers used by the RPCs below (also re-defined in the hardening section).
+-- Helpers used by the RPCs below (defined once; hardening section reuses them).
 create or replace function public.require_active() returns void
 language plpgsql security definer set search_path = public as $$
 begin
@@ -270,6 +270,8 @@ begin
   if not found then raise exception 'unknown product'; end if;
   if p_qty < pr.min_qty then raise exception 'below minimum quantity'; end if;
   w := (p_config->>'w')::numeric; h := (p_config->>'h')::numeric;
+  if w is null or h is null or w <= 0 or h <= 0 then
+    raise exception 'width and height must be positive'; end if;
   for m in select * from jsonb_array_elements(pr.materials) loop
     if m->>'name' = p_config->>'material' then mat_mult := (m->>'multiplier')::numeric; end if;
   end loop;
@@ -303,8 +305,7 @@ begin
     select * into o from public.orders where id = p_order_id;
     if not found or (o.customer_id <> auth.uid() and not public.is_admin()) then
       raise exception 'order not found for this customer'; end if;
-    if not ((o.config->>'w')::numeric in ((p_design_state->>'w')::numeric,(p_design_state->>'h')::numeric)
-        and (o.config->>'h')::numeric in ((p_design_state->>'w')::numeric,(p_design_state->>'h')::numeric)) then
+    if not public.same_size(o.config, p_design_state) then
       raise exception 'proof size does not match ordered size'; end if;
   end if;
   select coalesce(max(version),0)+1 into v from public.proofs
@@ -423,21 +424,6 @@ drop trigger if exists orders_notify_status on public.orders;
 create trigger orders_notify_status after update of status on public.orders
   for each row execute function public.notify_order_status();
 
-
-create or replace function public.require_active() returns void
-language plpgsql security definer set search_path = public as $$
-begin
-  if not exists (select 1 from profiles where id = auth.uid() and active) then
-    raise exception 'active login required'; end if;
-end $$;
-
--- true only when both sizes are present and equal (either orientation)
-create or replace function public.same_size(a jsonb, b jsonb) returns boolean
-language sql immutable as $$
-  select coalesce(
-    least((a->>'w')::numeric,(a->>'h')::numeric) = least((b->>'w')::numeric,(b->>'h')::numeric)
-    and greatest((a->>'w')::numeric,(a->>'h')::numeric) = greatest((b->>'w')::numeric,(b->>'h')::numeric)
-    and a ?& array['w','h'] and b ?& array['w','h'], false) $$;
 
 -- validate input before any order is stored
 create or replace function public.check_order() returns trigger
