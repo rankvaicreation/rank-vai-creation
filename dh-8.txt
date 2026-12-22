@@ -1,0 +1,114 @@
+create or replace function public.save_proof(
+  p_order_id text, p_div_id text, p_design_state jsonb,
+  p_design_key text, p_preview_path text default null)
+returns public.proofs language plpgsql security definer set search_path = public as $$
+declare o public.orders%rowtype; v int; row_out public.proofs;
+begin
+  if auth.uid() is null then raise exception 'login required'; end if;
+  if p_order_id is not null then
+    select * into o from public.orders where id = p_order_id;
+    if not found or (o.customer_id <> auth.uid() and not public.is_admin()) then
+      raise exception 'order not found for this customer'; end if;
+    if not public.same_size(o.config, p_design_state) then
+      raise exception 'proof size does not match ordered size'; end if;
+  end if;
+  select coalesce(max(version),0)+1 into v from public.proofs
+   where (p_order_id is not null and order_id = p_order_id)
+      or (p_order_id is null and order_id is null and customer_id = auth.uid());
+  insert into public.proofs (order_id, customer_id, div_id, design_state,
+    design_key, preview_path, version)
+  values (p_order_id, auth.uid(), p_div_id, p_design_state, p_design_key,
+    p_preview_path, v)
+  returning * into row_out;
+  if p_order_id is not null then
+    -- Once approved, the print design is frozen: a later direct save_proof
+    -- call must NOT swap in an unapproved design (attack-tested fix).
+    update public.orders set design_state = p_design_state,
+      status = case when status in ('Order','Artwork') then 'Proof' else status end,
+      updated_at = now()
+     where id = p_order_id and status <> 'Completed' and not proof_approved;
+  end if;
+  return row_out;
+end $$;
+
+-- Approve own proof: records who/when and unlocks production server-side.
+-- The order's design_state is replaced with the APPROVED proof's design (so
+-- print uses what was approved), and a Completed order is never reopened.
+-- Production still requires paid payment: gate_production downgrades an
+-- unpaid order back to Proof.
+create or replace function public.approve_proof(p_proof_id uuid)
+returns public.proofs language plpgsql security definer set search_path = public as $$
+declare pr public.proofs%rowtype; target text; v int;
+begin
+  perform require_active();
+  select * into pr from public.proofs where id = p_proof_id;
+  if not found or (pr.customer_id <> auth.uid() and not public.is_admin()) then
+    raise exception 'proof not found for this customer'; end if;
+  if pr.order_id is null then
+    -- proof saved before checkout / before the order existed: attach it to
+    -- the customer's matching unpaid/unapproved order, if there is one.
+    select o.id into target from public.orders o
+     where o.customer_id = pr.customer_id and o.product_id = pr.div_id
+       and public.same_size(o.config, pr.design_state)
+       and o.status in ('Order','Artwork','Proof') and not o.proof_approved
+     order by o.created_at desc limit 1;
+    if target is not null then
+      select coalesce(max(version),0)+1 into v from public.proofs
+       where order_id = target;
+      update public.proofs set order_id = target, version = v
+       where id = p_proof_id returning * into pr;
+    end if;
+  end if;
+  update public.proofs set approved = true, approved_by = auth.uid(),
+    approved_at = now() where id = p_proof_id returning * into pr;
+  if pr.order_id is not null then
+    update public.orders set proof_approved = true, status = 'Production',
+      design_state = pr.design_state, updated_at = now()
+    where id = pr.order_id and status <> 'Completed';
+  end if;
+  return pr;
+end $$;
+
+-- Admin pipeline: advance/archive an order in the database (admin only).
+-- Production requires approved proof AND paid payment, enforced here and
+-- again by gate_production.
+create or replace function public.update_order_status(
+  p_order_id text, p_status text default null, p_archived boolean default null)
+returns public.orders language plpgsql security definer set search_path = public as $$
+declare o public.orders%rowtype; row_out public.orders;
+begin
+  perform require_active();
+  if not public.is_admin() then raise exception 'admin only'; end if;
+  select * into o from public.orders where id = p_order_id;
+  if not found then raise exception 'order not found'; end if;
+  if p_status is not null then
+    if p_status not in ('Quote','Order','Artwork','Proof','Production','Completed') then
+      raise exception 'unknown status'; end if;
+    if p_status = 'Production' and not o.proof_approved then
+      raise exception 'proof must be approved before Production'; end if;
+    if p_status = 'Production' and not exists
+       (select 1 from public.payments where order_id = o.id and status = 'paid') then
+      raise exception 'order must be paid before Production'; end if;
+  end if;
+  if p_archived is true and coalesce(p_status, o.status) <> 'Completed' then
+    raise exception 'only completed jobs can be archived'; end if;
+  update public.orders set
+    status = coalesce(p_status, status),
+    archived = coalesce(p_archived, archived),
+    updated_at = now()
+   where id = p_order_id returning * into row_out;
+  return row_out;
+end $$;
+
+revoke all on function public.create_order(text,jsonb,int,jsonb) from public;
+revoke all on function public.save_proof(text,text,jsonb,text,text) from public;
+revoke all on function public.approve_proof(uuid) from public;
+grant execute on function public.create_order(text,jsonb,int,jsonb) to authenticated;
+grant execute on function public.save_proof(text,text,jsonb,text,text) to authenticated;
+grant execute on function public.approve_proof(uuid) to authenticated;
+revoke all on function public.update_order_status(text,text,boolean) from public;
+grant execute on function public.update_order_status(text,text,boolean) to authenticated;
+
+-- Admin pipeline status change queues a customer email automatically
+-- (send-email Edge Function sends it; the app also calls send-email
+-- right after advancing, so no cron is required for prompt delivery).

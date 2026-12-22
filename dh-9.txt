@@ -1,0 +1,202 @@
+create or replace function public.request_changes(p_proof_id uuid, p_note text)
+returns public.proofs language plpgsql security definer set search_path = public as $$
+declare pr public.proofs%rowtype;
+begin
+  perform require_active();
+  select * into pr from public.proofs where id = p_proof_id;
+  if not found or (pr.customer_id <> auth.uid() and not public.is_admin()) then
+    raise exception 'proof not found for this customer'; end if;
+  update public.proofs set approved = false, approved_by = null, approved_at = null,
+    change_requests = change_requests || jsonb_build_object('note', p_note, 'at', now(), 'by', auth.uid())
+   where id = p_proof_id returning * into pr;
+  if pr.order_id is not null then
+    update public.orders set proof_approved = false, status = 'Proof', updated_at = now()
+     where id = pr.order_id and status in ('Order','Artwork','Proof','Production');
+  end if;
+  return pr;
+end $$;
+
+-- Save a reusable design (own rows only; order, if given, must be own + size-matched).
+create or replace function public.save_design(
+  p_product_id text, p_elements jsonb, p_order_id text default null,
+  p_artwork_path text default null)
+returns public.designs language plpgsql security definer set search_path = public as $$
+declare row_out public.designs;
+begin
+  perform require_active();
+  if p_order_id is not null and not exists (select 1 from public.orders o
+       where o.id = p_order_id and (o.customer_id = auth.uid() or public.is_admin())
+         and o.product_id = p_product_id and same_size(o.config, p_elements)) then
+    raise exception 'order not found for this customer or size mismatch'; end if;
+  insert into public.designs (customer_id, order_id, product_id, elements, artwork_path)
+  values (auth.uid(), p_order_id, p_product_id, p_elements, p_artwork_path)
+  returning * into row_out;
+  return row_out;
+end $$;
+
+-- Queue a notification for yourself (admin may notify any customer).
+-- Actual email sending is done server-side from these rows (see below).
+create or replace function public.create_notification(
+  p_subject text, p_body text, p_customer_id uuid default null, p_channel text default 'email')
+returns public.notifications language plpgsql security definer set search_path = public as $$
+declare target uuid := coalesce(p_customer_id, auth.uid()); row_out public.notifications;
+begin
+  perform require_active();
+  if target <> auth.uid() and not public.is_admin() then
+    raise exception 'can only notify yourself'; end if;
+  insert into public.notifications (customer_id, channel, subject, body)
+  values (target, p_channel, p_subject, p_body) returning * into row_out;
+  return row_out;
+end $$;
+
+-- logged-out users must not call any write function
+revoke execute on function public.create_order(text,jsonb,int,jsonb) from anon;
+revoke execute on function public.save_proof(text,text,jsonb,text,text) from anon;
+revoke execute on function public.approve_proof(uuid) from anon;
+revoke execute on function public.update_order_status(text,text,boolean) from anon;
+revoke all on function public.request_changes(uuid,text) from public;
+revoke all on function public.save_design(text,jsonb,text,text) from public;
+revoke all on function public.create_notification(text,text,uuid,text) from public;
+grant execute on function public.request_changes(uuid,text) to authenticated;
+grant execute on function public.save_design(text,jsonb,text,text) to authenticated;
+grant execute on function public.create_notification(text,text,uuid,text) to authenticated;
+
+-- CSV variable-data rows on an order (owner or admin; admin pipeline reads
+-- them back for per-row artwork, so they must persist in the database).
+create or replace function public.save_csv_rows(p_order_id text, p_rows jsonb)
+returns public.orders language plpgsql security definer set search_path = public as $$
+declare o public.orders%rowtype; row_out public.orders;
+begin
+  perform require_active();
+  if jsonb_typeof(p_rows) <> 'array' then raise exception 'rows must be a JSON array'; end if;
+  select * into o from public.orders where id = p_order_id;
+  if not found or (o.customer_id <> auth.uid() and not public.is_admin()) then
+    raise exception 'order not found for this customer'; end if;
+  update public.orders set csv_rows = p_rows, updated_at = now()
+   where id = p_order_id returning * into row_out;
+  return row_out;
+end $$;
+
+-- Admin catalogue/user management (admin only; deactivating really blocks
+-- login because require_active + profiles.active gate every write RPC).
+create or replace function public.admin_update_product(
+  p_id text, p_base numeric, p_setup numeric, p_min_qty int,
+  p_dpi int, p_bleed numeric)
+returns public.products language plpgsql security definer set search_path = public as $$
+declare row_out public.products;
+begin
+  perform require_active();
+  if not public.is_admin() then raise exception 'admin only'; end if;
+  update public.products set base_price = greatest(p_base,0),
+    setup_fee = greatest(p_setup,0), min_qty = greatest(p_min_qty,1),
+    dpi = greatest(p_dpi,72), bleed_mm = greatest(p_bleed,0)
+   where id = p_id returning * into row_out;
+  if not found then raise exception 'product not found'; end if;
+  return row_out;
+end $$;
+
+create or replace function public.admin_upsert_template(
+  p_id uuid, p_product_id text, p_name text, p_headline text,
+  p_subtext text default null, p_font text default null,
+  p_text_color text default null, p_bg_color text default null)
+returns public.templates language plpgsql security definer set search_path = public as $$
+declare row_out public.templates;
+begin
+  perform require_active();
+  if not public.is_admin() then raise exception 'admin only'; end if;
+  if p_id is null then
+    insert into public.templates (product_id,name,headline,subtext,font,text_color,bg_color,created_by)
+    values (p_product_id,p_name,p_headline,p_subtext,p_font,p_text_color,p_bg_color,auth.uid())
+    returning * into row_out;
+  else
+    update public.templates set product_id=p_product_id, name=p_name,
+      headline=p_headline, subtext=p_subtext, font=p_font,
+      text_color=p_text_color, bg_color=p_bg_color
+     where id = p_id returning * into row_out;
+    if not found then raise exception 'template not found'; end if;
+  end if;
+  return row_out;
+end $$;
+
+create or replace function public.admin_delete_template(p_id uuid)
+returns boolean language plpgsql security definer set search_path = public as $$
+begin
+  perform require_active();
+  if not public.is_admin() then raise exception 'admin only'; end if;
+  delete from public.templates where id = p_id;
+  return found;
+end $$;
+
+create or replace function public.admin_add_division(
+  p_id text, p_name text, p_base numeric, p_setup numeric,
+  p_min_qty int, p_dpi int, p_bleed numeric, p_materials jsonb)
+returns public.products language plpgsql security definer set search_path = public as $$
+declare row_out public.products;
+begin
+  perform require_active();
+  if not public.is_admin() then raise exception 'admin only'; end if;
+  if jsonb_typeof(p_materials) <> 'array' or jsonb_array_length(p_materials) = 0 then
+    raise exception 'at least one material is required'; end if;
+  insert into public.products (id,name,base_price,setup_fee,min_qty,dpi,bleed_mm,
+    area_exponent,ref_area,portrait_factor,materials)
+  values (p_id,p_name,greatest(p_base,0),greatest(p_setup,0),greatest(p_min_qty,1),
+    greatest(p_dpi,72),greatest(p_bleed,0),0.7,10000,1.03,p_materials)
+  returning * into row_out;
+  return row_out;
+end $$;
+
+create or replace function public.admin_set_user_active(p_user_id uuid, p_active boolean)
+returns public.profiles language plpgsql security definer set search_path = public as $$
+declare row_out public.profiles;
+begin
+  perform require_active();
+  if not public.is_admin() then raise exception 'admin only'; end if;
+  if p_user_id = auth.uid() then raise exception 'cannot deactivate yourself'; end if;
+  update public.profiles set active = p_active
+   where id = p_user_id and role <> 'admin' returning * into row_out;
+  if not found then raise exception 'customer profile not found'; end if;
+  return row_out;
+end $$;
+
+revoke all on function public.save_csv_rows(text,jsonb) from public;
+revoke all on function public.admin_update_product(text,numeric,numeric,int,int,numeric) from public;
+revoke all on function public.admin_upsert_template(uuid,text,text,text,text,text,text,text) from public;
+revoke all on function public.admin_delete_template(uuid) from public;
+revoke all on function public.admin_add_division(text,text,numeric,numeric,int,int,numeric,jsonb) from public;
+revoke all on function public.admin_set_user_active(uuid,boolean) from public;
+grant execute on function public.save_csv_rows(text,jsonb) to authenticated;
+grant execute on function public.admin_update_product(text,numeric,numeric,int,int,numeric) to authenticated;
+grant execute on function public.admin_upsert_template(uuid,text,text,text,text,text,text,text) to authenticated;
+grant execute on function public.admin_delete_template(uuid) to authenticated;
+grant execute on function public.admin_add_division(text,text,numeric,numeric,int,int,numeric,jsonb) to authenticated;
+grant execute on function public.admin_set_user_active(uuid,boolean) to authenticated;
+revoke execute on function public.save_csv_rows(text,jsonb) from anon;
+revoke execute on function public.admin_update_product(text,numeric,numeric,int,int,numeric) from anon;
+revoke execute on function public.admin_upsert_template(uuid,text,text,text,text,text,text,text) from anon;
+revoke execute on function public.admin_delete_template(uuid) from anon;
+revoke execute on function public.admin_add_division(text,text,numeric,numeric,int,int,numeric,jsonb) from anon;
+revoke execute on function public.admin_set_user_active(uuid,boolean) from anon;
+
+insert into storage.buckets (id, name, public) values
+  ('artwork','artwork',false), ('proofs','proofs',false),
+  ('print-files','print-files',false)
+on conflict (id) do nothing;
+
+create policy "artwork own folder" on storage.objects
+  for all to authenticated
+  using (bucket_id = 'artwork'
+         and (storage.foldername(name))[1] = auth.uid()::text)
+  with check (bucket_id = 'artwork'
+         and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "proofs read own folder" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'proofs'
+         and ((storage.foldername(name))[1] = auth.uid()::text or public.is_admin()));
+create policy "proofs write own folder" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'proofs'
+         and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "print-files admin only" on storage.objects
+  for all to authenticated
+  using (bucket_id = 'print-files' and public.is_admin())
+  with check (bucket_id = 'print-files' and public.is_admin());
