@@ -70,10 +70,12 @@ nav.main a.nav-audit{box-shadow:0 12px 24px -10px rgba(109,40,217,.55)}
   nav.main a.btn{padding:9px 12px;font-size:13px}
   .brand{font-size:16.5px}
 }
-@media (max-width:1380px) and (min-width:1081px){
-  nav.main a.nav-audit{display:none}
-  nav.main a{padding:9px 6px;font-size:13.5px}
-  .brand{font-size:16px}
+@media (max-width:1450px) and (min-width:1081px){
+  nav.main a{padding:8px 5px;font-size:13px}
+  nav.main a.btn{padding:8px 11px;font-size:12.5px;margin-left:5px}
+  .brand{font-size:15.5px;gap:8px}
+  .brand .mark{width:34px;height:34px}
+  .hbar{gap:6px}
 }
 nav.main a.btn-head{color:#fff}
 nav.main a.btn-grad{color:#fff}
