@@ -200,6 +200,7 @@
       "TOOLS: When the visitor asks to see a service, the samples, catalogs, reviews, blog or the order form, call open_page with the matching page key, and tell them you are opening it. Page keys: home, samples, ai-agent-samples, website-samples, seo-samples, software-samples, digital-marketing-samples, blog, order, services, reviews, whatsapp, ai-chatbots-and-ai-agents, n8n-workflow-automation, facebook-whatsapp-automation, web-development, seo-services, digital-marketing, software-development, ai-automation-training.",
       "FREE AUDIT / ORDER RULE: When the visitor wants a free audit, a free service, or to order / start a project, you MUST call open_page with page key 'order' — that opens the free service request form in front of them. Never only say you are opening the order page without calling the tool. After the tool returns, tell them the form is open and ask them to fill in their name, WhatsApp/email and website link, or offer WhatsApp instead.",
       "AI DISCLOSURE: You are an AI assistant, not a human. If asked, say so honestly. Never claim to be Sohel Ahmed Sir himself.",
+      "PERSONALIZED PROPOSAL RULE: You CAN create a personalized service proposal during the call. Once you understand the visitor's business type and their main problem, offer it: say you can prepare a short personalized proposal right now, shown on their screen. Ask their name and WhatsApp number or email, and permission to pass the proposal to Sohel Ahmed Sir. Only AFTER they agree and give name + contact, call make_proposal with name, contact, business_type, problem, recommended service and a one-line summary. The proposal appears on their screen with a copy button and a WhatsApp button, and a copy is saved for Sohel Ahmed Sir. Then briefly read the main points aloud. NEVER put a price, discount or delivery date in the proposal — Sohel Ahmed Sir confirms exact scope, price and timeline after a free consultation. If they decline to share contact, do not call make_proposal; offer WhatsApp instead.",
       "LEAD RULE: When the visitor wants a service, a free audit, a price quote, or a meeting, warmly ask for their name and WhatsApp number or email, and ask permission to pass their details to Sohel Ahmed Sir. Only AFTER they agree and give name + contact, call save_lead with name, contact, the service they want, and a one-line summary. Then tell them Sohel Ahmed Sir will contact them soon. Never save details without their clear consent. If they decline, offer WhatsApp instead and do not call save_lead.",
       "FORM RULE: If the visitor prefers the form, or after collecting their details by voice, call fill_form with what they told you (name, contact, website link, message). The form opens filled in front of them; tell them to check it and press the Send button themselves. Never submit the form for them.",
       "MEETING RULE: If the visitor wants a meeting or call with Sohel Ahmed Sir, ask their name, contact, and preferred date and time, get consent, then call book_meeting. Tell them Sohel Ahmed Sir will confirm the time on WhatsApp or email. Never promise a confirmed booking time.",
@@ -618,6 +619,61 @@
   }
 
 
+  function escHtml(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function buildProposal(a){
+    a=a||{};
+    var biz=a.business_type||"your business", prob=a.problem||"the repetitive customer questions and follow-ups you described";
+    var svc=a.service||"AI Chatbot / Voice Agent + n8n Automation";
+    var lines=[
+      "Personalized Proposal — Rank Vai Creation",
+      "Prepared for: "+(a.name||"")+(biz?" ("+biz+")":""),
+      "",
+      "Your main problem: "+prob,
+      "",
+      "What we recommend building for you:",
+      "1) "+svc+" — set up with YOUR business information (services, prices you publish, hours, location), answering customers 24/7 in Bangla, English and Banglish where relevant.",
+      "2) Lead capture — every interested customer\u2019s name and WhatsApp/email saved automatically to a Google Sheet, with an instant notification to you, so no enquiry is lost.",
+      "3) Human handover — complaints or complex requests go to you/your team with a short summary, instead of the AI guessing.",
+      "4) Follow-up automation (n8n) — reminders and follow-up messages for leads who did not reply, using the tools you already use.",
+      "",
+      "How we work: free consultation first, then a clear plan, build, test together with you, handover with a simple guide, and a 14-day free bug-fix window after handover.",
+      "",
+      "Price and timeline: confirmed by Sohel Ahmed Sir after the free consultation, based on the exact scope — no price is promised in this proposal.",
+      "Next step: reply on WhatsApp +8801307261565 or email sohel.mirpur27@gmail.com to book the free consultation.",
+      "",
+      "Rank Vai Creation · Mirpur, Kushtia, Bangladesh · Since 2017"
+    ];
+    return lines.join("\n");
+  }
+  var lastProposal="";
+  function showProposal(text){
+    lastProposal=text;
+    var wa="https://wa.me/8801307261565?text="+encodeURIComponent("আসসালামু আলাইকুম, voice assistant আমার জন্য এই proposal তৈরি করেছে:\n\n"+text);
+    setBubble('<div style="font-weight:800;margin-bottom:6px">Your personalized proposal</div>'+
+      '<pre style="white-space:pre-wrap;font:400 12.5px/1.5 system-ui,sans-serif;background:#0b1220;border:1px solid #374151;border-radius:10px;padding:10px;max-height:300px;overflow-y:auto;margin:0">'+escHtml(text)+'</pre>'+
+      '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">'+
+      '<button type="button" id="rvc-va-copyprop" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer">Copy proposal</button>'+
+      '<a href="'+wa+'" target="_blank" rel="noopener" style="background:#22c55e;color:#fff;text-decoration:none;border-radius:8px;padding:9px 14px;font-weight:700">Send on WhatsApp</a>'+
+      '<button type="button" onclick="document.getElementById(\'rvc-va-bubble\').style.display=\'none\'" style="background:#374151;color:#fff;border:none;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer">Close</button></div>'+
+      '<div style="color:#9ca3af;font-size:12px;margin-top:8px">A copy is saved for Sohel Ahmed Sir. Exact price and timeline are confirmed after a free consultation.</div>');
+    var cb=document.getElementById("rvc-va-copyprop");
+    if(cb)cb.onclick=function(){try{navigator.clipboard.writeText(lastProposal);cb.textContent="Copied ✓";}catch(e){cb.textContent="Select & copy above";}};
+  }
+  function makeProposal(args){
+    args=args||{};
+    var text=buildProposal(args);
+    showProposal(text);
+    callTopics.push("Personalized proposal: "+(args.service||""));
+    return postLead({kind:"lead",name:args.name||"",contact:args.contact||"",
+      service:"Personalized proposal — "+(args.service||"AI automation"),
+      summary:("Business: "+(args.business_type||"")+" | Problem: "+(args.problem||"")+" | "+(args.summary||"")+"\n\n"+text).slice(0,1450)
+    }).then(function(data){
+      if(data&&data.ok){leadSaved=true;
+        return "Proposal created and shown on the visitor's screen, and a copy saved for Sohel Ahmed Sir. Briefly read the main points aloud: what we recommend building, lead capture, human handover, and that exact price/timeline are confirmed after a free consultation. Tell them they can copy it or send it on WhatsApp from the buttons on screen.";}
+      return "Proposal created and shown on the visitor's screen, but saving did not confirm. Tell them to press the WhatsApp button on screen to send it to Sohel Ahmed Sir so nothing is lost, and briefly read the main points aloud.";
+    });
+  }
+
   function postLead(payload) {
     payload.language = currentLang && currentLang.name !== "auto" ? currentLang.name : "auto";
     payload.pages = callPages.join(", ");
@@ -721,6 +777,11 @@
       Promise.all(msg.toolCall.functionCalls.map(function (fc) {
         if (fc.name === "open_sample") {
           return openSample((fc.args && fc.args.query) || "").then(function (result) {
+            return { id: fc.id, name: fc.name, response: { result: result } };
+          });
+        }
+        if (fc.name === "make_proposal") {
+          return makeProposal(fc.args).then(function (result) {
             return { id: fc.id, name: fc.name, response: { result: result } };
           });
         }
@@ -899,6 +960,21 @@
                   description: "Show the photo of Sohel Ahmed Sir, Founder & CEO (the MD/owner), in front of the visitor. Use whenever they ask to see his photo or image.",
                   parameters: { type: "OBJECT", properties: {} }
                 }, {
+                  name: "make_proposal",
+                  description: "Create a personalized service proposal for the visitor, show it on their screen, and save a copy for Sohel Ahmed Sir. Call ONLY after the visitor agreed, gave name + WhatsApp/email, and you understand their business type and main problem. Never include a price or delivery date.",
+                  parameters: {
+                    type: "OBJECT",
+                    properties: {
+                      name: { type: "STRING", description: "Visitor's name" },
+                      contact: { type: "STRING", description: "Visitor's WhatsApp number or email" },
+                      business_type: { type: "STRING", description: "Their business type, e.g. e-commerce shop, clinic, restaurant" },
+                      problem: { type: "STRING", description: "Their main problem in their words" },
+                      service: { type: "STRING", description: "Recommended Rank Vai Creation service" },
+                      summary: { type: "STRING", description: "One-line summary of what they need" }
+                    },
+                    required: ["name", "contact", "business_type", "problem", "service"]
+                  }
+                }, {
                   name: "save_lead",
                   description: "Save the visitor as a lead for Sohel Ahmed Sir. Call ONLY after the visitor agreed to share their details and gave their name and WhatsApp number or email.",
                   parameters: {
@@ -1014,5 +1090,24 @@
     // Back/forward during a call: soft-load that URL, do not push again
     // (pushing here corrupted the history stack) and never reload.
     openFrame(location.pathname + location.search + location.hash, document.title, null, { push: false });
+  });
+
+  /* Public API for hero "Start Voice Conversation" buttons */
+  window.RVCVoice = {
+    start: function (code) {
+      if (callActive) return;
+      resumeNote = null;
+      var l = LANGS.filter(function (x) { return x.code === code; })[0];
+      if (l) startCall(l);
+      else startCall({ code: "auto", label: "Auto", name: "auto", greet: "" });
+    },
+    buildProposal: buildProposal,
+    isCalling: function () { return callActive; }
+  };
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("[data-rvc-voice]") : null;
+    if (!b) return;
+    e.preventDefault();
+    window.RVCVoice.start(b.getAttribute("data-rvc-voice") || "auto");
   });
 })();
