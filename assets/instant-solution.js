@@ -20,7 +20,7 @@
   var SOLUTIONS = [
     {
       key: "appointment",
-      match: /appointment|serial|booking|schedule|patient|doctor|chamber|সিরিয়াল|অ্যাপয়েন্টমেন্ট|বুকিং|রোগী|ডাক্তার|চেম্বার|ভর্তি|admission/i,
+      strong: /appointment|serial|booking|schedule|patient|doctor|chamber|সিরিয়াল|অ্যাপয়েন্টমেন্ট|বুকিং|রোগী|ডাক্তার|চেম্বার|ভর্তি|admission|এপয়েন্টমেন্ট|এপয়নমেন্ট|apointment|appointmant|সিরিয়াল নেওয়া/i,
       service: "AI Receptionist ও Appointment Booking Automation",
       steps: [
         "Customer WhatsApp, Messenger, website বা phone-এ যোগাযোগ করলেই AI বাংলায় উত্তর দিয়ে নাম, সমস্যা আর পছন্দের সময় জেনে নেবে।",
@@ -32,7 +32,9 @@
     },
     {
       key: "order",
-      match: /order|delivery|cod|cash on|অর্ডার|ডেলিভারি|পণ্য|product|price জানতে|দাম জানতে|stock/i,
+      strong: /order|অর্ডার|delivery|ডেলিভারি|cash on|\bcod\b|অর্ডারিং|oder|ordar|ডেলিভারী|delivary/i,
+      medium: /product|পণ্য|price|দাম/i,
+      weak: /stock|স্টক/i,
       service: "WhatsApp ও Messenger Order Automation (AI Chatbot + n8n)",
       steps: [
         "Customer message দিলেই AI বাংলায় পণ্যের তথ্য, দাম আর delivery-র নিয়ম জানিয়ে order নিতে শুরু করবে — রাত হলেও।",
@@ -44,7 +46,9 @@
     },
     {
       key: "call",
-      match: /\bcall\b|phone|কল|ফোন|রিসিভ|receive/i,
+      strong: /\bcall\b|(?:^|\s)কল(?:\s|$|[,।])|phone call|voice agent|ভয়েস এজেন্ট|receptionist|রিসিভ|kol|phon|ফোন কল|কল ধরা|call ধরা/i,
+      medium: /phone|ফোন/i,
+      
       service: "Bangla AI Voice Agent / AI Receptionist",
       steps: [
         "Customer ফোন করলে বা website-এর voice button চাপলে AI বাংলায় কথা বলে তার দরকারটা শুনবে।",
@@ -56,7 +60,8 @@
     },
     {
       key: "lead",
-      match: /lead|follow.?up|লিড|ফলো|হারিয়ে|inquiry|enquiry|আগ্রহী/i,
+      strong: /lead(?! generation)|(?:^|\s)লিড(?:\s|$|[,।])|follow.?up|ফলো|inquiry|enquiry|ফলোআপ|folow up|followup|লিডস|leads/i,
+      weak: /আগ্রহী|হারিয়ে/i,
       service: "Lead Capture ও Follow-up Automation (n8n + CRM/Sheet)",
       steps: [
         "Website, Facebook Page আর WhatsApp থেকে আসা প্রতিটা inquiry এক জায়গায় (Google Sheet/CRM) auto জমা হবে।",
@@ -68,7 +73,7 @@
     },
     {
       key: "review",
-      match: /review|rating|feedback|রিভিউ|মতামত/i,
+      strong: /review|rating|feedback|রিভিউ|মতামত|রিভিও|riviu|revu|রেটিং/i,
       service: "Review ও Customer Feedback Automation",
       steps: [
         "কাজ শেষ বা delivery-র পর customer-কে auto message-এ মতামত জানাতে বলা হবে।",
@@ -80,7 +85,9 @@
     },
     {
       key: "content",
-      match: /content|post|video|কনটেন্ট|পোস্ট|ভিডিও|লেখা/i,
+      strong: /content|কনটেন্ট|article|আর্টিকেল|blog|ব্লগ|লেখা|post লিখ|পোস্ট লিখ|social media|কন্টেন্ট|kontent|contant|ক্যাপশন|caption|পোস্ট করা/i,
+      medium: /page|পেজ|facebook page|ফেসবুক পেজ/i,
+      weak: /post|পোস্ট|video|ভিডিও/i,
       service: "AI Content Writing ও Social Media Automation",
       steps: [
         "আপনার ব্যবসার বিষয় অনুযায়ী post-এর idea আর খসড়া লেখা AI দিয়ে তৈরি হবে, আপনি দেখে ঠিক করে দেবেন।",
@@ -92,7 +99,9 @@
     },
     {
       key: "seo",
-      match: /seo|google|rank|search|ওয়েবসাইটে|visitor|ভিজিটর/i,
+      strong: /seo|rank|র‍্যাংক|র‍্যাঙ্ক|search result|organic|google.{0,20}(rank|search|first page)|এসইও|এস ই ও|র্যাংক|র্যাংকিং|ranking|র‍্যাংকিং/i,
+      medium: /google|search|গুগল/i,
+      weak: /visitor|ভিজিটর/i,
       service: "AI SEO Automation ও Website উন্নতি",
       steps: [
         "আগে আপনার website-এর free AI SEO audit করে কোথায় সমস্যা আছে তা পরিষ্কার করে দেখানো হবে।",
@@ -105,7 +114,9 @@
 
     {
       key: "website",
-      match: /website|ওয়েবসাইট|সাইট|web ?site|landing page|online store|e-?commerce site|slow|ধীর|ভাঙা|broken|নতুন সাইট|site nai|website nai|ওয়েবসাইট নেই|সাইট নেই/i,
+      strong: /website|ওয়েবসাইট|web ?site|landing page|online store|site nai|website nai|সাইট নেই|ওয়েবসাইট নেই|নতুন সাইট|ওয়েব সাইট|websait|webseit|ওয়েবসাইড|ওয়েব পেজ|webpage/i,
+      medium: /সাইট|\bsite\b/i,
+      weak: /slow|ধীর|broken|ভাঙা/i,
       service: "Web Development (WordPress / Custom Website)",
       link: "/services/web-development/", linkLabel: "Web Development service দেখুন",
       steps: [
@@ -118,7 +129,9 @@
     },
     {
       key: "ads",
-      match: /\bads?\b|advertis|বিজ্ঞাপন|boost|বুস্ট|campaign|sales kom|বিক্রি কম|বিক্রি বাড়|customer ashe na|customer আসে না|ক্রেতা আসে না|marketing/i,
+      strong: /ক্যাম্পেইন|ক্যাম্পেন|campaign|campeign|campain|campaing|campein|facebook ads?|meta ads?|google ads?|\bads?\b|advertis|বিজ্ঞাপন|boost|বুস্ট|promotion|প্রমোশন|ad account|pixel|targeting|টার্গেটিং|ad result|ads? থেকে|page growth|follower|ফলোয়ার|\breach\b|রিচ|customer আসে না|customer ashe na|ক্রেতা আসে না|sales? (kom|kome|nai|আসে না|কম)|বিক্রি (কম|আসে না|বাড়|বাড়)|roas|\bctr\b|marketing|মার্কেটিং|বুস্টিং|bust|boosting|ক্যাম্পেইন করা|ad chalano|বিজ্ঞাপন দেওয়া|ফেসবুক অ্যাড|facebook boost/i,
+      medium: /sale|sales|বিক্রি|(?:^|\s)সেল(?:\s|$|[,।])/i,
+      weak: /customer|ক্রেতা|facebook|ফেসবুক/i,
       service: "Digital Marketing (Facebook/Google Ads + Creative)",
       link: "/services/digital-marketing/", linkLabel: "Digital Marketing service দেখুন",
       steps: [
@@ -131,7 +144,8 @@
     },
     {
       key: "video-design",
-      match: /video edit|ভিডিও|reel|রিল|graphics|design|ডিজাইন|logo|লোগো|banner|ব্যানার|thumbnail|youtube/i,
+      strong: /video edit|ভিডিও|video|reel|রিল|graphics|design|ডিজাইন|logo|লোগো|banner|ব্যানার|thumbnail|youtube|ইউটিউব|ভিডিও এডিটিং|vidio|vdo|desing|গ্রাফিক্স|গ্রাফিক ডিজাইন|লোগো ডিজাইন/i,
+      weak: /ছবি|photo/i,
       service: "Video Editing ও Graphics Design (Digital Marketing)",
       link: "/services/digital-marketing/", linkLabel: "Digital Marketing service দেখুন",
       steps: [
@@ -144,7 +158,8 @@
     },
     {
       key: "email-inbox",
-      match: /e-?mail|inbox|ইমেইল|gmail|মেইল/i,
+      strong: /e-?mail|ইমেইল|gmail|মেইল|ইমেল|imel|e mail|মেইল চেক/i,
+      weak: /inbox/i,
       service: "Email ও Inbox Triage Automation (n8n)",
       link: "/services/n8n-workflow-automation/", linkLabel: "n8n Workflow Automation দেখুন",
       steps: [
@@ -157,7 +172,9 @@
     },
     {
       key: "workflow",
-      match: /excel|sheet|data entry|report|invoice|হিসাব|রিপোর্ট|manual|হাতে|বারবার|repeat|copy|কপি|document|ডকুমেন্ট/i,
+      strong: /excel|sheet|data entry|report|invoice|হিসাব|রিপোর্ট|manual|document|ডকুমেন্ট|n8n|workflow|এক্সেল|ইনভয়েস|invoic|অটোমেট|automate|ওয়ার্কফ্লো/i,
+      medium: /automation|অটোমেশন/i,
+      weak: /হাতে|বারবার|repeat|copy|কপি/i,
       service: "n8n Workflow Automation",
       link: "/services/n8n-workflow-automation/", linkLabel: "n8n Workflow Automation দেখুন",
       steps: [
@@ -170,7 +187,9 @@
     },
     {
       key: "software",
-      match: /software|সফটওয়্যার|\bapp\b|অ্যাপ|system|সিস্টেম|dashboard|inventory|stock manage|pos|billing/i,
+      strong: /software|সফটওয়্যার|\bapp\b|(?:^|\s)অ্যাপ(?:\s|$|[,।])|dashboard|inventory|\bpos\b|billing|stock manage|সফটওয়ার|softwer|softwere|ড্যাশবোর্ড|ইনভেন্টরি|বিলিং|অ্যাপ বানানো|app banano/i,
+      medium: /system|সিস্টেম/i,
+      
       service: "Custom Software Development",
       link: "/services/software-development/", linkLabel: "Software Development service দেখুন",
       steps: [
@@ -183,7 +202,8 @@
     },
     {
       key: "training",
-      match: /training|শিখতে|শেখা|course|কোর্স|staff|টিমকে শেখ|নিজে শিখ/i,
+      strong: /training|শিখতে|শেখা|course|কোর্স|টিমকে শেখ|নিজে শিখ|ট্রেনিং|trenig|trainig|কোর্স করা|শেখানো/i,
+      weak: /staff/i,
       service: "AI Automation Training (বাংলায় live class)",
       link: "/services/ai-automation-training/", linkLabel: "AI Automation Training দেখুন",
       steps: [
@@ -196,7 +216,8 @@
     },
     {
       key: "leadgen",
-      match: /lead generation|new customer|নতুন customer|নতুন ক্রেতা|scrap|খুঁজে বের|তালিকা|list collect/i,
+      strong: /lead generation|new customer|নতুন customer|নতুন ক্রেতা|scrap|তালিকা|list collect|খুঁজে বের|স্ক্র্যাপিং|স্ক্রাপিং|scraping|scrapping|ডেটা সংগ্রহ|data collect/i,
+      weak: /নতুন/i,
       service: "Lead Generation ও Web Scraping AI Agent",
       link: "/samples/web-scraping-ai-agent/", linkLabel: "Web Scraping sample demo দেখুন",
       steps: [
@@ -209,7 +230,9 @@
     },
     {
       key: "message",
-      match: /message|reply|inbox|chat|মেসেজ|উত্তর|রাত|night|messenger|whatsapp/i,
+      strong: /message|মেসেজ|reply|রিপ্লাই|উত্তর|chatbot|চ্যাটবট|\bchat\b|messenger inbox|মেসেজের উত্তর|meseg|massage reply|চ্যাট বট|chat bot|মেসেঞ্জার|হোয়াটসঅ্যাপ|whats app/i,
+      medium: /whatsapp|messenger|হোয়াটসঅ্যাপ|মেসেঞ্জার/i,
+      weak: /inbox|রাত|night/i,
       service: "WhatsApp ও Messenger AI Chatbot (বাংলা)",
       steps: [
         "Customer যেকোনো সময় message দিলেই AI বাংলায় (বাংলা/English/Banglish) সঙ্গে সঙ্গে উত্তর দেবে — রাতেও।",
@@ -221,15 +244,33 @@
     }
   ];
 
-  var DEFAULTS = {
-    ecommerce: "order", clinic: "appointment", restaurant: "order",
-    realestate: "lead", education: "appointment", other: "message"
-  };
 
-  function scoreOf(sol, p) {
-    var m = p.match(new RegExp(sol.match.source, "gi"));
+  // Weighted scoring: a clear intent word (ক্যাম্পেইন, rank, appointment)
+  // must outrank channel/context words (whatsapp, customer, page, sale).
+  function countMatches(re, p) {
+    if (!re) return 0;
+    var m = p.match(new RegExp(re.source, "gi"));
     return m ? m.length : 0;
   }
+  function scoreOf(sol, p) {
+    return (countMatches(sol.strong, p) ? 10 : 0) +
+      (countMatches(sol.medium, p) ? 5 : 0) +
+      Math.min(countMatches(sol.weak, p) * 2, 6);
+  }
+  var PRIORITY = ["ads", "seo", "website", "video-design", "software",
+    "training", "leadgen", "appointment", "order", "call", "email-inbox",
+    "review", "workflow", "lead", "content", "message"];
+
+  var GENERIC = {
+    key: "generic",
+    service: "Free Consultation-এ সমস্যা বুঝে সঠিক service প্রস্তাব",
+    steps: [
+      "আপনার লেখা সমস্যাটা আমরা নিজে পড়ে বুঝবো — কোন service দিয়ে সত্যিই solve হবে, সেটা অনুমান করে বলবো না।",
+      "Free consultation-এ আপনার ব্যবসা আর সমস্যাটা শুনে, আমাদের সব service-এর মধ্যে যেটা মেলে সেটাই প্রস্তাব করবো।",
+      "চাইলে নিচের WhatsApp বাটনে চাপ দিয়ে সরাসরি Sohel Ahmed-এর সঙ্গে কথা বলুন — আপনার লেখা সমস্যাটা message-এ সাজানো থাকবে।"
+    ],
+    result: "ভুল service কিনে টাকা নষ্ট হওয়ার বদলে, আগে সমস্যাটা ঠিকমতো বুঝে তারপর সঠিক সমাধান পাবেন।"
+  };
 
   function buildSolution(bizType, problem) {
     var p = String(problem || "").trim();
@@ -238,16 +279,19 @@
     var scored = SOLUTIONS.map(function (s, i) {
       return { sol: s, score: scoreOf(s, p), order: i };
     }).filter(function (x) { return x.score > 0; })
-      .sort(function (a, b) { return b.score - a.score || a.order - b.order; });
+      .sort(function (a, b) {
+        return b.score - a.score ||
+          PRIORITY.indexOf(a.sol.key) - PRIORITY.indexOf(b.sol.key);
+      });
     var found, supporting = null;
-    if (scored.length) {
+    // Below threshold = only generic/context words matched. Never claim a
+    // specific service (e.g. chatbot) for an unrelated problem; be honest
+    // and offer a free consultation instead. Lead email still goes out.
+    if (scored.length && scored[0].score >= 5) {
       found = scored[0].sol;
-      if (scored.length > 1) supporting = scored[1].sol;
+      if (scored.length > 1 && scored[1].score >= 10) supporting = scored[1].sol;
     } else {
-      var dk = DEFAULTS[bizType] || "message";
-      for (var j = 0; j < SOLUTIONS.length; j++) {
-        if (SOLUTIONS[j].key === dk) { found = SOLUTIONS[j]; break; }
-      }
+      found = GENERIC;
     }
     var lines = [
       "আপনার ব্যবসা: " + biz.label,
