@@ -20,7 +20,7 @@
   var SOLUTIONS = [
     {
       key: "appointment",
-      strong: /appointment|serial|booking|schedule|patient|doctor|chamber|সিরিয়াল|অ্যাপয়েন্টমেন্ট|বুকিং|রোগী|ডাক্তার|চেম্বার|ভর্তি|admission|এপয়েন্টমেন্ট|এপয়নমেন্ট|apointment|appointmant|সিরিয়াল নেওয়া/i,
+      strong: /appointment|serial|booking|schedule|patient|doctor|chamber|সিরিয়াল|অ্যাপয়েন্টমেন্ট|বুকিং|রোগী|ডাক্তার|চেম্বার|ভর্তি|admission|এপয়েন্টমেন্ট|এপয়নমেন্ট|apointment|appointmant|সিরিয়াল নেওয়া|reserve|reservation|রিজার্ভ/i,
       service: "AI Receptionist ও Appointment Booking Automation",
       steps: [
         "Customer WhatsApp, Messenger, website বা phone-এ যোগাযোগ করলেই AI বাংলায় উত্তর দিয়ে নাম, সমস্যা আর পছন্দের সময় জেনে নেবে।",
@@ -32,7 +32,7 @@
     },
     {
       key: "order",
-      strong: /order|অর্ডার|delivery|ডেলিভারি|cash on|\bcod\b|অর্ডারিং|oder|ordar|ডেলিভারী|delivary/i,
+      strong: /order|অর্ডার|delivery|ডেলিভারি|cash on|\bcod\b|অর্ডারিং|\boder\b|ordar|কুরিয়ার|courier|return parcel|refund|রিফান্ড|পার্সেল|payment|পেমেন্ট|bkash|বিকাশ|ডেলিভারী|delivary/i,
       medium: /price|দাম/i,
       weak: /stock|স্টক|product|পণ্য/i,
       service: "WhatsApp ও Messenger Order Automation (AI Chatbot + n8n)",
@@ -46,7 +46,7 @@
     },
     {
       key: "call",
-      strong: /\bcall\b|(?:^|\s)কল(?:\s|$|[,।])|phone call|voice agent|ভয়েস এজেন্ট|receptionist|রিসিভ|kol|phon|ফোন কল|কল ধরা|call ধরা/i,
+      strong: /\bcall\b|(?:^|\s)কল(?:\s|$|[,।])|phone call|voice agent|ভয়েস এজেন্ট|\bvoice\b|(?:^|\s)ভয়েস(?:\s|$|[,।])|receptionist|রিসিভ|\bkol\b|\bphon\b|hotline|হটলাইন|receive|ফোন কল|কল ধরা|call ধরা/i,
       medium: /phone|ফোন/i,
       
       service: "Bangla AI Voice Agent / AI Receptionist",
@@ -60,8 +60,8 @@
     },
     {
       key: "lead",
-      strong: /lead(?! generation)|(?:^|\s)লিড(?:\s|$|[,।])|follow.?up|ফলো|inquiry|enquiry|ফলোআপ|folow up|followup|লিডস|leads/i,
-      weak: /আগ্রহী|হারিয়ে/i,
+      strong: /crm|quotation|কোটেশন|lead(?! generation)|(?:^|\s)লিড(?:\s|$|[,।])|follow.?up|ফলো|inquiry|enquiry|ফলোআপ|folow up|followup|লিডস|leads/i,
+      medium: /আগ্রহী|হারিয়ে/i,
       service: "Lead Capture ও Follow-up Automation (n8n + CRM/Sheet)",
       steps: [
         "Website, Facebook Page আর WhatsApp থেকে আসা প্রতিটা inquiry এক জায়গায় (Google Sheet/CRM) auto জমা হবে।",
@@ -73,7 +73,7 @@
     },
     {
       key: "review",
-      strong: /review|rating|feedback|রিভিউ|মতামত|রিভিও|riviu|revu|রেটিং/i,
+      strong: /review|rating|feedback|রিভিউ|মতামত|রিভিও|riviu|revu|রেটিং|অভিযোগ|complaint|survey|সার্ভে|\bstar\b|স্টার/i,
       service: "Review ও Customer Feedback Automation",
       steps: [
         "কাজ শেষ বা delivery-র পর customer-কে auto message-এ মতামত জানাতে বলা হবে।",
@@ -85,9 +85,9 @@
     },
     {
       key: "content",
-      strong: /content|কনটেন্ট|article|আর্টিকেল|blog|ব্লগ|লেখা|post লিখ|পোস্ট লিখ|social media|কন্টেন্ট|kontent|contant|ক্যাপশন|caption|পোস্ট করা/i,
+      strong: /content|কনটেন্ট|article|আর্টিকেল|blog|ব্লগ|লেখা|post লিখ|পোস্ট লিখ|social media|কন্টেন্ট|kontent|contant|ক্যাপশন|caption|পোস্ট করা|post idea|পোস্টের আইডিয়া|আইডিয়া|copywriting|script|স্ক্রিপ্ট|regular post|post দিতে/i,
       medium: /page|পেজ|facebook page|ফেসবুক পেজ/i,
-      weak: /post|পোস্ট|video|ভিডিও/i,
+      weak: /post|পোস্ট/i,
       service: "AI Content Writing ও Social Media Automation",
       steps: [
         "আপনার ব্যবসার বিষয় অনুযায়ী post-এর idea আর খসড়া লেখা AI দিয়ে তৈরি হবে, আপনি দেখে ঠিক করে দেবেন।",
@@ -99,8 +99,8 @@
     },
     {
       key: "seo",
-      strong: /seo|rank|র‍্যাংক|র‍্যাঙ্ক|search result|organic|google.{0,20}(rank|search|first page)|এসইও|এস ই ও|র্যাংক|র্যাংকিং|ranking|র‍্যাংকিং/i,
-      medium: /google|search|গুগল/i,
+      strong: /seo|rank|র‍্যাংক|র‍্যাঙ্ক|search result|organic|google.{0,20}(rank|search|first page)|এসইও|এস ই ও|র্যাংক|র্যাংকিং|ranking|র‍্যাংকিং|backlink|ব্যাকলিংক|search engine|visitor (আসে না|nai|kom)|traffic (kom|nai|barano|কম|নাই|বাড়ানো)/i,
+      medium: /google|search|গুগল|traffic|ট্রাফিক/i,
       weak: /visitor|ভিজিটর/i,
       service: "AI SEO Automation ও Website উন্নতি",
       steps: [
@@ -114,7 +114,7 @@
 
     {
       key: "website",
-      strong: /website|ওয়েবসাইট|web ?site|landing page|online store|site nai|website nai|সাইট নেই|ওয়েবসাইট নেই|নতুন সাইট|ওয়েব সাইট|websait|webseit|ওয়েবসাইড|ওয়েব পেজ|webpage/i,
+      strong: /website|ওয়েবসাইট|web ?site|landing page|online store|site nai|website nai|সাইট নেই|ওয়েবসাইট নেই|নতুন সাইট|ওয়েব সাইট|websait|webseit|ওয়েবসাইড|ওয়েব পেজ|webpage|domain|hosting|ডোমেইন|হোস্টিং|wordpress|redesign/i,
       medium: /সাইট|\bsite\b/i,
       weak: /slow|ধীর|broken|ভাঙা/i,
       service: "Web Development (WordPress / Custom Website)",
@@ -129,7 +129,7 @@
     },
     {
       key: "ads",
-      strong: /ক্যাম্পেইন|ক্যাম্পেন|campaign|campeign|campain|campaing|campein|facebook ads?|meta ads?|google ads?|\bads?\b|advertis|বিজ্ঞাপন|boost|বুস্ট|promotion|প্রমোশন|ad account|pixel|targeting|টার্গেটিং|ad result|ads? থেকে|page growth|follower|ফলোয়ার|\breach\b|রিচ|customer আসে না|customer ashe na|ক্রেতা আসে না|sales? (kom|kome|nai|আসে না|কম)|বিক্রি (কম|আসে না|বাড়|বাড়)|roas|\bctr\b|marketing|মার্কেটিং|বুস্টিং|bust|boosting|ক্যাম্পেইন করা|ad chalano|বিজ্ঞাপন দেওয়া|ফেসবুক অ্যাড|facebook boost|\bsell(?:ing|s)?\b|পণ্য বিক্রি|বিক্রি (?:হচ্ছে না|হয় না|হচ্ছেনা|বাড়ানো|বাড়াতে|বাড়ানো|বাড়াতে|নেই)|bikri (?:barano|barate|hocche na|hoi na|hoy na|kom|nai)|customer (?:barano|barate|baraite|chai|asche na|ase na|বাড়ানো|বাড়াতে)|ক্রেতা (?:বাড়ানো|বাড়াতে|চাই|নেই|কম)|buyer (?:chai|barano|চাই)|more customers?|(?:order|অর্ডার)\s*(?:asche na|ase na|ashe na|আসছে না|আসে না|kom|kome|কম|nai|নেই|not coming|pachi na|পাচ্ছি না)/i,
+      strong: /ক্যাম্পেইন|ক্যাম্পেন|campaign|campeign|campain|campaing|campein|facebook ads?|meta ads?|google ads?|\bads?\b|advertis|বিজ্ঞাপন|boost|বুস্ট|promotion|প্রমোশন|ad account|pixel|targeting|টার্গেটিং|ad result|ads? থেকে|page growth|follower|ফলোয়ার|\breach\b|রিচ|customer আসে না|customer ashe na|ক্রেতা আসে না|sales? (kom|kome|nai|আসে না|কম)|বিক্রি (কম|আসে না|বাড়|বাড়)|roas|\bctr\b|marketing|মার্কেটিং|বুস্টিং|\bbust\b|boosting|ক্যাম্পেইন করা|ad chalano|বিজ্ঞাপন দেওয়া|ফেসবুক অ্যাড|facebook boost|\bsell(?:ing|s)?\b|পণ্য বিক্রি|বিক্রি (?:হচ্ছে না|হয় না|হচ্ছেনা|বাড়ানো|বাড়াতে|বাড়ানো|বাড়াতে|নেই)|bikri (?:barano|barate|hocche na|hoi na|hoy na|kom|nai)|customer (?:barano|barate|baraite|chai|asche na|ase na|বাড়ানো|বাড়াতে)|ক্রেতা (?:বাড়ানো|বাড়াতে|চাই|নেই|কম)|buyer (?:chai|barano|চাই)|more customers?|(?:order|অর্ডার)\s*(?:asche na|ase na|ashe na|আসছে না|আসে না|kom|kome|কম|nai|নেই|not coming|pachi na|পাচ্ছি না)/i,
       medium: /sale|sales|বিক্রি|(?:^|\s)সেল(?:\s|$|[,।])|buyer|ক্রেতা/i,
       weak: /customer|facebook|ফেসবুক/i,
       service: "Digital Marketing (Facebook/Google Ads + Creative)",
@@ -144,7 +144,7 @@
     },
     {
       key: "video-design",
-      strong: /video edit|ভিডিও|video|reel|রিল|graphics|design|ডিজাইন|logo|লোগো|banner|ব্যানার|thumbnail|youtube|ইউটিউব|ভিডিও এডিটিং|vidio|vdo|desing|গ্রাফিক্স|গ্রাফিক ডিজাইন|লোগো ডিজাইন/i,
+      strong: /video edit|ভিডিও|video|\breel\b|রিল|graphics|design(?:er|ing)?\b|ডিজাইন|poster|পোস্টার|flyer|visiting card|animation|অ্যানিমেশন|shorts|শর্টস|photo edit|ছবি বানানো|image design|logo|লোগো|banner|ব্যানার|thumbnail|youtube|ইউটিউব|ভিডিও এডিটিং|vidio|vdo|desing|গ্রাফিক্স|গ্রাফিক ডিজাইন|লোগো ডিজাইন/i,
       weak: /ছবি|photo/i,
       service: "Video Editing ও Graphics Design (Digital Marketing)",
       link: "/services/digital-marketing/", linkLabel: "Digital Marketing service দেখুন",
@@ -158,8 +158,8 @@
     },
     {
       key: "email-inbox",
-      strong: /e-?mail|ইমেইল|gmail|মেইল|ইমেল|imel|e mail|মেইল চেক/i,
-      weak: /inbox/i,
+      strong: /e-?mail|ইমেইল|gmail|মেইল|ইমেল|imel|e mail|মেইল চেক|\bmail\b|newsletter|নিউজলেটার/i,
+      medium: /inbox/i,
       service: "Email ও Inbox Triage Automation (n8n)",
       link: "/services/n8n-workflow-automation/", linkLabel: "n8n Workflow Automation দেখুন",
       steps: [
@@ -172,7 +172,7 @@
     },
     {
       key: "workflow",
-      strong: /excel|sheet|data entry|report|invoice|হিসাব|রিপোর্ট|manual|document|ডকুমেন্ট|n8n|workflow|এক্সেল|ইনভয়েস|invoic|অটোমেট|automate|ওয়ার্কফ্লো/i,
+      strong: /excel|sheet|data entry|report|invoice|হিসাব|রিপোর্ট|manual|document|ডকুমেন্ট|n8n|workflow|এক্সেল|ইনভয়েস|invoic|অটোমেট|automate|ওয়ার্কফ্লো|বারবার একই|copy.?paste|zapier|জ্যাপিয়ার|repeat কাজ|\bpdf\b/i,
       medium: /automation|অটোমেশন/i,
       weak: /হাতে|বারবার|repeat|copy|কপি/i,
       service: "n8n Workflow Automation",
@@ -187,7 +187,7 @@
     },
     {
       key: "software",
-      strong: /software|সফটওয়্যার|\bapp\b|(?:^|\s)অ্যাপ(?:\s|$|[,।])|dashboard|inventory|\bpos\b|billing|stock manage|সফটওয়ার|softwer|softwere|ড্যাশবোর্ড|ইনভেন্টরি|বিলিং|অ্যাপ বানানো|app banano/i,
+      strong: /software|সফটওয়্যার|\bapp\b|(?:^|\s)অ্যাপ(?:\s|$|[,।])|dashboard|inventory|\bpos\b|billing|stock manage|সফটওয়ার|softwer|softwere|ড্যাশবোর্ড|ইনভেন্টরি|বিলিং|অ্যাপ বানানো|app banano|payment gateway/i,
       medium: /system|সিস্টেম/i,
       
       service: "Custom Software Development",
@@ -202,7 +202,8 @@
     },
     {
       key: "training",
-      strong: /training|শিখতে|শেখা|course|কোর্স|টিমকে শেখ|নিজে শিখ|ট্রেনিং|trenig|trainig|কোর্স করা|শেখানো/i,
+      strong: /training|শিখতে|শেখা|course|কোর্স|টিমকে শেখ|নিজে শিখ|ট্রেনিং|trenig|trainig|কোর্স করা|শেখানো|\blearn\b|শিখব|shikhte|shikhano|live class/i,
+      medium: /class|ক্লাস/i,
       weak: /staff/i,
       service: "AI Automation Training (বাংলায় live class)",
       link: "/services/ai-automation-training/", linkLabel: "AI Automation Training দেখুন",
@@ -216,7 +217,7 @@
     },
     {
       key: "leadgen",
-      strong: /lead generation|new customer|নতুন customer|নতুন ক্রেতা|scrap|তালিকা|list collect|খুঁজে বের|স্ক্র্যাপিং|স্ক্রাপিং|scraping|scrapping|ডেটা সংগ্রহ|data collect/i,
+      strong: /lead generation|new customer|নতুন customer|নতুন ক্রেতা|scrap|তালিকা|list collect|খুঁজে বের|স্ক্র্যাপিং|স্ক্রাপিং|scraping|scrapping|ডেটা সংগ্রহ|data collect|customer list|lead list|prospect|outreach|আউটরিচ|lead collect|নতুন লিড|new leads?/i,
       weak: /নতুন/i,
       service: "Lead Generation ও Web Scraping AI Agent",
       link: "/samples/web-scraping-ai-agent/", linkLabel: "Web Scraping sample demo দেখুন",
@@ -259,7 +260,7 @@
   }
   var PRIORITY = ["ads", "seo", "website", "video-design", "software",
     "training", "leadgen", "appointment", "order", "call", "email-inbox",
-    "review", "workflow", "lead", "content", "message"];
+    "review", "lead", "workflow", "content", "message"];
 
   var GENERIC = {
     key: "generic",
@@ -276,8 +277,20 @@
     var p = String(problem || "").trim();
     if (!p) return null;
     var biz = BIZ[bizType] || BIZ.other;
+    var BOOSTS = [
+      [/landing page/i, "website", 3],
+      [/email marketing|ইমেইল মার্কেটিং/i, "email-inbox", 6],
+      [/content marketing/i, "content", 6],
+      [/scrap|data collect|তালিকা|list collect|lead collect/i, "leadgen", 6],
+      [/new customer|নতুন customer|নতুন ক্রেতা|নতুন লিড|new leads?/i, "leadgen", 6],
+      [/traffic|visitor (আসে না|nai|kom)|ভিজিটর (আসে না|নাই|কম)/i, "seo", 6],
+      [/(?:\bapp\b|অ্যাপ বানানো)[\s\S]*(?:website|ওয়েবসাইট)|(?:website|ওয়েবসাইট)[\s\S]*(?:\bapp\b|অ্যাপ বানানো)/i, "software", 3],
+      [/শিখতে (চাই )?না|shikhte na|training (chai na|na,)|course (chai na|na,)|শেখা না/i, "training", -20]
+    ];
     var scored = SOLUTIONS.map(function (s, i) {
-      return { sol: s, score: scoreOf(s, p), order: i };
+      var sc = scoreOf(s, p);
+      BOOSTS.forEach(function (b) { if (b[1] === s.key && b[0].test(p)) sc += b[2]; });
+      return { sol: s, score: sc, order: i };
     }).filter(function (x) { return x.score > 0; })
       .sort(function (a, b) {
         return b.score - a.score ||
@@ -305,6 +318,8 @@
     lines.push("", "আপনি যে result পাবেন: " + found.result);
     lines.push("", "সঠিক দাম ও সময় free consultation-এর পর Sohel Ahmed নিজে confirm করবেন — এখানে কোনো দাম বা তারিখের প্রতিশ্রুতি দেওয়া হচ্ছে না।");
     return {
+      key: found.key,
+      supportingKey: supporting ? supporting.key : "",
       bizLabel: biz.label,
       service: found.service,
       supporting: supporting ? supporting.service : "",
