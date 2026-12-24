@@ -165,7 +165,8 @@
 
 ## Sample AI Agents
 
-- [Sample AI Agents](https://rank-vai-creation.vercel.app/samples/): 142 sample AI agents — see each one, watch its demo video, and order a customised version for your business.
+- [Sample AI Agents](https://rank-vai-creation.vercel.app/samples/): 143 sample AI agents — see each one, watch its demo video, and order a customised version for your business.
+- [Weekly SEO Client Report Agent](https://rank-vai-creation.vercel.app/samples/seo-weekly-client-report-agent/): Sample n8n automation — weekly SEO client report from Search Console, PageSpeed and Gemini AI, emailed automatically.
 
 - [AI Blog to Podcast Agent](https://rank-vai-creation.vercel.app/samples/ai-blog-to-podcast-agent/)
 - [AI Breakup Recovery Agent](https://rank-vai-creation.vercel.app/samples/ai-breakup-recovery-agent/)
