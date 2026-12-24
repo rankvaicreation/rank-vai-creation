@@ -33,7 +33,10 @@ module.exports = async (req, res) => {
   let originHost = "";
   try { originHost = new URL(origin).host; } catch (e) { /* no/invalid origin */ }
   if (!originHost || originHost !== host) return res.status(403).json({ error: "forbidden" });
-  const ip = (req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
+  const net = require("net");
+  const rawIp = (req.headers["x-forwarded-for"] || "").split(",")[0].trim() ||
+    String(req.headers["x-real-ip"] || "").trim();
+  const ip = net.isIP(rawIp) ? rawIp : "unknown";
   if (rateLimited(ip)) return res.status(429).json({ error: "busy" });
 
   let body = req.body;
@@ -74,6 +77,10 @@ module.exports = async (req, res) => {
     timeZone: "Asia/Dhaka", day: "2-digit", month: "short", year: "numeric",
     hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true,
   }).format(new Date()) + " (Asia/Dhaka)";
+  // Client IP (24 Dec 2026, Janu asked): connection/ISP identifier only —
+  // often shared/dynamic (mobile CGNAT), not a person or exact address.
+  // Same endpoint serves voice-agent + solver leads, so both get it.
+  lead.ip = ip;
   if (geoCountry) {
     lead.source = (lead.source ? lead.source + " | " : "") +
       "Country (IP): " + geoCountry +
@@ -120,6 +127,7 @@ module.exports = async (req, res) => {
     "",
     "--- Visitor intel (automatic, visitor was not asked) ---",
     "Submitted: " + lead.submittedAt,
+    "IP address: " + lead.ip,
     lead.location,
     lead.source ? "Source: " + lead.source : "",
     lead.intel ? "Visitor: " + lead.intel : "",
@@ -161,6 +169,7 @@ module.exports = async (req, res) => {
         visitor_intel: lead.intel || "(unknown)",
         submitted_at: lead.submittedAt,
         visitor_location: lead.location,
+        ip_address: lead.ip,
         source: "Rank Vai Creation website voice assistant",
       }),
     });
