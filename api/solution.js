@@ -44,7 +44,7 @@ const BIZ_LABELS = {
 // try next). GEMINI_TEXT_MODEL env var overrides.
 const MODELS = process.env.GEMINI_TEXT_MODEL
   ? [process.env.GEMINI_TEXT_MODEL]
-  : ["gemini-2.5-flash", "gemini-3.5-flash", "gemini-3-flash", "gemini-2.0-flash"];
+  : ["gemini-3.5-flash", "gemini-2.5-flash", "gemini-3-flash", "gemini-2.0-flash"];
 
 // Simple per-IP rate limit (best effort, per serverless instance),
 // same pattern as api/live-token.js.
@@ -164,7 +164,7 @@ async function listModels(key) {
 
 async function callGemini(key, prompt) {
   let lastStatus = 0;
-  const models = process.env.GEMINI_TEXT_MODEL ? MODELS : await listModels(key);
+  const models = cachedModels || MODELS;
   for (const model of models) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 10000);
@@ -218,6 +218,13 @@ async function callGemini(key, prompt) {
     if (!sol) return { error: "invalid" };
     cachedModels = [model].concat((cachedModels || []).filter((m) => m !== model));
     return { solution: sol, model };
+  }
+  if (!cachedModels && !process.env.GEMINI_TEXT_MODEL) {
+    const discovered = await listModels(key);
+    if (discovered.some((m) => !MODELS.includes(m))) {
+      cachedModels = discovered;
+      return callGemini(key, prompt);
+    }
   }
   return { error: "no_model", status: lastStatus };
 }
