@@ -60,13 +60,30 @@ module.exports = async (req, res) => {
     lead.source = (lead.source ? lead.source + " | " : "") +
       "Country (IP): " + geoCountry + (geoCity ? " (" + geoCity + ")" : "");
   }
-  if (!["lead", "meeting", "summary"].includes(lead.kind)) {
+  if (!["lead", "meeting", "summary", "instant-solution"].includes(lead.kind)) {
     return res.status(400).json({ error: "invalid_kind" });
   }
   if (INTERNAL.test([lead.name, lead.contact, lead.service, lead.summary, lead.pages, lead.source, lead.intel].join(" "))) {
     return res.status(400).json({ error: "invalid_lead" });
   }
-  if (lead.kind !== "summary") {
+  // Instant problem solver (24 Dec 2026): name/WhatsApp are optional so
+  // visitors still get a solution; the lead is sent either way, clearly
+  // marked when contact was not given. A real contact, if given, must
+  // still look valid; the summary (business + problem + solution) is
+  // always required.
+  if (lead.kind === "instant-solution") {
+    const noName = lead.name === "নাম দেওয়া হয়নি";
+    const noContact = lead.contact === "যোগাযোগ দেওয়া হয়নি";
+    if (lead.summary.length < 10) {
+      return res.status(400).json({ error: "missing_summary" });
+    }
+    if (!noName && (lead.name.replace(/[^\p{L}]/gu, "").length < 2 || PLACEHOLDER.test(lead.name))) {
+      return res.status(400).json({ error: "invalid_lead" });
+    }
+    if (!noContact && (PLACEHOLDER.test(lead.contact) || !validContact(lead.contact))) {
+      return res.status(400).json({ error: "invalid_lead" });
+    }
+  } else if (lead.kind !== "summary") {
     if (!lead.name || !lead.contact) {
       return res.status(400).json({ error: "missing_name_or_contact" });
     }
@@ -101,7 +118,9 @@ module.exports = async (req, res) => {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
-        _subject: (lead.kind === "summary" ? "Voice assistant call summary" : "New lead from website voice assistant") +
+        _subject: (lead.kind === "summary" ? "Voice assistant call summary"
+          : lead.kind === "instant-solution" ? "Instant solution lead (Bangladesh page)"
+          : "New lead from website voice assistant") +
           (lead.service ? " — " + lead.service : ""),
         _template: "table",
         name: lead.name || "(not given)",

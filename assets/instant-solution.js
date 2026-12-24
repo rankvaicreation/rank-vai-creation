@@ -1,0 +1,416 @@
+/* Rank Vai Creation — Instant Problem Solver (Bangladesh page, 24 Dec 2026).
+   Visitor picks business type + writes problem -> instant rule-based
+   tailored solution on screen (no price, no delivery date, no invented
+   numbers) + lead copy to Sohel Ahmed via /api/lead. Name/WhatsApp are
+   optional; without them the lead is still sent, marked not given. */
+(function () {
+  "use strict";
+
+  var WA = "https://wa.me/8801307261565";
+
+  var BIZ = {
+    ecommerce: { label: "Online Shop / E-commerce", demo: "/bangladesh/ecommerce/", demoLabel: "E-commerce ব্যবসার page দেখুন" },
+    clinic: { label: "Hospital / Clinic", demo: "/bangladesh/hospital-clinic/", demoLabel: "Hospital / Clinic ব্যবসার page দেখুন" },
+    restaurant: { label: "Restaurant / খাবারের ব্যবসা", demo: "/bangladesh/restaurant/", demoLabel: "Restaurant ব্যবসার page দেখুন" },
+    realestate: { label: "Real Estate", demo: "/bangladesh/real-estate/", demoLabel: "Real Estate ব্যবসার page দেখুন" },
+    education: { label: "Education / শিক্ষা প্রতিষ্ঠান", demo: "/bangladesh/education/", demoLabel: "Education ব্যবসার page দেখুন" },
+    other: { label: "অন্যান্য ব্যবসা", demo: "/samples/", demoLabel: "Sample demo গুলো দেখুন" }
+  };
+
+  var SOLUTIONS = [
+    {
+      key: "appointment",
+      match: /appointment|serial|booking|schedule|patient|doctor|chamber|সিরিয়াল|অ্যাপয়েন্টমেন্ট|বুকিং|রোগী|ডাক্তার|চেম্বার|ভর্তি|admission/i,
+      service: "AI Receptionist ও Appointment Booking Automation",
+      steps: [
+        "Customer WhatsApp, Messenger, website বা phone-এ যোগাযোগ করলেই AI বাংলায় উত্তর দিয়ে নাম, সমস্যা আর পছন্দের সময় জেনে নেবে।",
+        "আপনার ঠিক করা নিয়ম অনুযায়ী খালি সময় দেখিয়ে appointment/serial বুক করে Google Sheet বা calendar-এ লিখে রাখবে।",
+        "Appointment-এর আগে auto reminder message যাবে, কেউ বাতিল করলে সেই জায়গা আবার খালি দেখাবে।",
+        "জটিল বা জরুরি বিষয় এলে AI নিজে সিদ্ধান্ত না নিয়ে সরাসরি আপনার টিমের কাছে পাঠিয়ে দেবে।"
+      ],
+      result: "রাতেও booking নেওয়া বন্ধ থাকবে না, serial নিয়ে বারবার ফোন ধরার ঝামেলা কমবে, আর reminder-এর কারণে না এসে ফাঁকা পড়ে থাকা appointment কমবে।"
+    },
+    {
+      key: "order",
+      match: /order|delivery|cod|cash on|অর্ডার|ডেলিভারি|পণ্য|product|price জানতে|দাম জানতে|stock/i,
+      service: "WhatsApp ও Messenger Order Automation (AI Chatbot + n8n)",
+      steps: [
+        "Customer message দিলেই AI বাংলায় পণ্যের তথ্য, দাম আর delivery-র নিয়ম জানিয়ে order নিতে শুরু করবে — রাত হলেও।",
+        "নাম, ঠিকানা আর phone number ধাপে ধাপে নিয়ে order-টা Google Sheet-এ সাজিয়ে লিখে রাখবে।",
+        "নতুন order এলেই আপনার কাছে সঙ্গে সঙ্গে notification যাবে, customer-ও confirmation message পাবে।",
+        "Delivery update বা payment-এর মতো ধাপগুলো n8n workflow দিয়ে auto message আকারে পাঠানো যাবে।"
+      ],
+      result: "উত্তর দিতে দেরি হওয়ায় customer হারানোর সুযোগ কমবে, order-এর তথ্য এক জায়গায় গোছানো থাকবে, আর আপনার টিমকে একই প্রশ্নের উত্তর বারবার দিতে হবে না।"
+    },
+    {
+      key: "call",
+      match: /\bcall\b|phone|কল|ফোন|রিসিভ|receive/i,
+      service: "Bangla AI Voice Agent / AI Receptionist",
+      steps: [
+        "Customer ফোন করলে বা website-এর voice button চাপলে AI বাংলায় কথা বলে তার দরকারটা শুনবে।",
+        "সাধারণ প্রশ্নের উত্তর নিজে দেবে, দরকার হলে নাম ও WhatsApp number নিয়ে lead হিসেবে লিখে রাখবে।",
+        "Lead-টা সঙ্গে সঙ্গে আপনার email ও Google Sheet-এ পৌঁছাবে, যাতে আপনি পরে যোগাযোগ করতে পারেন।",
+        "যে বিষয়ে মানুষের সিদ্ধান্ত দরকার, সেখানে AI কথা বাড়িয়ে না বলে আপনার কাছে পাঠিয়ে দেবে।"
+      ],
+      result: "ব্যস্ত সময়ে বা রাতে আসা call/message হাতছাড়া হবে না, আর প্রতিটা আগ্রহী customer-এর তথ্য গোছানোভাবে আপনার কাছে পৌঁছাবে।"
+    },
+    {
+      key: "lead",
+      match: /lead|follow.?up|লিড|ফলো|হারিয়ে|inquiry|enquiry|আগ্রহী/i,
+      service: "Lead Capture ও Follow-up Automation (n8n + CRM/Sheet)",
+      steps: [
+        "Website, Facebook Page আর WhatsApp থেকে আসা প্রতিটা inquiry এক জায়গায় (Google Sheet/CRM) auto জমা হবে।",
+        "নতুন lead এলেই আপনি সঙ্গে সঙ্গে notification পাবেন, customer-ও ধন্যবাদ জানিয়ে একটি message পাবে।",
+        "উত্তর না পাওয়া lead-দের নির্দিষ্ট সময় পর ভদ্রভাবে follow-up message যাবে — আপনি চাইলে যেকোনো সময় থামানো যাবে।",
+        "কে কতদূর এগোলো, সেটা sheet-এ দেখেই বুঝতে পারবেন, কারো কথা ভুলে যাওয়ার সুযোগ থাকবে না।"
+      ],
+      result: "আগ্রহী customer চুপচাপ হারিয়ে যাওয়া কমবে, আর follow-up-এর কাজটা মনে রাখার বদলে system নিজে সামলাবে।"
+    },
+    {
+      key: "review",
+      match: /review|rating|feedback|রিভিউ|মতামত/i,
+      service: "Review ও Customer Feedback Automation",
+      steps: [
+        "কাজ শেষ বা delivery-র পর customer-কে auto message-এ মতামত জানাতে বলা হবে।",
+        "ভালো অভিজ্ঞতা হলে Google/Facebook review দেওয়ার link সহজভাবে পাঠানো হবে।",
+        "অভিযোগ এলে সেটা public হওয়ার আগেই আপনার কাছে পৌঁছাবে, যাতে আপনি নিজে সামলাতে পারেন।",
+        "সব মতামত এক জায়গায় জমা থাকবে, কোন জায়গায় উন্নতি দরকার তা চোখে পড়বে।"
+      ],
+      result: "নিয়মিত আসল review জমবে, নতুন customer-এর বিশ্বাস বাড়বে, আর অভিযোগ আগেভাগে জানা যাবে।"
+    },
+    {
+      key: "content",
+      match: /content|post|video|কনটেন্ট|পোস্ট|ভিডিও|লেখা/i,
+      service: "AI Content Writing ও Social Media Automation",
+      steps: [
+        "আপনার ব্যবসার বিষয় অনুযায়ী post-এর idea আর খসড়া লেখা AI দিয়ে তৈরি হবে, আপনি দেখে ঠিক করে দেবেন।",
+        "ছবিসহ post নির্দিষ্ট সময়ে Page-এ যাওয়ার ব্যবস্থা করা যাবে, প্রতিদিন হাতে বসে লিখতে হবে না।",
+        "Comment এলে সাধারণ প্রশ্নের উত্তরে AI সাহায্য করবে, জটিল হলে আপনার কাছে আসবে।",
+        "কোন post-এ সাড়া বেশি, সেটা দেখে পরের content সেই অনুযায়ী সাজানো যাবে।"
+      ],
+      result: "Page নিয়মিত সক্রিয় থাকবে, content নিয়ে প্রতিদিনের চাপ কমবে, আর customer-এর চোখে ব্যবসাটা জীবন্ত দেখাবে।"
+    },
+    {
+      key: "seo",
+      match: /seo|google|rank|search|ওয়েবসাইটে|visitor|ভিজিটর/i,
+      service: "AI SEO Automation ও Website উন্নতি",
+      steps: [
+        "আগে আপনার website-এর free AI SEO audit করে কোথায় সমস্যা আছে তা পরিষ্কার করে দেখানো হবে।",
+        "Customer যে শব্দ লিখে search করে, সেই অনুযায়ী page-এর লেখা আর গঠন সাজানো হবে।",
+        "নিয়মিত article/content আর সঠিক internal link দিয়ে Google-এ ধীরে ধীরে উপস্থিতি বাড়ানো হবে।",
+        "অগ্রগতি report আকারে পাবেন — কোনো বানানো সংখ্যা বা ranking-এর গ্যারান্টি আমরা দিই না।"
+      ],
+      result: "Google থেকে আসা আসল আগ্রহী visitor বাড়ার পথ তৈরি হবে, আর website-টা শুধু সাজানো page না থেকে customer আনার কাজে লাগবে।"
+    },
+
+    {
+      key: "website",
+      match: /website|ওয়েবসাইট|সাইট|web ?site|landing page|online store|e-?commerce site|slow|ধীর|ভাঙা|broken|নতুন সাইট|site nai|website nai|ওয়েবসাইট নেই|সাইট নেই/i,
+      service: "Web Development (WordPress / Custom Website)",
+      link: "/services/web-development/", linkLabel: "Web Development service দেখুন",
+      steps: [
+        "আগে আপনার ব্যবসা আর customer কী খোঁজে সেটা শুনে page-এর গঠন ঠিক করা হবে — শুধু সাজানো design নয়, customer যেন সহজে যোগাযোগ/order করতে পারে।",
+        "Phone-এ দ্রুত খোলে এমনভাবে website বানানো হবে, WhatsApp ও call বাটন সামনে থাকবে।",
+        "আপনার আসল তথ্য, ছবি আর service দিয়ে page সাজানো হবে; চাইলে AI chatbot/voice assistant-ও যোগ করা যাবে।",
+        "Live করার পর কীভাবে নিজে তথ্য বদলাবেন, সেটা বুঝিয়ে দেওয়া হবে।"
+      ],
+      result: "Customer Google বা Facebook থেকে এসে বিশ্বাসযোগ্য একটা জায়গা পাবে, আর যোগাযোগ করার পথটা পরিষ্কার থাকায় inquiry হারানোর সুযোগ কমবে।"
+    },
+    {
+      key: "ads",
+      match: /\bads?\b|advertis|বিজ্ঞাপন|boost|বুস্ট|campaign|sales kom|বিক্রি কম|বিক্রি বাড়|customer ashe na|customer আসে না|ক্রেতা আসে না|marketing/i,
+      service: "Digital Marketing (Facebook/Google Ads + Creative)",
+      link: "/services/digital-marketing/", linkLabel: "Digital Marketing service দেখুন",
+      steps: [
+        "আগে দেখা হবে আপনার customer কারা আর তারা কোথায় সময় কাটায় — সেই অনুযায়ী Facebook/Google ad সাজানো হবে।",
+        "Ad-এর ছবি/video আর লেখা একই টিম বানাবে, যাতে বার্তাটা পরিষ্কার থাকে।",
+        "Ad থেকে আসা lead যেন হারিয়ে না যায়, তার জন্য WhatsApp reply ও follow-up ব্যবস্থা জুড়ে দেওয়া যাবে।",
+        "কোন ad-এ সাড়া আসছে তা report-এ দেখে বাজেট সেদিকেই ঘোরানো হবে — বিক্রির গ্যারান্টি আমরা দিই না, সৎ report দিই।"
+      ],
+      result: "সঠিক মানুষের কাছে পৌঁছানোর সুযোগ বাড়বে, আর ad থেকে আসা আগ্রহী customer-এর follow-up ফাঁক থাকবে না।"
+    },
+    {
+      key: "video-design",
+      match: /video edit|ভিডিও|reel|রিল|graphics|design|ডিজাইন|logo|লোগো|banner|ব্যানার|thumbnail|youtube/i,
+      service: "Video Editing ও Graphics Design (Digital Marketing)",
+      link: "/services/digital-marketing/", linkLabel: "Digital Marketing service দেখুন",
+      steps: [
+        "আপনার পণ্য/service-এর আসল ছবি-ভিডিও দিয়ে ad ও post-এর জন্য video edit আর graphics design করা হবে।",
+        "প্রতিটা design-এ একটাই পরিষ্কার বার্তা থাকবে — customer যেন এক নজরে বোঝে কী পাচ্ছে।",
+        "Facebook, YouTube বা website — যেখানে ব্যবহার করবেন সেই মাপে file দেওয়া হবে।",
+        "চাইলে নিয়মিত content-এর ব্যবস্থাও একসাথে সাজানো যাবে।"
+      ],
+      result: "Post/ad দেখতে পেশাদার লাগবে, customer-এর চোখে বিশ্বাস বাড়বে, আর নিজে edit করার সময় বাঁচবে।"
+    },
+    {
+      key: "email-inbox",
+      match: /e-?mail|inbox|ইমেইল|gmail|মেইল/i,
+      service: "Email ও Inbox Triage Automation (n8n)",
+      link: "/services/n8n-workflow-automation/", linkLabel: "n8n Workflow Automation দেখুন",
+      steps: [
+        "আসা email গুলো AI দিয়ে ভাগ করা হবে — জরুরি, সাধারণ, অপ্রয়োজনীয়।",
+        "সাধারণ email-এর উত্তরের খসড়া AI বানিয়ে রাখবে, পাঠানোর আগে আপনি দেখে approve করবেন।",
+        "গুরুত্বপূর্ণ email এলে সঙ্গে সঙ্গে notification পাবেন।",
+        "এই ধরনের workflow আমাদের founder-এর তৈরি template n8n-এর official Creator Hub-এ প্রকাশিতও হয়েছে।"
+      ],
+      result: "Inbox গোছানো থাকবে, জরুরি email চোখ এড়াবে না, আর একই ধরনের উত্তরে সময় কম লাগবে।"
+    },
+    {
+      key: "workflow",
+      match: /excel|sheet|data entry|report|invoice|হিসাব|রিপোর্ট|manual|হাতে|বারবার|repeat|copy|কপি|document|ডকুমেন্ট/i,
+      service: "n8n Workflow Automation",
+      link: "/services/n8n-workflow-automation/", linkLabel: "n8n Workflow Automation দেখুন",
+      steps: [
+        "যে কাজটা বারবার হাতে করেন, সেটা ধাপে ধাপে map করে workflow বানানো হবে।",
+        "Gmail, Google Sheets, WhatsApp, Facebook — আপনি যেসব tool ব্যবহার করেন সেগুলোই জুড়ে দেওয়া হবে।",
+        "আসল data দিয়ে test করে তারপর live করা হবে, কীভাবে চলছে তা বুঝিয়ে দেওয়া হবে।",
+        "কোথাও আটকালে যেন জানতে পারেন, সেই notification-এর ব্যবস্থাও থাকবে।"
+      ],
+      result: "বারবারের হাতের কাজ কমবে, ভুলের সুযোগ কমবে, আর টিমের সময় আসল কাজে যাবে।"
+    },
+    {
+      key: "software",
+      match: /software|সফটওয়্যার|\bapp\b|অ্যাপ|system|সিস্টেম|dashboard|inventory|stock manage|pos|billing/i,
+      service: "Custom Software Development",
+      link: "/services/software-development/", linkLabel: "Software Development service দেখুন",
+      steps: [
+        "আগে আপনার কাজের ধরন শুনে ঠিক করা হবে আসলেই custom software দরকার, নাকি সহজ automation-এই হবে — দরকার না হলে সৎভাবে বলবো।",
+        "দরকার হলে আপনার ব্যবসার নিয়ম অনুযায়ী ছোট করে শুরু করে ধাপে ধাপে বড় করা হবে।",
+        "আপনার টিম যেন সহজে ব্যবহার করতে পারে, সেভাবে screen সাজানো হবে।",
+        "Live করার পর ব্যবহার বুঝিয়ে দেওয়া হবে।"
+      ],
+      result: "ছড়িয়ে থাকা হিসাব এক জায়গায় আসবে, আর ব্যবসা বড় হলেও system-টা সাথে সাথে চলতে পারবে।"
+    },
+    {
+      key: "training",
+      match: /training|শিখতে|শেখা|course|কোর্স|staff|টিমকে শেখ|নিজে শিখ/i,
+      service: "AI Automation Training (বাংলায় live class)",
+      link: "/services/ai-automation-training/", linkLabel: "AI Automation Training দেখুন",
+      steps: [
+        "বাংলায় live class-এ হাতে-কলমে AI automation শেখানো হয় — chatbot, n8n workflow, voice agent।",
+        "আপনার নিজের ব্যবসার উদাহরণ দিয়েই অনুশীলন করা যাবে।",
+        "Class-এর বাইরেও প্রশ্ন করার সুযোগ থাকে।",
+        "শেখা শেষে নিজের ব্যবসার ছোট automation নিজেই বানাতে পারবেন।"
+      ],
+      result: "বাইরের ওপর পুরোপুরি নির্ভর না করে নিজের টিমই automation সামলাতে পারবে।"
+    },
+    {
+      key: "leadgen",
+      match: /lead generation|new customer|নতুন customer|নতুন ক্রেতা|scrap|খুঁজে বের|তালিকা|list collect/i,
+      service: "Lead Generation ও Web Scraping AI Agent",
+      link: "/samples/web-scraping-ai-agent/", linkLabel: "Web Scraping sample demo দেখুন",
+      steps: [
+        "কোন ধরনের customer খুঁজছেন সেটা ঠিক করে public website থেকে তথ্য সংগ্রহের ব্যবস্থা করা হবে।",
+        "সংগ্রহ করা lead গোছানো list আকারে Google Sheet-এ আসবে।",
+        "তারপর ভদ্রভাবে যোগাযোগ ও follow-up-এর workflow জুড়ে দেওয়া যাবে।",
+        "কারো ব্যক্তিগত তথ্য অনৈতিকভাবে সংগ্রহ করা হয় না — শুধু public ব্যবসায়িক তথ্য।"
+      ],
+      result: "নতুন সম্ভাব্য customer-এর গোছানো তালিকা হাতে পাবেন, আর যোগাযোগের কাজটা system ধরে রাখবে।"
+    },
+    {
+      key: "message",
+      match: /message|reply|inbox|chat|মেসেজ|উত্তর|রাত|night|messenger|whatsapp/i,
+      service: "WhatsApp ও Messenger AI Chatbot (বাংলা)",
+      steps: [
+        "Customer যেকোনো সময় message দিলেই AI বাংলায় (বাংলা/English/Banglish) সঙ্গে সঙ্গে উত্তর দেবে — রাতেও।",
+        "আপনার ব্যবসার তথ্য, দাম আর নিয়ম দিয়ে chatbot-টা সাজানো হবে, তাই উত্তর হবে আপনার কথামতোই।",
+        "Order, appointment বা lead-এর দরকার হলে AI নাম ও number নিয়ে Google Sheet-এ লিখে আপনাকে জানাবে।",
+        "যে প্রশ্নে মানুষের উত্তর দরকার, সেখানে chatbot থেমে আপনার টিমের কাছে পাঠিয়ে দেবে।"
+      ],
+      result: "উত্তর না পেয়ে customer অন্য জায়গায় চলে যাওয়া কমবে, আর আপনার টিমের সময় বাঁচবে আসল কাজের জন্য।"
+    }
+  ];
+
+  var DEFAULTS = {
+    ecommerce: "order", clinic: "appointment", restaurant: "order",
+    realestate: "lead", education: "appointment", other: "message"
+  };
+
+  function scoreOf(sol, p) {
+    var m = p.match(new RegExp(sol.match.source, "gi"));
+    return m ? m.length : 0;
+  }
+
+  function buildSolution(bizType, problem) {
+    var p = String(problem || "").trim();
+    if (!p) return null;
+    var biz = BIZ[bizType] || BIZ.other;
+    var scored = SOLUTIONS.map(function (s, i) {
+      return { sol: s, score: scoreOf(s, p), order: i };
+    }).filter(function (x) { return x.score > 0; })
+      .sort(function (a, b) { return b.score - a.score || a.order - b.order; });
+    var found, supporting = null;
+    if (scored.length) {
+      found = scored[0].sol;
+      if (scored.length > 1) supporting = scored[1].sol;
+    } else {
+      var dk = DEFAULTS[bizType] || "message";
+      for (var j = 0; j < SOLUTIONS.length; j++) {
+        if (SOLUTIONS[j].key === dk) { found = SOLUTIONS[j]; break; }
+      }
+    }
+    var lines = [
+      "আপনার ব্যবসা: " + biz.label,
+      "আপনার সমস্যা: " + p,
+      "",
+      "আমাদের প্রস্তাবিত solution: " + found.service
+    ];
+    if (supporting) lines.push("সহায়ক service: " + supporting.service);
+    lines.push("", "কীভাবে solve করবো:");
+    found.steps.forEach(function (s, n) { lines.push((n + 1) + ". " + s); });
+    lines.push("", "আপনি যে result পাবেন: " + found.result);
+    lines.push("", "সঠিক দাম ও সময় free consultation-এর পর Sohel Ahmed নিজে confirm করবেন — এখানে কোনো দাম বা তারিখের প্রতিশ্রুতি দেওয়া হচ্ছে না।");
+    return {
+      bizLabel: biz.label,
+      service: found.service,
+      supporting: supporting ? supporting.service : "",
+      steps: found.steps.slice(),
+      result: found.result,
+      demo: found.link || biz.demo,
+      demoLabel: found.linkLabel || biz.demoLabel,
+      summaryText: lines.join("\n")
+    };
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { buildSolution: buildSolution, BIZ: BIZ };
+  }
+  if (typeof document === "undefined") return;
+
+  var pageStart = Date.now();
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function visitorSource() {
+    try {
+      var saved = sessionStorage.getItem("rvc-va-source");
+      if (saved) return saved;
+    } catch (e) {}
+    var parts = [];
+    parts.push(document.referrer ? "Referrer: " + document.referrer : "Referrer: direct / none");
+    parts.push("Landing: " + location.pathname + location.search);
+    try {
+      var q = new URLSearchParams(location.search), utm = [];
+      ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach(function (k) {
+        if (q.get(k)) utm.push(k.replace("utm_", "") + "=" + q.get(k));
+      });
+      if (utm.length) parts.push("UTM: " + utm.join(", "));
+    } catch (e) {}
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (tz) parts.push("Timezone: " + tz);
+    } catch (e) {}
+    if (navigator.language) parts.push("Browser language: " + navigator.language);
+    return parts.join(" | ").slice(0, 600);
+  }
+  function visitorIntel() {
+    var ua = navigator.userAgent || "";
+    var type = /Mobi|iPhone|iPod|Android.*Mobile|Windows Phone/i.test(ua) ? "mobile"
+      : /iPad|Tablet/i.test(ua) ? "tablet" : "desktop";
+    var pages = [];
+    try { pages = JSON.parse(sessionStorage.getItem("rvc-va-pages") || "[]"); } catch (e) {}
+    if (pages[pages.length - 1] !== location.pathname) pages.push(location.pathname);
+    var secs = Math.round((Date.now() - pageStart) / 1000);
+    return ("Device: " + type + ", screen " + (window.screen ? window.screen.width + "x" + window.screen.height : "?") +
+      " | Pages viewed: " + pages.join(", ") + " | Time before submit: " + secs + "s").slice(0, 1000);
+  }
+
+  function init() {
+    var overlay = document.getElementById("rvc-solver-overlay");
+    if (!overlay) return;
+    var form = document.getElementById("rvc-solver-form");
+    var resultBox = document.getElementById("rvc-solver-result");
+    var status = document.getElementById("rvc-solver-status");
+    var lastFocus = null;
+
+    function open() {
+      lastFocus = document.activeElement;
+      overlay.hidden = false;
+      document.body.style.overflow = "hidden";
+      var first = document.getElementById("rvc-solver-type");
+      if (first) first.focus();
+    }
+    function close() {
+      overlay.hidden = true;
+      document.body.style.overflow = "";
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    document.querySelectorAll("[data-instant-solution]").forEach(function (b) {
+      b.addEventListener("click", function (e) { e.preventDefault(); open(); });
+    });
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
+    document.getElementById("rvc-solver-close").addEventListener("click", close);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !overlay.hidden) close();
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var type = document.getElementById("rvc-solver-type").value;
+      var problem = document.getElementById("rvc-solver-problem").value.trim();
+      var name = document.getElementById("rvc-solver-name").value.trim();
+      var contact = document.getElementById("rvc-solver-whatsapp").value.trim();
+      if (!problem) {
+        status.textContent = "অনুগ্রহ করে আপনার সমস্যাটা এক-দুই লাইনে লিখুন — তাহলেই instant solution দেখাতে পারবো।";
+        document.getElementById("rvc-solver-problem").focus();
+        return;
+      }
+      if (contact && contact.replace(/\D/g, "").length < 7) {
+        status.textContent = "WhatsApp number-টা ঠিকমতো লিখুন, অথবা খালি রেখে দিন — number ছাড়াও solution পাবেন।";
+        document.getElementById("rvc-solver-whatsapp").focus();
+        return;
+      }
+      var sol = buildSolution(type, problem);
+      var waText = "আসসালামু আলাইকুম, website-এর instant solution থেকে আসছি।\n\n" + sol.summaryText;
+      var waHref = WA + "?text=" + encodeURIComponent(waText);
+      resultBox.innerHTML =
+        '<h3>আপনার জন্য instant solution</h3>' +
+        '<p><b>আপনার সমস্যা:</b> ' + esc(problem) + '</p>' +
+        '<p><b>প্রস্তাবিত service:</b> ' + esc(sol.service) + '</p>' +
+        (sol.supporting ? '<p><b>সহায়ক service:</b> ' + esc(sol.supporting) + '</p>' : '') +
+        '<p><b>কীভাবে solve করবো:</b></p><ol>' +
+        sol.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") +
+        '</ol><p><b>আপনি যে result পাবেন:</b> ' + esc(sol.result) + '</p>' +
+        '<p class="rvc-solver-note">সঠিক দাম ও সময় free consultation-এর পর Sohel Ahmed নিজে confirm করবেন — এখানে কোনো দাম বা তারিখের প্রতিশ্রুতি দেওয়া হচ্ছে না।</p>' +
+        '<div class="rvc-solver-actions">' +
+        '<a class="btn btn-green" target="_blank" rel="noopener" href="' + waHref + '">WhatsApp-এ এই solution নিয়ে কথা বলুন</a>' +
+        '<a class="btn btn-outline" href="' + sol.demo + '">' + esc(sol.demoLabel) + '</a>' +
+        '</div>';
+      resultBox.hidden = false;
+      resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      status.textContent = "Solution তৈরি — আপনার তথ্য পাঠানো হচ্ছে…";
+
+      var payload = {
+        name: name || "নাম দেওয়া হয়নি",
+        contact: contact || "যোগাযোগ দেওয়া হয়নি",
+        service: "Instant Solution — " + sol.service,
+        summary: "Instant problem solver (Bangladesh page)\n" + sol.summaryText +
+          "\nContact given: " + (contact ? "yes (" + contact + ")" : "NO — contact not given") +
+          "\nName given: " + (name ? "yes" : "no"),
+        language: "Bangla",
+        pages: location.pathname,
+        source: visitorSource(),
+        intel: visitorIntel(),
+        kind: "instant-solution"
+      };
+      fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (r) {
+        status.textContent = r.ok
+          ? "ধন্যবাদ! আপনার সমস্যা ও এই solution-টা Sohel Ahmed-এর email-এ পৌঁছেছে।" +
+            (contact ? " তিনি WhatsApp-এ যোগাযোগ করবেন।" : " Number দেননি, তাই সরাসরি কথা বলতে উপরের WhatsApp বাটনটা ব্যবহার করুন।")
+          : "Solution উপরে দেখানো হয়েছে। তথ্য পাঠাতে সমস্যা হয়েছে — সরাসরি WhatsApp বাটনে চাপ দিয়ে কথা বলুন।";
+      }).catch(function () {
+        status.textContent = "Solution উপরে দেখানো হয়েছে। তথ্য পাঠাতে সমস্যা হয়েছে — সরাসরি WhatsApp বাটনে চাপ দিয়ে কথা বলুন।";
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else { init(); }
+})();

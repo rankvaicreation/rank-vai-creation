@@ -178,6 +178,27 @@ footer{padding:18px 0 34px;color:var(--muted);font-size:14px;text-align:center}
 .case-flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;font-size:14.5px}
 .case-flow span{background:var(--green-soft);color:var(--green);font-weight:700;border-radius:999px;padding:4px 12px}
 @media (prefers-reduced-motion:reduce){.mic-orb .ring,.wave i{animation:none}}
+/* instant problem solver modal (24 Dec 2026) */
+.rvc-solver-overlay{position:fixed;inset:0;z-index:60;background:rgba(4,30,22,.62);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:18px 14px}
+.rvc-solver-overlay[hidden]{display:none}
+.rvc-solver{background:var(--surface);color:var(--ink);border-radius:20px;max-width:640px;width:100%;padding:26px 24px 22px;box-shadow:var(--shadow);position:relative;margin:auto 0}
+.rvc-solver h2{font-size:24px;margin:0 40px 6px 0}
+.rvc-solver .sub{color:var(--muted);font-size:15.5px}
+.rvc-solver label{display:block;font-weight:700;margin:14px 0 6px}
+.rvc-solver input,.rvc-solver select,.rvc-solver textarea{width:100%;min-height:48px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+.rvc-solver .opt{font-weight:500;color:var(--muted);font-size:14px}
+.rvc-solver-close{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.rvc-solver-submit{margin-top:20px;border:0;cursor:pointer;font:inherit;width:100%;justify-content:center}
+.rvc-solver-status{margin-top:12px;font-weight:600;font-size:15px}
+.rvc-solver-result{margin-top:20px;background:var(--green-soft);border:1px solid var(--line);border-radius:16px;padding:18px}
+.rvc-solver-result h3{font-size:20px;margin-bottom:8px}
+.rvc-solver-result p{margin:8px 0}
+.rvc-solver-result ol{margin:6px 0 6px 20px;padding:0}
+.rvc-solver-result li{margin:5px 0}
+.rvc-solver-note{font-size:14.5px;color:var(--muted)}
+.rvc-solver-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.rvc-solver-wa{margin-top:16px;font-size:15px;color:var(--muted)}
+
 
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -194,7 +215,8 @@ footer{padding:18px 0 34px;color:var(--muted);font-size:14px;text-align:center}
     </h1>
     <p class="sub">AI দিয়ে Customer Support, Order এবং Lead Management সহজ করুন — ২৪ ঘণ্টা, বাংলায়। WhatsApp, Messenger, Website ও Phone-এর জন্য AI Chatbot, Voice Agent এবং n8n Automation তৈরি করি। ২০১৭ সাল থেকে কাজ করছি; কথা বিশ্বাস করতে হবে না, নিচে AI Assistant-এর সঙ্গে সরাসরি কথা বলে যাচাই করুন।</p>
     <div class="cta-row">
-      <a class="btn btn-solid" href="https://wa.me/8801307261565?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%B8%E0%A6%BE%E0%A6%B0%20%E0%A6%9C%E0%A6%A8%E0%A7%8D%E0%A6%AF%20AI%20automation%20%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">আমার ব্যবসার জন্য Solution চাই</a>
+      <button type="button" class="btn btn-solid" data-instant-solution style="border:0;cursor:pointer;font:inherit">আমার ব্যবসার জন্য Solution চাই</button>
+      <a class="btn btn-ghost" href="https://wa.me/8801307261565?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%B8%E0%A6%BE%E0%A6%B0%20%E0%A6%9C%E0%A6%A8%E0%A7%8D%E0%A6%AF%20AI%20automation%20%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">WhatsApp-এ কথা বলুন</a>
       <button type="button" class="btn btn-ghost" data-rvc-voice="bn" style="background:transparent;cursor:pointer;font:inherit">Live AI Demo দেখুন</button>
     </div>
     <div class="mic-card">
@@ -214,7 +236,7 @@ footer{padding:18px 0 34px;color:var(--muted);font-size:14px;text-align:center}
       </div>
       <div class="cta-row" style="margin-top:18px">
         <button type="button" class="btn btn-solid" data-rvc-voice="bn" style="border:0;cursor:pointer;font:inherit">🎙 Start Voice Conversation</button>
-        <a class="btn btn-ghost" href="#lead">আমার ব্যবসার জন্য Solution চাই</a>
+        <button type="button" class="btn btn-ghost" data-instant-solution style="background:transparent;cursor:pointer;font:inherit">আমার ব্যবসার জন্য Solution চাই</button>
       </div>
     </div>
     <div class="benefits">
@@ -518,6 +540,36 @@ footer{padding:18px 0 34px;color:var(--muted);font-size:14px;text-align:center}
   <button type="button" class="btn btn-outline" data-rvc-voice="bn" style="background:var(--surface);cursor:pointer;font:inherit;flex:1;justify-content:center">Live demo</button>
 </div>
 
+
+<div class="rvc-solver-overlay" id="rvc-solver-overlay" hidden>
+  <div class="rvc-solver" role="dialog" aria-modal="true" aria-labelledby="rvc-solver-title">
+    <button type="button" class="rvc-solver-close" id="rvc-solver-close" aria-label="বন্ধ করুন">×</button>
+    <h2 id="rvc-solver-title">আপনার ব্যবসার জন্য instant solution</h2>
+    <p class="sub">আসসালামু আলাইকুম! ব্যবসার ধরন বেছে নিজের ভাষায় সমস্যাটা লিখুন — সঙ্গে সঙ্গে দেখুন কোন service দিয়ে, কীভাবে solve করবো আর আপনি কী result পাবেন। নাম/WhatsApp না দিলেও solution পাবেন।</p>
+    <form id="rvc-solver-form" novalidate>
+      <label for="rvc-solver-type">আপনার ব্যবসার ধরন</label>
+      <select id="rvc-solver-type">
+        <option value="ecommerce">Online Shop / E-commerce</option>
+        <option value="clinic">Hospital / Clinic</option>
+        <option value="restaurant">Restaurant / খাবারের ব্যবসা</option>
+        <option value="realestate">Real Estate</option>
+        <option value="education">Education / শিক্ষা প্রতিষ্ঠান</option>
+        <option value="other">অন্যান্য ব্যবসা</option>
+      </select>
+      <label for="rvc-solver-problem">আপনার আসল সমস্যাটা কী? *</label>
+      <textarea id="rvc-solver-problem" rows="3" placeholder="যেমন: রাতে WhatsApp message-এর উত্তর দেওয়া হয় না, customer হারিয়ে যায়"></textarea>
+      <label for="rvc-solver-name">আপনার নাম <span class="opt">(ঐচ্ছিক)</span></label>
+      <input id="rvc-solver-name" autocomplete="name" placeholder="নাম লিখলে আমরা চিনতে পারবো">
+      <label for="rvc-solver-whatsapp">WhatsApp number <span class="opt">(ঐচ্ছিক — দিলে আমরা যোগাযোগ করবো)</span></label>
+      <input id="rvc-solver-whatsapp" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX">
+      <button type="submit" class="btn btn-green rvc-solver-submit">Instant Solution দেখুন</button>
+      <p class="rvc-solver-status" id="rvc-solver-status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="rvc-solver-result" id="rvc-solver-result" hidden></div>
+    <p class="rvc-solver-wa">সরাসরি কথা বলতে চাইলে: <a href="https://wa.me/8801307261565?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%B8%E0%A6%BE%E0%A6%B0%20%E0%A6%9C%E0%A6%A8%E0%A7%8D%E0%A6%AF%20AI%20automation%20%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener"><b>WhatsApp-এ message দিন</b></a></p>
+  </div>
+</div>
+
 <script>
 document.getElementById('bdLeadForm').addEventListener('submit',async function(e){e.preventDefault();
 var st=document.getElementById('bdLeadStatus');st.textContent='পাঠানো হচ্ছে…';
@@ -527,6 +579,7 @@ if(!r.ok)throw new Error('bad');
 st.textContent='ধন্যবাদ! আপনার তথ্য পৌঁছেছে — আমরা WhatsApp-এ যোগাযোগ করবো।';e.target.reset();}
 catch(err){st.innerHTML='দুঃখিত, পাঠানো যায়নি। সরাসরি <a href="https://wa.me/8801307261565?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%B8%E0%A6%BE%E0%A6%B0%20%E0%A6%9C%E0%A6%A8%E0%A7%8D%E0%A6%AF%20AI%20automation%20%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">WhatsApp করুন</a>।';}});
 </script>
+<script src="/assets/instant-solution.js?v=20261224is1" defer></script>
 <script src="/assets/voice-assistant.js?v=20261224va3" defer></script>
 </body>
 </html>
