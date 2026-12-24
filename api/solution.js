@@ -132,9 +132,40 @@ function validateSolution(raw) {
   return { key, supportingKey, steps, result };
 }
 
+let cachedModels = null;
+async function listModels(key) {
+  if (cachedModels) return cachedModels;
+  try {
+    const r = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",
+      { headers: { "x-goog-api-key": key } }
+    );
+    if (!r.ok) return MODELS;
+    const data = await r.json();
+    const names = (data.models || [])
+      .filter((m) =>
+        (m.supportedGenerationMethods || []).includes("generateContent") &&
+        /flash/i.test(m.name) &&
+        !/live|tts|image|audio|embedding|translate/i.test(m.name))
+      .map((m) => m.name.replace(/^models\//, ""));
+    // Prefer plain flash (not lite/preview/exp), newest-looking first.
+    names.sort((a, b) => {
+      const score = (n) =>
+        (/lite|preview|exp|thinking/i.test(n) ? 10 : 0) -
+        (parseFloat((n.match(/gemini-([0-9.]+)/) || [])[1]) || 0);
+      return score(a) - score(b);
+    });
+    cachedModels = names.length ? names.slice(0, 5) : MODELS;
+  } catch (e) {
+    return MODELS;
+  }
+  return cachedModels;
+}
+
 async function callGemini(key, prompt) {
   let lastStatus = 0;
-  for (const model of MODELS) {
+  const models = process.env.GEMINI_TEXT_MODEL ? MODELS : await listModels(key);
+  for (const model of models) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 25000);
     let r;
