@@ -15,6 +15,12 @@
 - [Digital Marketing](https://rank-vai-creation.vercel.app/services/digital-marketing/): Google and Facebook ads plus the creative work behind them — video, graphics and content writing — from one team.
 
 - [AI Automation Agency Bangladesh](https://rank-vai-creation.vercel.app/bangladesh/): Bangla AI chatbot, AI voice agent and n8n automation for Bangladeshi businesses, since 2017, with live voice demo.
+- [E-commerce AI Agent Bangladesh](https://rank-vai-creation.vercel.app/bangladesh/ecommerce/)
+- [Hospital & Clinic AI Receptionist Bangladesh](https://rank-vai-creation.vercel.app/bangladesh/hospital-clinic/)
+- [Restaurant Order Automation Bangladesh](https://rank-vai-creation.vercel.app/bangladesh/restaurant/)
+- [Real Estate Lead Agent Bangladesh](https://rank-vai-creation.vercel.app/bangladesh/real-estate/)
+- [Education Admission Agent Bangladesh](https://rank-vai-creation.vercel.app/bangladesh/education/)
+- [WhatsApp & Messenger Automation Bangladesh](https://rank-vai-creation.vercel.app/bangladesh/whatsapp-messenger/)
 
 ## Trust & policies
 

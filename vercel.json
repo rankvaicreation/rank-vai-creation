@@ -161,6 +161,36 @@
       "source": "/ai-automation-agency-bangladesh/",
       "destination": "/bangladesh/",
       "statusCode": 308
+    },
+    {
+      "source": "/bangladesh/ecommerce",
+      "destination": "/bangladesh/ecommerce/",
+      "permanent": true
+    },
+    {
+      "source": "/bangladesh/hospital-clinic",
+      "destination": "/bangladesh/hospital-clinic/",
+      "permanent": true
+    },
+    {
+      "source": "/bangladesh/restaurant",
+      "destination": "/bangladesh/restaurant/",
+      "permanent": true
+    },
+    {
+      "source": "/bangladesh/real-estate",
+      "destination": "/bangladesh/real-estate/",
+      "permanent": true
+    },
+    {
+      "source": "/bangladesh/education",
+      "destination": "/bangladesh/education/",
+      "permanent": true
+    },
+    {
+      "source": "/bangladesh/whatsapp-messenger",
+      "destination": "/bangladesh/whatsapp-messenger/",
+      "permanent": true
     }
   ]
 }

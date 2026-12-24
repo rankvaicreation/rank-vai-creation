@@ -155,6 +155,30 @@ footer{padding:18px 0 34px;color:var(--muted);font-size:14px;text-align:center}
   .sticky-cta a{flex:1;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* big mic interface */
+.mic-card{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);border-radius:22px;padding:26px;margin-top:28px;max-width:680px}
+.mic-top{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.mic-orb{position:relative;width:118px;height:118px;flex:none;display:flex;align-items:center;justify-content:center}
+.mic-orb .ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.55);animation:micpulse 2.2s ease-out infinite}
+.mic-orb .ring:nth-child(2){animation-delay:.7s}.mic-orb .ring:nth-child(3){animation-delay:1.4s}
+@keyframes micpulse{0%{transform:scale(.62);opacity:.9}100%{transform:scale(1.18);opacity:0}}
+.mic-btn{position:relative;z-index:1;width:82px;height:82px;border-radius:50%;border:0;background:#fff;color:#043d2d;font-size:36px;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.wave{display:flex;gap:4px;align-items:center;height:34px;margin:14px 0 4px}
+.wave i{width:5px;border-radius:3px;background:#7fe3b8;animation:wave 1.1s ease-in-out infinite}
+.wave i:nth-child(odd){animation-delay:.15s}.wave i:nth-child(3n){animation-delay:.3s}
+@keyframes wave{0%,100%{height:8px}50%{height:30px}}
+.chat-ex{margin-top:16px;display:grid;gap:8px;max-width:560px}
+.bubble{padding:10px 14px;border-radius:16px;font-size:15.5px;line-height:1.5}
+.bubble.user{background:rgba(255,255,255,.92);color:#10231b;border-bottom-left-radius:4px;justify-self:start}
+.bubble.ai{background:rgba(4,61,45,.55);color:#eef7f1;border:1px solid rgba(255,255,255,.3);border-bottom-right-radius:4px;justify-self:end}
+.benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:26px;max-width:860px}
+.benefit{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px}
+.benefit b{display:block;color:#fff}.benefit span{font-size:14px;color:#cdeeda}
+.case-flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;font-size:14.5px}
+.case-flow span{background:var(--green-soft);color:var(--green);font-weight:700;border-radius:999px;padding:4px 12px}
+@media (prefers-reduced-motion:reduce){.mic-orb .ring,.wave i{animation:none}}
+
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "AI chatbot কি সত্যিই বাংলায় কথা বলতে পারে?", "acceptedAnswer": {"@type": "Answer", "text": "হ্যাঁ। আমাদের Bangla AI chatbot বাংলা, English আর Banglish — তিনভাবেই customer-এর প্রশ্ন বুঝে উত্তর দিতে পারে। বিশ্বাস না হলে website-এর live voice assistant-এর সাথে নিজে বাংলায় কথা বলে দেখুন।"}}, {"@type": "Question", "name": "আমার ব্যবসা ছোট — AI automation কি আমার জন্য?", "acceptedAnswer": {"@type": "Answer", "text": "ছোট ব্যবসার জন্যই এটা সবচেয়ে কাজের। রাতে customer message দিলে উত্তর না পেয়ে অন্য দোকানে চলে যায় — WhatsApp chatbot সেই customer ধরে রাখে, যখন আপনি ঘুমাচ্ছেন তখনও।"}}, {"@type": "Question", "name": "আপনারা কতদিন ধরে এই কাজ করছেন?", "acceptedAnswer": {"@type": "Answer", "text": "Rank Vai Creation ২০১৭ সাল থেকে কাজ করছে। প্রতিষ্ঠাতা Sohel Ahmed Outsourcing Institute-এ ২০১৯–২০২৪ trainer ছিলেন, একসাথে ৯০০ ছাত্র পর্যন্ত পড়িয়েছেন।"}}, {"@type": "Question", "name": "Sample demo গুলোই কি আমার ব্যবসায় বসিয়ে দেবেন?", "acceptedAnswer": {"@type": "Answer", "text": "না। Sample গুলো শুধু ধারণা পাওয়ার জন্য demo। আপনার কাজ আপনার ব্যবসার তথ্য, দাম আর নিয়ম দিয়ে নতুন করে সাজিয়ে বানানো হবে।"}}, {"@type": "Question", "name": "শুরু করতে কী করতে হবে?", "acceptedAnswer": {"@type": "Answer", "text": "WhatsApp-এ একটা message দিন — আপনার ব্যবসা কী আর কোন সমস্যাটা সমাধান করতে চান, সেটুকুই যথেষ্ট। Free consultation-এ আমরা শুনে প্রস্তাব দেবো, কোনো বাধ্যবাধকতা নেই।"}}]}</script>
@@ -166,18 +190,38 @@ footer{padding:18px 0 34px;color:var(--muted);font-size:14px;text-align:center}
   <div class="wrap">
     <div class="brand"><span class="dot"></span> Rank Vai Creation <span>· Mirpur, Kushtia, বাংলাদেশ</span></div>
     <h1>AI Automation Agency in Bangladesh
-      <span class="bn">আপনার ব্যবসার Customer Support ও বারবারের কাজ চালান AI দিয়ে — ২৪ ঘণ্টা, বাংলায়।</span>
+      <span class="bn">আপনার ব্যবসায় প্রতিদিন কত Customer Message আসে?</span>
     </h1>
-    <p class="sub">WhatsApp, Messenger, Website ও Phone-এর জন্য AI Chatbot, Voice Agent এবং n8n Automation তৈরি করি। Customer-এর প্রশ্নের উত্তর, Lead সংগ্রহ, Appointment ও Order Management — সবকিছু আরও সহজ করুন। ২০১৭ সাল থেকে কাজ করছি; কথা বিশ্বাস করতে হবে না, live demo নিজে যাচাই করুন।</p>
+    <p class="sub">AI দিয়ে Customer Support, Order এবং Lead Management সহজ করুন — ২৪ ঘণ্টা, বাংলায়। WhatsApp, Messenger, Website ও Phone-এর জন্য AI Chatbot, Voice Agent এবং n8n Automation তৈরি করি। ২০১৭ সাল থেকে কাজ করছি; কথা বিশ্বাস করতে হবে না, নিচে AI Assistant-এর সঙ্গে সরাসরি কথা বলে যাচাই করুন।</p>
     <div class="cta-row">
       <a class="btn btn-solid" href="https://wa.me/8801307261565?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%B8%E0%A6%BE%E0%A6%B0%20%E0%A6%9C%E0%A6%A8%E0%A7%8D%E0%A6%AF%20AI%20automation%20%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">আমার ব্যবসার জন্য Solution চাই</a>
       <button type="button" class="btn btn-ghost" data-rvc-voice="bn" style="background:transparent;cursor:pointer;font:inherit">Live AI Demo দেখুন</button>
     </div>
-    <div style="background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);border-radius:18px;padding:22px;margin-top:28px;max-width:640px">
-      <h2 style="color:#fff;font-size:23px;margin:0 0 6px">আপনার AI Assistant-এর সাথে কথা বলুন</h2>
-      <p style="color:#d8ecdf;margin:0 0 14px">বাংলায় বলুন, আপনার ব্যবসার জন্য কী ধরনের AI Solution প্রয়োজন। কথা শেষে assistant আপনার ব্যবসা অনুযায়ী একটি <b>personalized proposal</b> তৈরি করে screen-এ দেখাবে — copy করে রাখতে বা WhatsApp-এ পাঠাতে পারবেন।</p>
-      <button type="button" class="btn btn-solid" data-rvc-voice="bn" style="border:0;cursor:pointer;font:inherit">🎙 Start Voice Conversation</button>
-      <p style="color:#cdeeda;font-size:14px;margin:12px 0 0">বাংলা · English · Banglish — সম্পূর্ণ free, microphone শুধু call-এর সময় ব্যবহৃত হয়।</p>
+    <div class="mic-card">
+      <div class="mic-top">
+        <div class="mic-orb" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="ring"></span>
+          <button type="button" class="mic-btn" data-rvc-voice="bn" aria-label="AI Assistant-এর সঙ্গে কথা শুরু করুন">🎙</button></div>
+        <div style="flex:1;min-width:240px">
+          <h2 style="color:#fff;font-size:25px;margin:0 0 6px">AI Assistant-এর সঙ্গে সরাসরি কথা বলুন</h2>
+          <p style="color:#d8ecdf;margin:0">বাংলায় বলুন আপনার ব্যবসার সমস্যাটা — assistant শুনবে, প্রয়োজনে সঠিক page-এ নিয়ে যাবে, আর কথা শেষে আপনার ব্যবসা অনুযায়ী <b>personalized proposal</b> তৈরি করে screen-এ দেখাবে।</p>
+          <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p style="color:#cdeeda;font-size:14px;margin:4px 0 0">● Listening… বাংলা · English · Banglish — সম্পূর্ণ free</p>
+        </div>
+      </div>
+      <div class="chat-ex" aria-label="কথোপকথনের উদাহরণ">
+        <p class="bubble user">“আমার online shop আছে, রাতে WhatsApp message-এর উত্তর দেওয়া হয় না।”</p>
+        <p class="bubble ai">“বুঝেছি। আপনার জন্য WhatsApp AI chatbot সাজানো যায় — রাতেও customer-এর প্রশ্নের উত্তর ও order নেবে। Proposal বানিয়ে দিই?”</p>
+      </div>
+      <div class="cta-row" style="margin-top:18px">
+        <button type="button" class="btn btn-solid" data-rvc-voice="bn" style="border:0;cursor:pointer;font:inherit">🎙 Start Voice Conversation</button>
+        <a class="btn btn-ghost" href="#lead">আমার ব্যবসার জন্য Solution চাই</a>
+      </div>
+    </div>
+    <div class="benefits">
+      <div class="benefit"><b>২৪/৭ Support</b><span>Customer Query-এর উত্তর, রাতেও</span></div>
+      <div class="benefit"><b>Automation</b><span>Order ও Lead Management auto</span></div>
+      <div class="benefit"><b>Voice Agent</b><span>বাংলায় কথা বলা AI receptionist</span></div>
+      <div class="benefit"><b>Business Growth</b><span>সময় বাঁচে, customer হারায় না</span></div>
     </div>
     <div class="stats">
       <div class="stat"><b>২০১৭</b><span>সাল থেকে কাজ করছি</span></div>
@@ -284,12 +328,12 @@ footer{padding:18px 0 34px;color:var(--muted);font-size:14px;text-align:center}
     <h2>Industry অনুযায়ী AI Demo</h2>
     <p class="lead">নিচের demo গুলো sample — আপনার ব্যবসার তথ্য দিয়ে সাজিয়ে বানানো হবে। নিজের ব্যবসার ধরন বেছে দেখুন কোন সমস্যা সমাধান হয়।</p>
     <div class="grid">
-      <article class="card"><span class="tag">E-commerce</span><h3>E-commerce AI Agent</h3><p><b>সমস্যা:</b> Facebook inbox-এ order ও product query জমে থাকে।</p><p><b>আপনার ব্যবসায়:</b> Order collection, product query ও delivery update automation।</p><p><a href="/samples/">Live Demo দেখুন →</a></p></article>
-      <article class="card"><span class="tag">Hospital &amp; Clinic</span><h3>Hospital &amp; Clinic AI Receptionist</h3><p><b>সমস্যা:</b> ফোন ব্যস্ত থাকলে appointment miss হয়।</p><p><b>আপনার ব্যবসায়:</b> AI receptionist, appointment booking ও patient query।</p><p><a href="/samples/">Live Demo দেখুন →</a></p></article>
-      <article class="card"><span class="tag">Restaurant</span><h3>Restaurant Order Automation</h3><p><b>সমস্যা:</b> ব্যস্ত সময়ে order নেওয়া ও reservation সামলানো কঠিন।</p><p><b>আপনার ব্যবসায়:</b> AI order assistant, reservation ও customer support।</p><p><a href="/samples/">Live Demo দেখুন →</a></p></article>
-      <article class="card"><span class="tag">Real Estate</span><h3>Real Estate Lead Agent</h3><p><b>সমস্যা:</b> আগ্রহী buyer-এর lead হারিয়ে যায়।</p><p><b>আপনার ব্যবসায়:</b> Lead সংগ্রহ, যোগ্যতা যাচাই ও follow-up।</p><p><a href="/samples/ai-real-estate-agent-team/">Live Demo দেখুন →</a></p></article>
-      <article class="card"><span class="tag">Education</span><h3>Education Admission Agent</h3><p><b>সমস্যা:</b> ভর্তির একই প্রশ্ন বারবার আসে।</p><p><b>আপনার ব্যবসায়:</b> Course তথ্য, admission query ও lead সংগ্রহ।</p><p><a href="/samples/">Live Demo দেখুন →</a></p></article>
-      <article class="card"><span class="tag">WhatsApp &amp; Messenger</span><h3>WhatsApp &amp; Messenger Automation</h3><p><b>সমস্যা:</b> রাতে message-এর উত্তর না পেয়ে customer চলে যায়।</p><p><b>আপনার ব্যবসায়:</b> ২৪ ঘণ্টা auto-reply, lead capture ও order update।</p><p><a href="/services/facebook-whatsapp-automation/">Live Demo দেখুন →</a></p></article>
+      <article class="card"><span class="tag">E-commerce</span><h3>E-commerce AI Agent</h3><p><b>সমস্যা:</b> Facebook inbox-এ order ও product query জমে থাকে।</p><p><b>আপনার ব্যবসায়:</b> Order collection, product query ও delivery update automation।</p><p><a href="/bangladesh/ecommerce/">আপনার ব্যবসার page দেখুন →</a></p></article>
+      <article class="card"><span class="tag">Hospital &amp; Clinic</span><h3>Hospital &amp; Clinic AI Receptionist</h3><p><b>সমস্যা:</b> ফোন ব্যস্ত থাকলে appointment miss হয়।</p><p><b>আপনার ব্যবসায়:</b> AI receptionist, appointment booking ও patient query।</p><p><a href="/bangladesh/hospital-clinic/">আপনার ব্যবসার page দেখুন →</a></p></article>
+      <article class="card"><span class="tag">Restaurant</span><h3>Restaurant Order Automation</h3><p><b>সমস্যা:</b> ব্যস্ত সময়ে order নেওয়া ও reservation সামলানো কঠিন।</p><p><b>আপনার ব্যবসায়:</b> AI order assistant, reservation ও customer support।</p><p><a href="/bangladesh/restaurant/">আপনার ব্যবসার page দেখুন →</a></p></article>
+      <article class="card"><span class="tag">Real Estate</span><h3>Real Estate Lead Agent</h3><p><b>সমস্যা:</b> আগ্রহী buyer-এর lead হারিয়ে যায়।</p><p><b>আপনার ব্যবসায়:</b> Lead সংগ্রহ, যোগ্যতা যাচাই ও follow-up।</p><p><a href="/bangladesh/real-estate/">আপনার ব্যবসার page দেখুন →</a></p></article>
+      <article class="card"><span class="tag">Education</span><h3>Education Admission Agent</h3><p><b>সমস্যা:</b> ভর্তির একই প্রশ্ন বারবার আসে।</p><p><b>আপনার ব্যবসায়:</b> Course তথ্য, admission query ও lead সংগ্রহ।</p><p><a href="/bangladesh/education/">আপনার ব্যবসার page দেখুন →</a></p></article>
+      <article class="card"><span class="tag">WhatsApp &amp; Messenger</span><h3>WhatsApp &amp; Messenger Automation</h3><p><b>সমস্যা:</b> রাতে message-এর উত্তর না পেয়ে customer চলে যায়।</p><p><b>আপনার ব্যবসায়:</b> ২৪ ঘণ্টা auto-reply, lead capture ও order update।</p><p><a href="/bangladesh/whatsapp-messenger/">আপনার ব্যবসার page দেখুন →</a></p></article>
     </div>
   </section>
 
@@ -320,6 +364,31 @@ footer{padding:18px 0 34px;color:var(--muted);font-size:14px;text-align:center}
     <div class="proof" style="margin-top:26px">
       <div class="proof-item" style="display:flex;gap:16px;align-items:center"><img src="/images/founder.webp" alt="Sohel Ahmed, Founder ও CEO, Rank Vai Creation" loading="lazy" style="width:92px;height:92px;object-fit:cover;border-radius:14px;flex:none"><div><h3>Sohel Ahmed — Founder ও CEO</h3><p>Mirpur, Kushtia থেকে ২০১৭ সাল থেকে Rank Vai Creation চালাচ্ছেন। Outsourcing Institute-এ ২০১৯–২০২৪ trainer ছিলেন; এক ব্যাচে একসাথে ৯০০ পর্যন্ত ছাত্র পড়িয়েছেন — মানে ৯০০ সংখ্যাটা একসাথে বসা ছাত্রের, মোট ছাত্রের নয়।</p></div></div>
       <div class="proof-item"><h3>কাজ দেওয়ার পর যা পাবেন</h3><p>Free consultation → পরিষ্কার plan → build → আপনার সাথে test → সহজ guide সহ handover → ১৪ দিনের free bug-fix। দাম ও সময় free consultation-এর পর সঠিক scope অনুযায়ী ঠিক হবে।</p></div>
+    </div>
+  </section>
+
+  <section id="case-study">
+    <p class="kicker">Case Study — সৎভাবে</p>
+    <h2>আসল কাজ: Hospital website, Problem → Solution → Live</h2>
+    <p class="lead">আমরা বানানো result-এর সংখ্যা দিই না। যা সত্যি করা হয়েছে আর এখন live আছে, সেটাই দেখুন — নিজে খুলে যাচাই করুন।</p>
+    <div class="grid">
+      <article class="card"><span class="tag">আসল client কাজ · Live</span><h3>Salauddin Hospital ও Lion Abadal Hospital website</h3>
+      <p><b>Problem:</b> patient-এর department, doctor ও জরুরি তথ্য phone-এ সহজে ও দ্রুত পাওয়া।</p>
+      <p><b>Solution:</b> পরিষ্কার, phone-friendly website — department, doctor ও patient information সাজিয়ে।</p>
+      <div class="case-flow"><span>Patient আসে</span>→<span>Department খোঁজে</span>→<span>Doctor ও তথ্য পায়</span>→<span>যোগাযোগ করে</span></div>
+      <p><b>Result:</b> দুটো website-ই এখন live — ফলাফলের সংখ্যা আমরা দাবি করি না, live site দেখেই বিচার করুন।</p>
+      <p style="margin-top:10px"><a href="https://salauddinhospital.com" target="_blank" rel="noopener">salauddinhospital.com →</a><br><a href="https://lionabadalhospital.com" target="_blank" rel="noopener">lionabadalhospital.com →</a></p></article>
+      <article class="card"><span class="tag">নিজেদের live system</span><h3>এই website-এর AI Voice Agent</h3>
+      <p><b>Problem:</b> visitor-এর প্রশ্নের উত্তর ও lead সংগ্রহ, মানুষ ছাড়াই, বাংলায়।</p>
+      <p><b>Solution:</b> voice assistant কথা বলে, page navigate করে, personalized proposal বানায়, lead Sheet + email-এ পাঠায়।</p>
+      <div class="case-flow"><span>Visitor কথা বলে</span>→<span>AI বোঝে</span>→<span>Proposal তৈরি</span>→<span>Lead পৌঁছায়</span></div>
+      <p><b>Result:</b> এই page-এই এখন live — উপরে mic-এ চাপ দিয়ে নিজে পরীক্ষা করুন।</p>
+      <p style="margin-top:10px"><button type="button" class="btn btn-green" data-rvc-voice="bn" style="border:0;cursor:pointer;font:inherit">Live Demo — কথা বলুন</button></p></article>
+      <article class="card"><span class="tag">নিজেদের workflow</span><h3>n8n SEO audit workflow</h3>
+      <p><b>Problem:</b> প্রতি সপ্তাহে website-এর SEO অবস্থা হাতে check করা সময়সাপেক্ষ।</p>
+      <p><b>Solution:</b> n8n workflow — Search Console ও PageSpeed data নিয়ে AI report তৈরি করে।</p>
+      <div class="case-flow"><span>Schedule</span>→<span>Search Console</span>→<span>PageSpeed</span>→<span>AI Report</span>→<span>Sheets + Gmail</span></div>
+      <p><b>Result:</b> আমাদের নিজের site এই workflow দিয়েই নিয়মিত audit হয়। আপনার ব্যবসার জন্যও এমন workflow সাজানো যায়।</p></article>
     </div>
   </section>
 
