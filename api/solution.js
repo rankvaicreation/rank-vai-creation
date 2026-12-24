@@ -5,9 +5,13 @@
 // services below (same keys/names as assets/instant-solution.js), Bangla
 // explanation, NO price, NO delivery date, NO invented numbers/results.
 // Outside services / unclear / gibberish -> honest "generic" consultation.
-// The API key stays server-side in GEMINI_API_KEY (same key as the voice
-// assistant). Any failure returns an error and the browser silently
-// falls back to the rule-based solver, so the form never breaks.
+// API keys stay server-side. Key pool (Janu's idea, 24 Dec 2026):
+// GEMINI_SOLUTION_API_KEYS (comma-separated, tried in order), then
+// GEMINI_SOLUTION_API_KEY, then the voice assistant's GEMINI_API_KEY
+// last. When one key's quota ends (429) the next key is tried
+// immediately; only after every key is exhausted does the browser
+// silently fall back to the rule-based solver, so the form never
+// breaks. Keys are never logged or returned.
 // Only business type + problem text are sent to Gemini — no name,
 // no phone, no IP, no visitor intel.
 
@@ -173,83 +177,132 @@ async function listModels(key) {
   return cachedModels;
 }
 
-async function callGemini(key, prompt, isRetry) {
+// Build the key pool from env, in priority order, deduped.
+// GEMINI_SOLUTION_API_KEYS: comma-separated pool for this form.
+// GEMINI_SOLUTION_API_KEY: single dedicated key (older setup).
+// GEMINI_API_KEY: voice assistant's key, last resort only.
+function buildKeyPool(env) {
+  env = env || process.env;
+  const pool = [];
+  const add = (k) => {
+    k = String(k || "").trim();
+    if (k && !pool.includes(k)) pool.push(k);
+  };
+  String(env.GEMINI_SOLUTION_API_KEYS || "").split(",").forEach(add);
+  add(env.GEMINI_SOLUTION_API_KEY);
+  add(env.GEMINI_API_KEY);
+  return pool;
+}
+
+// One Gemini attempt with one key + one model. Never logs the key.
+async function tryGeminiOnce(key, model, prompt, fetchImpl) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 10000);
+  let r;
+  try {
+    r = await fetchImpl(
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.4,
+            maxOutputTokens: 900,
+            thinkingConfig: { thinkingBudget: 0 },
+            responseMimeType: "application/json",
+          },
+        }),
+        signal: ctrl.signal,
+      }
+    );
+  } catch (e) {
+    clearTimeout(timer);
+    return { status: 0 };
+  }
+  clearTimeout(timer);
+  if (!r.ok) return { status: r.status };
+  const data = await r.json().catch(() => null);
+  const text =
+    data &&
+    data.candidates &&
+    data.candidates[0] &&
+    data.candidates[0].content &&
+    data.candidates[0].content.parts &&
+    data.candidates[0].content.parts.map((p) => p.text || "").join("");
+  if (!text) return { status: r.status, error: "empty" };
+  let parsed = null;
+  try {
+    parsed = JSON.parse(text);
+  } catch (e) {
+    const m = text.match(/\{[\s\S]*\}/);
+    if (m) {
+      try { parsed = JSON.parse(m[0]); } catch (e2) { parsed = null; }
+    }
+  }
+  const sol = validateSolution(parsed);
+  if (!sol) return { status: r.status, error: "invalid" };
+  return { status: r.status, solution: sol, model };
+}
+
+// Key-pool rotation: for each model (best first), try every key in
+// order. A 429 (that key's quota for this model is exhausted), a
+// transient 5xx, a network error, or a bad-key 4xx moves straight to
+// the next key. A 404 means the model is not available, so skip to
+// the next model. Only when every key x model combination fails do
+// we give up and let the browser use the rule-based fallback.
+async function callGeminiPool(keys, prompt, opts) {
+  opts = opts || {};
+  const fetchImpl = opts.fetchImpl || fetch;
+  const models = (cachedModels || MODELS).slice();
+  // Time budget: with many keys, rotation must not keep the visitor
+  // waiting past the browser timeout; after the budget, fall back.
+  const deadline = Date.now() + (opts.timeBudgetMs != null ? opts.timeBudgetMs : 35000);
   let lastStatus = 0;
   const statuses = [];
-  const models = cachedModels || MODELS;
   for (const model of models) {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 10000);
-    let r;
-    try {
-      r = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: {
-              temperature: 0.4,
-              maxOutputTokens: 900,
-              thinkingConfig: { thinkingBudget: 0 },
-              responseMimeType: "application/json",
-            },
-          }),
-          signal: ctrl.signal,
-        }
-      );
-    } catch (e) {
-      clearTimeout(timer);
-      lastStatus = 0;
-      continue;
-    }
-    clearTimeout(timer);
-    lastStatus = r.status;
-    statuses.push(model + ":" + r.status);
-    if (r.status === 404) continue; // model not on this key, try next
-    if (!r.ok) {
-      // 429 = this model's free quota is exhausted; other models have
-      // separate quota buckets, so try the next model instead of
-      // giving up on AI entirely. Same for transient 5xx.
-      if (r.status === 429 || r.status >= 500) continue;
-      return { error: "upstream", status: r.status };
-    }
-    const data = await r.json().catch(() => null);
-    const text =
-      data &&
-      data.candidates &&
-      data.candidates[0] &&
-      data.candidates[0].content &&
-      data.candidates[0].content.parts &&
-      data.candidates[0].content.parts.map((p) => p.text || "").join("");
-    if (!text) return { error: "empty" };
-    let parsed = null;
-    try {
-      parsed = JSON.parse(text);
-    } catch (e) {
-      const m = text.match(/\{[\s\S]*\}/);
-      if (m) {
-        try { parsed = JSON.parse(m[0]); } catch (e2) { parsed = null; }
+    for (let ki = 0; ki < keys.length; ki++) {
+      if (Date.now() > deadline) {
+        return { error: "no_model", status: lastStatus, statuses };
       }
+      const out = await tryGeminiOnce(keys[ki], model, prompt, fetchImpl);
+      lastStatus = out.status;
+      statuses.push("k" + (ki + 1) + "/" + model + ":" + out.status);
+      if (out.solution) {
+        cachedModels = [model].concat((cachedModels || []).filter((m) => m !== model));
+        return { solution: out.solution, model, keyIndex: ki };
+      }
+      if (out.status === 404) break; // model unavailable, next model
+      // 429 quota / 5xx / network / bad key / empty / invalid:
+      // rotate to the next key immediately.
     }
-    const sol = validateSolution(parsed);
-    if (!sol) return { error: "invalid" };
-    cachedModels = [model].concat((cachedModels || []).filter((m) => m !== model));
-    return { solution: sol, model };
   }
-  if (!cachedModels && !process.env.GEMINI_TEXT_MODEL) {
-    const discovered = await listModels(key);
-    if (!isRetry && discovered.length) {
+  // Every model 404'd and we never discovered this key's model list:
+  // discover once, then retry the pool with the discovered models.
+  if (
+    !opts.isRetry &&
+    !cachedModels &&
+    !process.env.GEMINI_TEXT_MODEL &&
+    statuses.length &&
+    statuses.every((x) => x.endsWith(":404"))
+  ) {
+    const discovered = await listModels(keys[0]);
+    if (discovered.length) {
       cachedModels = discovered;
-      return callGemini(key, prompt);
+      return callGeminiPool(keys, prompt, Object.assign({}, opts, { isRetry: true }));
     }
   }
-  // All models quota-exhausted (429): one short-backoff retry of the
-  // whole chain, per-minute quota may have reset.
-  if (!isRetry && statuses.length && statuses.every((x) => x.endsWith(":429") || x.endsWith(":404"))) {
-    await new Promise((res2) => setTimeout(res2, 2500));
-    return callGemini(key, prompt, true);
+  // All keys quota-exhausted (429): one short-backoff retry of the
+  // whole pool, per-minute quota may have reset.
+  if (
+    !opts.isRetry &&
+    statuses.length &&
+    statuses.every((x) => x.endsWith(":429") || x.endsWith(":404"))
+  ) {
+    const delay = opts.retryDelayMs != null ? opts.retryDelayMs : 2500;
+    if (delay > 0) await new Promise((res2) => setTimeout(res2, delay));
+    return callGeminiPool(keys, prompt, Object.assign({}, opts, { isRetry: true }));
   }
   return { error: "no_model", status: lastStatus, statuses };
 }
@@ -278,14 +331,14 @@ module.exports = async (req, res) => {
   if (!problem) {
     return res.status(400).json({ error: "problem_required" });
   }
-  // Separate key for the solution form if set (own quota pool, does
-  // not compete with the voice assistant); falls back to shared key.
-  const key = process.env.GEMINI_SOLUTION_API_KEY || process.env.GEMINI_API_KEY;
-  if (!key) {
+  // Key pool: dedicated solution keys first (own quota), voice
+  // assistant's key last. Rotation on quota exhaustion.
+  const keys = buildKeyPool();
+  if (!keys.length) {
     return res.status(503).json({ error: "busy", reason: "no_key" });
   }
   const bizLabel = BIZ_LABELS[bizType] || BIZ_LABELS.other;
-  const out = await callGemini(key, buildPrompt(bizLabel, problem));
+  const out = await callGeminiPool(keys, buildPrompt(bizLabel, problem));
   if (!out.solution) {
     return res.status(503).json({ error: "busy", reason: out.error, upstream: out.status || 0, statuses: out.statuses || [] });
   }
@@ -304,4 +357,11 @@ module.exports = async (req, res) => {
 };
 
 // Exported for local tests only.
-module.exports._test = { validateSolution, buildPrompt, SERVICES };
+module.exports._test = {
+  validateSolution,
+  buildPrompt,
+  buildKeyPool,
+  callGeminiPool,
+  SERVICES,
+  resetModels: () => { cachedModels = null; },
+};
