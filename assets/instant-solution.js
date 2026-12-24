@@ -129,7 +129,7 @@
     },
     {
       key: "ads",
-      strong: /ক্যাম্পেইন|ক্যাম্পেন|campaign|campeign|campain|campaing|campein|facebook ads?|meta ads?|google ads?|\bads?\b|advertis|বিজ্ঞাপন|boost|বুস্ট|promotion|প্রমোশন|ad account|pixel|targeting|টার্গেটিং|ad result|ads? থেকে|page growth|follower|ফলোয়ার|\breach\b|রিচ|customer আসে না|customer ashe na|ক্রেতা আসে না|sales? (kom|kome|nai|আসে না|কম)|বিক্রি (কম|আসে না|বাড়|বাড়)|roas|\bctr\b|marketing|মার্কেটিং|বুস্টিং|\bbust\b|boosting|ক্যাম্পেইন করা|ad chalano|বিজ্ঞাপন দেওয়া|ফেসবুক অ্যাড|facebook boost|\bsell(?:ing|s)?\b|পণ্য বিক্রি|বিক্রি (?:হচ্ছে না|হয় না|হচ্ছেনা|বাড়ানো|বাড়াতে|বাড়ানো|বাড়াতে|নেই)|bikri (?:barano|barate|hocche na|hoi na|hoy na|kom|nai)|customer (?:barano|barate|baraite|chai|asche na|ase na|বাড়ানো|বাড়াতে)|ক্রেতা (?:বাড়ানো|বাড়াতে|চাই|নেই|কম)|buyer (?:chai|barano|চাই)|more customers?|(?:order|অর্ডার)\s*(?:asche na|ase na|ashe na|আসছে না|আসে না|kom|kome|কম|nai|নেই|not coming|pachi na|পাচ্ছি না)/i,
+      strong: /ক্যাম্পেইন|ক্যাম্পেন|campaign|campeign|campain|campaing|campein|facebook ads?|meta ads?|google ads?|\bads?\b|advertis|বিজ্ঞাপন|boost|বুস্ট|promotion|প্রমোশন|ad account|pixel|targeting|টার্গেটিং|ad result|ads? থেকে|page growth|follower|ফলোয়ার|\breach\b|রিচ|customer আসে না|customer ashe na|ক্রেতা আসে না|sales? (kom|kome|nai|আসে না|কম)|বিক্রি (কম|আসে না|বাড়|বাড়)|roas|\bctr\b|marketing|মার্কেটিং|বুস্টিং|\bbust\b|boosting|ক্যাম্পেইন করা|ad chalano|বিজ্ঞাপন দেওয়া|ফেসবুক অ্যাড|facebook boost|\bsell(?:ing|s)?\b|পণ্য বিক্রি|বিক্রি (?:হচ্ছে না|হয় না|হচ্ছেনা|বাড়ানো|বাড়াতে|বাড়ানো|বাড়াতে|নেই)|bikri (?:barano|barate|hocche na|hoi na|hoy na|kom|nai)|customer (?:barano|barate|baraite|chai|asche na|ase na|বাড়ানো|বাড়াতে)|ক্রেতা (?:বাড়ানো|বাড়াতে|চাই|নেই|কম)|buyer (?:chai|barano|চাই)|more customers?|(?:order|অর্ডার)\s*(?:asche na|ase na|ashe na|আসছে না|আসে না|kom|kome|কম|nai|নেই|not coming|pachi na|পাচ্ছি না)|(?:কাস্টমার|ক্রেতা|customer|buyer|client)\s*(?:কিভাবে|কীভাবে|কেমনে|kivabe|ki vabe|kemne)?\s*(?:পাবো|পাব|পেতে|পাই না|পাচ্ছি না|পাচ্ছিনা|আসবে|বাড়াবো|pabo|pete|pai na|pachi na|pachhi na|asbe|barabo)|(?:কাস্টমার|ক্রেতা|customer)\s*(?:নেই|nai|kom)|how (?:to get|can i get|do i get) (?:more )?(?:customers?|buyers?|clients?|sales)|get (?:more )?(?:customers?|buyers?|clients?)/i,
       medium: /sale|sales|বিক্রি|(?:^|\s)সেল(?:\s|$|[,।])|buyer|ক্রেতা/i,
       weak: /customer|facebook|ফেসবুক/i,
       service: "Digital Marketing (Facebook/Google Ads + Creative)",
@@ -283,6 +283,7 @@
       [/content marketing/i, "content", 6],
       [/scrap|data collect|তালিকা|list collect|lead collect/i, "leadgen", 6],
       [/new customer|নতুন customer|নতুন ক্রেতা|নতুন লিড|new leads?/i, "leadgen", 6],
+      [/(?:কাস্টমার|ক্রেতা|customer|buyer|client)\s*(?:কিভাবে|কীভাবে|কেমনে|kivabe|ki vabe|kemne)?\s*(?:পাবো|পাব|পেতে|পাই না|পাচ্ছি না|আসবে|pabo|pete|pai na|pachi na|asbe)|how (?:to get|can i get) (?:more )?(?:customers?|buyers?|clients?)/i, "leadgen", 10],
       [/traffic|visitor (আসে না|nai|kom)|ভিজিটর (আসে না|নাই|কম)/i, "seo", 6],
       [/(?:\bapp\b|অ্যাপ বানানো)[\s\S]*(?:website|ওয়েবসাইট)|(?:website|ওয়েবসাইট)[\s\S]*(?:\bapp\b|অ্যাপ বানানো)/i, "software", 3],
       [/শিখতে (চাই )?না|shikhte na|training (chai na|na,)|course (chai na|na,)|শেখা না/i, "training", -20]

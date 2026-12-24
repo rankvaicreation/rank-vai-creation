@@ -114,6 +114,10 @@ add("website", [
 /* ---------------- ads / digital marketing ---------------- */
 add("ads", [
   "ক্যাম্পেইন", "campaign", "campeign", "Product sell", "product sell hocche na",
+  "কাস্টমার কিভাবে পেতে পারে", "কাস্টমার কিভাবে পাবো", "কাস্টমার পেতে পারি কিভাবে",
+  "customer kivabe pabo", "customer pai na", "customer pachi na",
+  "ক্রেতা কিভাবে পাবো", "কাস্টমার পাই না", "how to get more customers",
+  "get more buyers", "client kivabe pabo", "কাস্টমার আসবে কিভাবে",
   "বিক্রি হচ্ছে না", "sales কম", "sale barano", "sales barate chai",
   "customer আসে না", "customer barano", "ক্রেতা বাড়ানো", "ক্রেতা কম",
   "buyer chai", "more customers chai", "order আসছে না", "order asche na",
