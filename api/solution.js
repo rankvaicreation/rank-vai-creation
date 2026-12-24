@@ -171,8 +171,9 @@ async function listModels(key) {
   return cachedModels;
 }
 
-async function callGemini(key, prompt) {
+async function callGemini(key, prompt, isRetry) {
   let lastStatus = 0;
+  const statuses = [];
   const models = cachedModels || MODELS;
   for (const model of models) {
     const ctrl = new AbortController();
@@ -203,6 +204,7 @@ async function callGemini(key, prompt) {
     }
     clearTimeout(timer);
     lastStatus = r.status;
+    statuses.push(model + ":" + r.status);
     if (r.status === 404) continue; // model not on this key, try next
     if (!r.ok) {
       // 429 = this model's free quota is exhausted; other models have
@@ -241,7 +243,13 @@ async function callGemini(key, prompt) {
       return callGemini(key, prompt);
     }
   }
-  return { error: "no_model", status: lastStatus };
+  // All models quota-exhausted (429): one short-backoff retry of the
+  // whole chain, per-minute quota may have reset.
+  if (!isRetry && statuses.length && statuses.every((x) => x.endsWith(":429") || x.endsWith(":404"))) {
+    await new Promise((res2) => setTimeout(res2, 2500));
+    return callGemini(key, prompt, true);
+  }
+  return { error: "no_model", status: lastStatus, statuses };
 }
 
 module.exports = async (req, res) => {
@@ -268,14 +276,16 @@ module.exports = async (req, res) => {
   if (!problem) {
     return res.status(400).json({ error: "problem_required" });
   }
-  const key = process.env.GEMINI_API_KEY;
+  // Separate key for the solution form if set (own quota pool, does
+  // not compete with the voice assistant); falls back to shared key.
+  const key = process.env.GEMINI_SOLUTION_API_KEY || process.env.GEMINI_API_KEY;
   if (!key) {
     return res.status(503).json({ error: "busy", reason: "no_key" });
   }
   const bizLabel = BIZ_LABELS[bizType] || BIZ_LABELS.other;
   const out = await callGemini(key, buildPrompt(bizLabel, problem));
   if (!out.solution) {
-    return res.status(503).json({ error: "busy", reason: out.error, upstream: out.status || 0 });
+    return res.status(503).json({ error: "busy", reason: out.error, upstream: out.status || 0, statuses: out.statuses || [] });
   }
   const s = out.solution;
   return res.status(200).json({
