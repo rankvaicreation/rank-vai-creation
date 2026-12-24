@@ -33,8 +33,8 @@
     {
       key: "order",
       strong: /order|অর্ডার|delivery|ডেলিভারি|cash on|\bcod\b|অর্ডারিং|oder|ordar|ডেলিভারী|delivary/i,
-      medium: /product|পণ্য|price|দাম/i,
-      weak: /stock|স্টক/i,
+      medium: /price|দাম/i,
+      weak: /stock|স্টক|product|পণ্য/i,
       service: "WhatsApp ও Messenger Order Automation (AI Chatbot + n8n)",
       steps: [
         "Customer message দিলেই AI বাংলায় পণ্যের তথ্য, দাম আর delivery-র নিয়ম জানিয়ে order নিতে শুরু করবে — রাত হলেও।",
@@ -129,9 +129,9 @@
     },
     {
       key: "ads",
-      strong: /ক্যাম্পেইন|ক্যাম্পেন|campaign|campeign|campain|campaing|campein|facebook ads?|meta ads?|google ads?|\bads?\b|advertis|বিজ্ঞাপন|boost|বুস্ট|promotion|প্রমোশন|ad account|pixel|targeting|টার্গেটিং|ad result|ads? থেকে|page growth|follower|ফলোয়ার|\breach\b|রিচ|customer আসে না|customer ashe na|ক্রেতা আসে না|sales? (kom|kome|nai|আসে না|কম)|বিক্রি (কম|আসে না|বাড়|বাড়)|roas|\bctr\b|marketing|মার্কেটিং|বুস্টিং|bust|boosting|ক্যাম্পেইন করা|ad chalano|বিজ্ঞাপন দেওয়া|ফেসবুক অ্যাড|facebook boost/i,
-      medium: /sale|sales|বিক্রি|(?:^|\s)সেল(?:\s|$|[,।])/i,
-      weak: /customer|ক্রেতা|facebook|ফেসবুক/i,
+      strong: /ক্যাম্পেইন|ক্যাম্পেন|campaign|campeign|campain|campaing|campein|facebook ads?|meta ads?|google ads?|\bads?\b|advertis|বিজ্ঞাপন|boost|বুস্ট|promotion|প্রমোশন|ad account|pixel|targeting|টার্গেটিং|ad result|ads? থেকে|page growth|follower|ফলোয়ার|\breach\b|রিচ|customer আসে না|customer ashe na|ক্রেতা আসে না|sales? (kom|kome|nai|আসে না|কম)|বিক্রি (কম|আসে না|বাড়|বাড়)|roas|\bctr\b|marketing|মার্কেটিং|বুস্টিং|bust|boosting|ক্যাম্পেইন করা|ad chalano|বিজ্ঞাপন দেওয়া|ফেসবুক অ্যাড|facebook boost|\bsell(?:ing|s)?\b|পণ্য বিক্রি|বিক্রি (?:হচ্ছে না|হয় না|হচ্ছেনা|বাড়ানো|বাড়াতে|বাড়ানো|বাড়াতে|নেই)|bikri (?:barano|barate|hocche na|hoi na|hoy na|kom|nai)|customer (?:barano|barate|baraite|chai|asche na|ase na|বাড়ানো|বাড়াতে)|ক্রেতা (?:বাড়ানো|বাড়াতে|চাই|নেই|কম)|buyer (?:chai|barano|চাই)|more customers?|(?:order|অর্ডার)\s*(?:asche na|ase na|ashe na|আসছে না|আসে না|kom|kome|কম|nai|নেই|not coming|pachi na|পাচ্ছি না)/i,
+      medium: /sale|sales|বিক্রি|(?:^|\s)সেল(?:\s|$|[,।])|buyer|ক্রেতা/i,
+      weak: /customer|facebook|ফেসবুক/i,
       service: "Digital Marketing (Facebook/Google Ads + Creative)",
       link: "/services/digital-marketing/", linkLabel: "Digital Marketing service দেখুন",
       steps: [
