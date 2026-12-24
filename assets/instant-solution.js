@@ -316,8 +316,31 @@
     };
   }
 
+
+  /* Visitor intel parity with voice assistant (24 Dec 2026): same labels
+     and same storage keys, so Janu reads both lead emails the same way. */
+  function deviceInfoFromUA(ua, screenSize) {
+    ua = String(ua || "");
+    var type = /iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))
+      ? "tablet" : (/Mobi|iPhone|iPod|Android.*Mobile|Windows Phone/i.test(ua) ? "mobile" : "desktop");
+    var os = /Windows/i.test(ua) ? "Windows" : /Android/i.test(ua) ? "Android"
+      : /iPhone|iPad|iPod/i.test(ua) ? "iOS" : /Mac OS X/i.test(ua) ? "macOS"
+      : /Linux/i.test(ua) ? "Linux" : "unknown OS";
+    var browser = /Edg\//i.test(ua) ? "Edge" : /OPR\/|Opera/i.test(ua) ? "Opera"
+      : /SamsungBrowser/i.test(ua) ? "Samsung Internet" : /Firefox\//i.test(ua) ? "Firefox"
+      : /CriOS|Chrome\//i.test(ua) ? "Chrome" : /Safari\//i.test(ua) ? "Safari" : "unknown browser";
+    return type + ", " + browser + " on " + os + (screenSize ? ", screen " + screenSize : "");
+  }
+  function fmtDur(secs) {
+    secs = Math.max(0, Math.round(secs));
+    if (secs < 60) return secs + "s";
+    var m = Math.floor(secs / 60), r = secs % 60;
+    if (m < 60) return m + "m" + (r ? " " + r + "s" : "");
+    return Math.floor(m / 60) + "h " + (m % 60) + "m";
+  }
+
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { buildSolution: buildSolution, BIZ: BIZ };
+    module.exports = { buildSolution: buildSolution, BIZ: BIZ, deviceInfoFromUA: deviceInfoFromUA, fmtDur: fmtDur };
   }
   if (typeof document === "undefined") return;
 
@@ -333,7 +356,15 @@
       if (saved) return saved;
     } catch (e) {}
     var parts = [];
-    parts.push(document.referrer ? "Referrer: " + document.referrer : "Referrer: direct / none");
+    var ref = document.referrer || "";
+    if (ref) {
+      try {
+        var rh = new URL(ref).hostname;
+        parts.push("Referrer: " + (rh === location.hostname ? "same site (" + ref + ")" : ref));
+      } catch (e) { parts.push("Referrer: " + ref); }
+    } else {
+      parts.push("Referrer: direct / none");
+    }
     parts.push("Landing: " + location.pathname + location.search);
     try {
       var q = new URLSearchParams(location.search), utm = [];
@@ -347,18 +378,52 @@
       if (tz) parts.push("Timezone: " + tz);
     } catch (e) {}
     if (navigator.language) parts.push("Browser language: " + navigator.language);
-    return parts.join(" | ").slice(0, 600);
+    var out = parts.join(" | ").slice(0, 600);
+    try { sessionStorage.setItem("rvc-va-source", out); } catch (e) {}
+    return out;
   }
   function visitorIntel() {
-    var ua = navigator.userAgent || "";
-    var type = /Mobi|iPhone|iPod|Android.*Mobile|Windows Phone/i.test(ua) ? "mobile"
-      : /iPad|Tablet/i.test(ua) ? "tablet" : "desktop";
+    // Same storage keys as voice-assistant.js: session start, pages and
+    // repeat-visitor record are shared, never double-counted (the
+    // rvc-va-visit-counted flag guards the visit counter).
+    var sessionStart = pageStart;
+    try {
+      var t = +sessionStorage.getItem("rvc-va-session-start") || 0;
+      if (!t) { t = Date.now(); sessionStorage.setItem("rvc-va-session-start", String(t)); }
+      sessionStart = t;
+    } catch (e) {}
+    var rec = { visits: 1, firstSeen: new Date().toISOString() };
+    try {
+      var old = JSON.parse(localStorage.getItem("rvc-va-visitor") || "null");
+      var counted = sessionStorage.getItem("rvc-va-visit-counted");
+      if (old && old.firstSeen) {
+        rec.firstSeen = old.firstSeen;
+        rec.visits = (old.visits || 1) + (counted ? 0 : 1);
+      }
+      if (!counted) {
+        sessionStorage.setItem("rvc-va-visit-counted", "1");
+        localStorage.setItem("rvc-va-visitor", JSON.stringify({
+          visits: rec.visits, firstSeen: rec.firstSeen, lastSeen: new Date().toISOString()
+        }));
+      }
+    } catch (e) {}
     var pages = [];
     try { pages = JSON.parse(sessionStorage.getItem("rvc-va-pages") || "[]"); } catch (e) {}
-    if (pages[pages.length - 1] !== location.pathname) pages.push(location.pathname);
-    var secs = Math.round((Date.now() - pageStart) / 1000);
-    return ("Device: " + type + ", screen " + (window.screen ? window.screen.width + "x" + window.screen.height : "?") +
-      " | Pages viewed: " + pages.join(", ") + " | Time before submit: " + secs + "s").slice(0, 1000);
+    if (pages[pages.length - 1] !== location.pathname) {
+      pages.push(location.pathname);
+      try { sessionStorage.setItem("rvc-va-pages", JSON.stringify(pages.slice(-15))); } catch (e) {}
+    }
+    var scr = "";
+    try { scr = window.screen.width + "x" + window.screen.height; } catch (e) {}
+    var parts = ["Device: " + deviceInfoFromUA(navigator.userAgent || "", scr)];
+    parts.push(rec.visits > 1
+      ? "Repeat visitor: visit #" + rec.visits + ", first seen " + String(rec.firstSeen).slice(0, 10)
+      : "New visitor (first visit)");
+    parts.push("Time on site before submit: " + fmtDur((Date.now() - sessionStart) / 1000));
+    parts.push("Pages viewed before submit: " + (pages.join(" > ") || location.pathname));
+    parts.push("Current page: " + location.pathname);
+    parts.push("Language: Bangla (instant solution form)");
+    return parts.join(" | ").slice(0, 1500);
   }
 
   function init() {

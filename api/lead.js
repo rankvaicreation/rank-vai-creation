@@ -51,14 +51,33 @@ module.exports = async (req, res) => {
     source: clean(body.source, 600),
     // Visitor intel (22 Dec 2026): device/browser, pre-call pages + time,
     // repeat visitor, call duration, language spoken — all automatic.
-    intel: clean(body.intel, 1000),
+    intel: clean(body.intel, 1500),
     kind: clean(body.kind, 40) || "lead",
   };
+  // Server-side visitor location + submit time (24 Dec 2026): Vercel IP
+  // geolocation headers. City/region are approximate area only, never an
+  // exact address; absent headers are reported as not available.
+  const safeDecode = (v) => { try { return decodeURIComponent(v || ""); } catch (e) { return String(v || ""); } };
   const geoCountry = clean(req.headers["x-vercel-ip-country"], 8);
-  const geoCity = clean(decodeURIComponent(req.headers["x-vercel-ip-city"] || ""), 60);
+  const geoRegion = clean(safeDecode(req.headers["x-vercel-ip-country-region"]), 60);
+  const geoCity = clean(safeDecode(req.headers["x-vercel-ip-city"]), 60);
+  let countryName = geoCountry;
+  try {
+    if (geoCountry) countryName = new Intl.DisplayNames(["en"], { type: "region" }).of(geoCountry) || geoCountry;
+  } catch (e) { /* keep code */ }
+  lead.location = geoCountry
+    ? "Country: " + countryName + " (" + geoCountry + ")" +
+      " | Region/State: " + (geoRegion || "not available") +
+      " | City/Area (IP, approximate): " + (geoCity || "not available")
+    : "Location (IP): not available";
+  lead.submittedAt = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Dhaka", day: "2-digit", month: "short", year: "numeric",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true,
+  }).format(new Date()) + " (Asia/Dhaka)";
   if (geoCountry) {
     lead.source = (lead.source ? lead.source + " | " : "") +
-      "Country (IP): " + geoCountry + (geoCity ? " (" + geoCity + ")" : "");
+      "Country (IP): " + geoCountry +
+      (geoRegion ? ", " + geoRegion : "") + (geoCity ? " (" + geoCity + ")" : "");
   }
   if (!["lead", "meeting", "summary", "instant-solution"].includes(lead.kind)) {
     return res.status(400).json({ error: "invalid_kind" });
@@ -95,8 +114,17 @@ module.exports = async (req, res) => {
 
   // Append source to the summary too: the Apps Script email/Sheet shows
   // the summary field for sure, even if it ignores the extra source key.
-  if (lead.source) lead.summary = (lead.summary + "\nSource: " + lead.source).slice(0, 2000);
-  if (lead.intel) lead.summary = (lead.summary + "\nVisitor: " + lead.intel).slice(0, 3000);
+  // Structured visitor-intel block in the summary (the Apps Script email
+  // and Sheet always show summary), same labels as voice-agent leads.
+  const intelBlock = [
+    "",
+    "--- Visitor intel (automatic, visitor was not asked) ---",
+    "Submitted: " + lead.submittedAt,
+    lead.location,
+    lead.source ? "Source: " + lead.source : "",
+    lead.intel ? "Visitor: " + lead.intel : "",
+  ].filter(Boolean).join("\n");
+  lead.summary = (lead.summary + "\n" + intelBlock).slice(0, 5000);
 
   // 1) Google Sheets + Apps Script (free, same system as reviews).
   try {
@@ -131,6 +159,8 @@ module.exports = async (req, res) => {
         pages_viewed: lead.pages,
         visitor_source: lead.source || "(unknown)",
         visitor_intel: lead.intel || "(unknown)",
+        submitted_at: lead.submittedAt,
+        visitor_location: lead.location,
         source: "Rank Vai Creation website voice assistant",
       }),
     });
