@@ -124,6 +124,16 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";float:right;color:var(--green);font-size:22px;line-height:1}
 details[open] summary::after{content:"–"}
 details p{color:var(--muted);padding:0 0 16px;font-size:15.5px}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:26px}
+.rev{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.rev .stars{color:var(--amber);letter-spacing:2px}
+.rev p{margin:8px 0;color:var(--ink)}
+.rev span{color:var(--muted);font-size:14px}
+.lead-form{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin-top:26px;box-shadow:var(--shadow)}
+.lead-form label{display:block;font-weight:700;margin:14px 0 6px}
+.lead-form input,.lead-form select,.lead-form textarea{width:100%;min-height:48px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+.lead-form button{margin-top:20px;border:0;cursor:pointer;font:inherit}
+.form-status{margin-top:14px;font-weight:600}
 /* final */
 .final{background:var(--green-deep);color:#eef7f1;border-radius:22px;
   padding:36px 28px;margin:52px 0 20px;text-align:center}
@@ -147,20 +157,21 @@ footer{padding:18px 0 34px;color:var(--muted);font-size:14px;text-align:center}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "AI chatbot কি সত্যিই বাংলায় কথা বলতে পারে?", "acceptedAnswer": {"@type": "Answer", "text": "হ্যাঁ। আমাদের Bangla AI chatbot বাংলা, English আর Banglish — তিনভাবেই customer-এর প্রশ্ন বুঝে উত্তর দিতে পারে। বিশ্বাস না হলে website-এর live voice assistant-এর সাথে নিজে বাংলায় কথা বলে দেখুন।"}}, {"@type": "Question", "name": "আমার ব্যবসা ছোট — AI automation কি আমার জন্য?", "acceptedAnswer": {"@type": "Answer", "text": "ছোট ব্যবসার জন্যই এটা সবচেয়ে কাজের। রাতে customer message দিলে উত্তর না পেয়ে অন্য দোকানে চলে যায় — WhatsApp chatbot সেই customer ধরে রাখে, যখন আপনি ঘুমাচ্ছেন তখনও।"}}, {"@type": "Question", "name": "আপনারা কতদিন ধরে এই কাজ করছেন?", "acceptedAnswer": {"@type": "Answer", "text": "Rank Vai Creation ২০১৭ সাল থেকে কাজ করছে। প্রতিষ্ঠাতা Sohel Ahmed Outsourcing Institute-এ ২০১৯–২০২৪ trainer ছিলেন, একসাথে ৯০০ ছাত্র পর্যন্ত পড়িয়েছেন।"}}, {"@type": "Question", "name": "Sample demo গুলোই কি আমার ব্যবসায় বসিয়ে দেবেন?", "acceptedAnswer": {"@type": "Answer", "text": "না। Sample গুলো শুধু ধারণা পাওয়ার জন্য demo। আপনার কাজ আপনার ব্যবসার তথ্য, দাম আর নিয়ম দিয়ে নতুন করে সাজিয়ে বানানো হবে।"}}, {"@type": "Question", "name": "শুরু করতে কী করতে হবে?", "acceptedAnswer": {"@type": "Answer", "text": "WhatsApp-এ একটা message দিন — আপনার ব্যবসা কী আর কোন সমস্যাটা সমাধান করতে চান, সেটুকুই যথেষ্ট। Free consultation-এ আমরা শুনে প্রস্তাব দেবো, কোনো বাধ্যবাধকতা নেই।"}}]}</script>
 </head>
 <body>
 
 
 <header class="hero">
   <div class="wrap">
-    <div class="brand"><span class="dot"></span> Rank Vai Creation <span>· কুষ্টিয়া, বাংলাদেশ</span></div>
+    <div class="brand"><span class="dot"></span> Rank Vai Creation <span>· Mirpur, Kushtia, বাংলাদেশ</span></div>
     <h1>AI Automation Agency in Bangladesh
-      <span class="bn">বাংলায় কথা বলা AI chatbot আর voice agent — আপনার ব্যবসার customer-এর জন্য, ২৪ ঘণ্টা।</span>
+      <span class="bn">আপনার ব্যবসার Customer Support ও বারবারের কাজ চালান AI দিয়ে — ২৪ ঘণ্টা, বাংলায়।</span>
     </h1>
-    <p class="sub">আমরা ২০১৭ সাল থেকে বাংলাদেশি ও বিদেশি ব্যবসার জন্য AI chatbot, WhatsApp automation আর website বানিয়ে আসছি। কথা বিশ্বাস করতে হবে না — আমাদের website-এর live voice assistant-এর সাথে নিজে বাংলায় কথা বলে যাচাই করুন।</p>
+    <p class="sub">WhatsApp, Messenger, Website ও Phone-এর জন্য AI Chatbot, Voice Agent এবং n8n Automation তৈরি করি। Customer-এর প্রশ্নের উত্তর, Lead সংগ্রহ, Appointment ও Order Management — সবকিছু আরও সহজ করুন। ২০১৭ সাল থেকে কাজ করছি; কথা বিশ্বাস করতে হবে না, live demo নিজে যাচাই করুন।</p>
     <div class="cta-row">
-      <a class="btn btn-solid" href="https://wa.me/8801307261565" target="_blank" rel="noopener">Free consultation — WhatsApp করুন</a>
-      <a class="btn btn-ghost" href="/" target="_blank" rel="noopener">Live voice demo শুনুন</a>
+      <a class="btn btn-solid" href="https://wa.me/8801307261565?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%B8%E0%A6%BE%E0%A6%B0%20%E0%A6%9C%E0%A6%A8%E0%A7%8D%E0%A6%AF%20AI%20automation%20%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">আমার ব্যবসার জন্য Solution চাই</a>
+      <a class="btn btn-ghost" href="/" target="_blank" rel="noopener">Live AI Demo দেখুন</a>
     </div>
     <div class="stats">
       <div class="stat"><b>২০১৭</b><span>সাল থেকে কাজ করছি</span></div>
@@ -262,6 +273,55 @@ footer{padding:18px 0 34px;color:var(--muted);font-size:14px;text-align:center}
     </div>
   </section>
 
+  <section id="industry">
+    <p class="kicker">আপনার ব্যবসার জন্য</p>
+    <h2>Industry অনুযায়ী AI Demo</h2>
+    <p class="lead">নিচের demo গুলো sample — আপনার ব্যবসার তথ্য দিয়ে সাজিয়ে বানানো হবে। নিজের ব্যবসার ধরন বেছে দেখুন কোন সমস্যা সমাধান হয়।</p>
+    <div class="grid">
+      <article class="card"><span class="tag">E-commerce</span><h3>E-commerce AI Agent</h3><p><b>সমস্যা:</b> Facebook inbox-এ order ও product query জমে থাকে।</p><p><b>আপনার ব্যবসায়:</b> Order collection, product query ও delivery update automation।</p><p><a href="/samples/">Live Demo দেখুন →</a></p></article>
+      <article class="card"><span class="tag">Hospital &amp; Clinic</span><h3>Hospital &amp; Clinic AI Receptionist</h3><p><b>সমস্যা:</b> ফোন ব্যস্ত থাকলে appointment miss হয়।</p><p><b>আপনার ব্যবসায়:</b> AI receptionist, appointment booking ও patient query।</p><p><a href="/samples/">Live Demo দেখুন →</a></p></article>
+      <article class="card"><span class="tag">Restaurant</span><h3>Restaurant Order Automation</h3><p><b>সমস্যা:</b> ব্যস্ত সময়ে order নেওয়া ও reservation সামলানো কঠিন।</p><p><b>আপনার ব্যবসায়:</b> AI order assistant, reservation ও customer support।</p><p><a href="/samples/">Live Demo দেখুন →</a></p></article>
+      <article class="card"><span class="tag">Real Estate</span><h3>Real Estate Lead Agent</h3><p><b>সমস্যা:</b> আগ্রহী buyer-এর lead হারিয়ে যায়।</p><p><b>আপনার ব্যবসায়:</b> Lead সংগ্রহ, যোগ্যতা যাচাই ও follow-up।</p><p><a href="/samples/ai-real-estate-agent-team/">Live Demo দেখুন →</a></p></article>
+      <article class="card"><span class="tag">Education</span><h3>Education Admission Agent</h3><p><b>সমস্যা:</b> ভর্তির একই প্রশ্ন বারবার আসে।</p><p><b>আপনার ব্যবসায়:</b> Course তথ্য, admission query ও lead সংগ্রহ।</p><p><a href="/samples/">Live Demo দেখুন →</a></p></article>
+      <article class="card"><span class="tag">WhatsApp &amp; Messenger</span><h3>WhatsApp &amp; Messenger Automation</h3><p><b>সমস্যা:</b> রাতে message-এর উত্তর না পেয়ে customer চলে যায়।</p><p><b>আপনার ব্যবসায়:</b> ২৪ ঘণ্টা auto-reply, lead capture ও order update।</p><p><a href="/services/facebook-whatsapp-automation/">Live Demo দেখুন →</a></p></article>
+    </div>
+  </section>
+
+  <section id="real-work">
+    <p class="kicker">আসল কাজ</p>
+    <h2>Hospital website — live, নিজে দেখুন</h2>
+    <p class="lead">আমরা Salauddin Hospital ও Lion Abadal Hospital-এর public website design ও build করেছি — department, doctor ও patient information, phone-এ দ্রুত load হয়। কোনো বানানো ফলাফলের সংখ্যা আমরা দাবি করি না; live site দেখেই যাচাই করুন।</p>
+    <div class="cta-row"><a class="btn btn-green" href="https://salauddinhospital.com" target="_blank" rel="noopener">salauddinhospital.com →</a><a class="btn btn-outline" href="https://lionabadalhospital.com" target="_blank" rel="noopener">lionabadalhospital.com →</a></div>
+    <h2 style="margin-top:44px">Client review — নিজের ভাষায়, হুবহু</h2>
+    <p class="lead">★★★★★ 5.0 out of 5 · ৪টা আসল review</p>
+    <div class="rev-grid">
+      <article class="rev"><div class="stars">★★★★★</div><p>“veri good”</p><b>MD Khalil</b><br><span>Software Development</span></article>
+      <article class="rev"><div class="stars">★★★★★</div><p>“Good service provider”</p><b>Mahabub Rahman</b><br><span>Digital Marketing</span></article>
+      <article class="rev"><div class="stars">★★★★★</div><p>“Good service”</p><b>Jn thin</b><br><span>SEO Services</span></article>
+      <article class="rev"><div class="stars">★★★★★</div><p>“He is a very good service proviter”</p><b>Helal Uddin</b><br><span>AI Chatbots &amp; AI Agents</span></article>
+    </div>
+  </section>
+
+  <section id="lead">
+    <p class="kicker">Free consultation</p>
+    <h2>আপনার ব্যবসার জন্য Solution চান?</h2>
+    <p class="lead">ছোট form-টা পূরণ করুন — আমরা WhatsApp-এ যোগাযোগ করে আগে আপনার সমস্যাটা শুনবো, তারপর প্রস্তাব দেবো। কোনো বাধ্যবাধকতা নেই।</p>
+    <form class="lead-form" id="bdLeadForm">
+      <label for="bdBusiness">Business Name *</label>
+      <input id="bdBusiness" required autocomplete="organization" placeholder="আপনার ব্যবসার নাম">
+      <label for="bdType">আপনার Business Type *</label>
+      <select id="bdType" required><option value="">বেছে নিন</option><option>E-commerce / Online Shop</option><option>Hospital / Clinic</option><option>Restaurant</option><option>Real Estate</option><option>Education</option><option>Salon / Service Business</option><option>অন্যান্য</option></select>
+      <label for="bdProblem">কোন সমস্যার সমাধান চান? *</label>
+      <textarea id="bdProblem" required rows="3" placeholder="যেমন: রাতে WhatsApp message-এর উত্তর দেওয়া হয় না"></textarea>
+      <label for="bdBudget">আনুমানিক Budget</label>
+      <select id="bdBudget"><option value="">বলতে চাই না / জানি না</option><option>আলোচনা করে ঠিক করবো</option><option>ছোট করে শুরু করতে চাই</option><option>ভালো solution হলে বিনিয়োগ করবো</option></select>
+      <label for="bdWhatsapp">WhatsApp Number *</label>
+      <input id="bdWhatsapp" required inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX">
+      <button class="btn btn-green" type="submit">Solution-এর জন্য পাঠান</button>
+      <p class="form-status" id="bdLeadStatus" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
   <section id="process">
     <p class="kicker">কাজের ধাপ</p>
     <h2>শুরু করা সহজ — তিনটা ধাপ</h2>
@@ -349,7 +409,7 @@ footer{padding:18px 0 34px;color:var(--muted);font-size:14px;text-align:center}
     <h2>আপনার ব্যবসার জন্য AI automation নিয়ে কথা বলি?</h2>
     <p>Free consultation-এ আগে শুনবো আপনার দরকারটা কী। দরকার না হলে সেটাও সৎভাবে বলে দেবো — ২০১৭ সাল থেকে এভাবেই কাজ করে আসছি।</p>
     <div class="cta-row">
-      <a class="btn btn-solid" href="https://wa.me/8801307261565" target="_blank" rel="noopener">WhatsApp-এ message দিন</a>
+      <a class="btn btn-solid" href="https://wa.me/8801307261565?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%B8%E0%A6%BE%E0%A6%B0%20%E0%A6%9C%E0%A6%A8%E0%A7%8D%E0%A6%AF%20AI%20automation%20%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">WhatsApp-এ message দিন</a>
       <a class="btn btn-ghost" href="tel:+8801307261565">ফোন করুন: 01307-261565</a>
     </div>
     <p class="contact-line">Email: <a href="mailto:sohel.mirpur27@gmail.com">sohel.mirpur27@gmail.com</a> · Website: <a href="/" target="_blank" rel="noopener">rank-vai-creation.vercel.app</a></p>
@@ -364,9 +424,18 @@ footer{padding:18px 0 34px;color:var(--muted);font-size:14px;text-align:center}
 </footer>
 
 <div class="sticky-cta">
-  <a class="btn btn-green" href="https://wa.me/8801307261565" target="_blank" rel="noopener">WhatsApp করুন</a>
+  <a class="btn btn-green" href="https://wa.me/8801307261565?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%B8%E0%A6%BE%E0%A6%B0%20%E0%A6%9C%E0%A6%A8%E0%A7%8D%E0%A6%AF%20AI%20automation%20%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">WhatsApp করুন</a>
   <a class="btn btn-outline" href="/" target="_blank" rel="noopener">Live demo</a>
 </div>
 
+<script>
+document.getElementById('bdLeadForm').addEventListener('submit',async function(e){e.preventDefault();
+var st=document.getElementById('bdLeadStatus');st.textContent='পাঠানো হচ্ছে…';
+var payload={name:document.getElementById('bdBusiness').value.trim(),contact:document.getElementById('bdWhatsapp').value.trim(),service:document.getElementById('bdType').value,summary:'সমস্যা: '+document.getElementById('bdProblem').value.trim()+' | Budget: '+(document.getElementById('bdBudget').value||'জানানো হয়নি'),language:'Bangla',source:'Bangladesh landing page lead form',kind:'lead'};
+try{var r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+if(!r.ok)throw new Error('bad');
+st.textContent='ধন্যবাদ! আপনার তথ্য পৌঁছেছে — আমরা WhatsApp-এ যোগাযোগ করবো।';e.target.reset();}
+catch(err){st.innerHTML='দুঃখিত, পাঠানো যায়নি। সরাসরি <a href="https://wa.me/8801307261565?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%B8%E0%A6%BE%E0%A6%B0%20%E0%A6%9C%E0%A6%A8%E0%A7%8D%E0%A6%AF%20AI%20automation%20%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">WhatsApp করুন</a>।';}});
+</script>
 </body>
 </html>
