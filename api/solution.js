@@ -219,7 +219,7 @@ module.exports = async (req, res) => {
   const bizLabel = BIZ_LABELS[bizType] || BIZ_LABELS.other;
   const out = await callGemini(key, buildPrompt(bizLabel, problem));
   if (!out.solution) {
-    return res.status(503).json({ error: "busy", reason: out.error });
+    return res.status(503).json({ error: "busy", reason: out.error, upstream: out.status || 0 });
   }
   const s = out.solution;
   return res.status(200).json({
