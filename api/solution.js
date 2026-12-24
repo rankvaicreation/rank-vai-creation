@@ -44,7 +44,8 @@ const BIZ_LABELS = {
 // try next). GEMINI_TEXT_MODEL env var overrides.
 const MODELS = process.env.GEMINI_TEXT_MODEL
   ? [process.env.GEMINI_TEXT_MODEL]
-  : ["gemini-3.5-flash", "gemini-2.5-flash", "gemini-3-flash", "gemini-2.0-flash"];
+  : ["gemini-3.5-flash", "gemini-2.5-flash", "gemini-2.5-flash-lite",
+      "gemini-2.0-flash", "gemini-2.0-flash-lite", "gemini-3-flash"];
 
 // Simple per-IP rate limit (best effort, per serverless instance),
 // same pattern as api/live-token.js.
@@ -79,6 +80,11 @@ function buildPrompt(bizLabel, problem) {
     "- If the problem is clearly outside our services (e.g. home repair,",
     "  medical advice, personal matters), or gibberish/meaningless, or too",
     "  unclear to judge, use key \"generic\" and no supporting service.",
+    "- BUT any real business problem (customers, sales, marketing,",
+    "  messages, orders, bookings, accounts, staff time, online",
+    "  presence) MUST map to the closest service above. Use generic",
+    "  ONLY for truly out-of-scope or gibberish text, never merely",
+    "  because the wording is short, vague or unusual.",
     "  Never force a service that does not fit.",
     "- Understand intent, not keywords: e.g. \"dokane lok ashe na\" (no",
     "  customers come to the shop) = ads; \"amar product kew kene na\"",
@@ -198,7 +204,13 @@ async function callGemini(key, prompt) {
     clearTimeout(timer);
     lastStatus = r.status;
     if (r.status === 404) continue; // model not on this key, try next
-    if (!r.ok) { if (r.status >= 500) continue; return { error: "upstream", status: r.status }; }
+    if (!r.ok) {
+      // 429 = this model's free quota is exhausted; other models have
+      // separate quota buckets, so try the next model instead of
+      // giving up on AI entirely. Same for transient 5xx.
+      if (r.status === 429 || r.status >= 500) continue;
+      return { error: "upstream", status: r.status };
+    }
     const data = await r.json().catch(() => null);
     const text =
       data &&

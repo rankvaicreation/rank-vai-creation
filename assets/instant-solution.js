@@ -577,7 +577,7 @@
         renderAndSend(sol, "fallback", type, problem, name, contact);
       };
       var ctrl = ("AbortController" in window) ? new AbortController() : null;
-      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 30000) : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 45000) : null;
       fetch("/api/solution", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
