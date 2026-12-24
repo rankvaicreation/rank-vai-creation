@@ -46,10 +46,16 @@ const BIZ_LABELS = {
 
 // Text models to try in order (404 = model not available on this key,
 // try next). GEMINI_TEXT_MODEL env var overrides.
+// 24 Dec 2026 live check: gemini-2.5-flash / 2.5-flash-lite /
+// 2.0-flash all 404 (retired), gemini-3.5-flash exists but was
+// overloaded (503) / timed out (status 0) on every new key. Current
+// GA models per Google docs: 3.5-flash-lite + 3.6-flash (Jul 2026),
+// 3.8-flash latest, 3.1-flash-lite, 3-flash-preview. Lite first:
+// fastest, least overloaded, plenty for this short JSON answer.
 const MODELS = process.env.GEMINI_TEXT_MODEL
   ? [process.env.GEMINI_TEXT_MODEL]
-  : ["gemini-3.5-flash", "gemini-2.5-flash", "gemini-2.5-flash-lite",
-      "gemini-2.0-flash", "gemini-2.0-flash-lite", "gemini-3-flash"];
+  : ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.1-flash-lite",
+      "gemini-3.8-flash", "gemini-3-flash-preview", "gemini-3.5-flash"];
 
 // Simple per-IP rate limit (best effort, per serverless instance),
 // same pattern as api/live-token.js.
@@ -159,12 +165,15 @@ async function listModels(key) {
       .filter((m) =>
         (m.supportedGenerationMethods || []).includes("generateContent") &&
         /flash/i.test(m.name) &&
-        !/live|tts|image|audio|embedding|translate/i.test(m.name))
+        !/live|tts|image|audio|embedding|translate/i.test(m.name) &&
+        // Retired 2.x models still appear in the list but 404 on call.
+        (parseFloat((m.name.match(/gemini-([0-9.]+)/) || [])[1]) || 0) >= 3)
       .map((m) => m.name.replace(/^models\//, ""));
-    // Prefer plain flash (not lite/preview/exp), newest-looking first.
+    // Prefer lite (fast, less overloaded), then newest plain flash;
+    // preview/exp last.
     names.sort((a, b) => {
       const score = (n) =>
-        (/lite|preview|exp|thinking/i.test(n) ? 10 : 0) -
+        (/preview|exp|thinking/i.test(n) ? 20 : /lite/i.test(n) ? 0 : 10) -
         (parseFloat((n.match(/gemini-([0-9.]+)/) || [])[1]) || 0);
       return score(a) - score(b);
     });
@@ -195,9 +204,10 @@ function buildKeyPool(env) {
 }
 
 // One Gemini attempt with one key + one model. Never logs the key.
-async function tryGeminiOnce(key, model, prompt, fetchImpl) {
+async function tryGeminiOnce(key, model, prompt, fetchImpl, timeoutMs) {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 10000);
+  // 15s: 10s aborted slow-but-valid answers (status 0 on 24 Dec).
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs || 15000);
   let r;
   try {
     r = await fetchImpl(
@@ -207,10 +217,10 @@ async function tryGeminiOnce(key, model, prompt, fetchImpl) {
         headers: { "Content-Type": "application/json", "x-goog-api-key": key },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
+          // No temperature/thinkingBudget: deprecated/removed on
+          // Gemini 3.5-flash-lite, 3.6-flash and later (Google docs).
           generationConfig: {
-            temperature: 0.4,
             maxOutputTokens: 900,
-            thinkingConfig: { thinkingBudget: 0 },
             responseMimeType: "application/json",
           },
         }),
@@ -262,11 +272,14 @@ async function callGeminiPool(keys, prompt, opts) {
   let lastStatus = 0;
   const statuses = [];
   for (const model of models) {
+    let zeros = 0; // status 0 = timeout/network on this model
     for (let ki = 0; ki < keys.length; ki++) {
-      if (Date.now() > deadline) {
+      const remaining = deadline - Date.now();
+      if (remaining <= 0) {
         return { error: "no_model", status: lastStatus, statuses };
       }
-      const out = await tryGeminiOnce(keys[ki], model, prompt, fetchImpl);
+      const out = await tryGeminiOnce(
+        keys[ki], model, prompt, fetchImpl, Math.min(15000, remaining));
       lastStatus = out.status;
       statuses.push("k" + (ki + 1) + "/" + model + ":" + out.status);
       if (out.solution) {
@@ -274,24 +287,32 @@ async function callGeminiPool(keys, prompt, opts) {
         return { solution: out.solution, model, keyIndex: ki };
       }
       if (out.status === 404) break; // model unavailable, next model
+      // Status 0 twice on one model = that model is too slow/down,
+      // not a key problem: skip to the next (faster) model instead
+      // of burning the whole time budget key by key.
+      if (out.status === 0 && ++zeros >= 2) break;
       // 429 quota / 5xx / network / bad key / empty / invalid:
       // rotate to the next key immediately.
     }
   }
-  // Every model 404'd and we never discovered this key's model list:
-  // discover once, then retry the pool with the discovered models.
+  // Nothing worked and we never discovered this key's model list:
+  // discover once, then retry the pool with the discovered models
+  // (covers future model retirements without a code change).
   if (
     !opts.isRetry &&
     !cachedModels &&
     !process.env.GEMINI_TEXT_MODEL &&
     statuses.length &&
-    statuses.every((x) => x.endsWith(":404"))
+    Date.now() < deadline
   ) {
     const discovered = await listModels(keys[0]);
-    if (discovered.length) {
+    // Only retry if discovery found a model we have not tried yet;
+    // retrying the identical list just burns quota/time.
+    if (discovered.some((m) => !models.includes(m))) {
       cachedModels = discovered;
       return callGeminiPool(keys, prompt, Object.assign({}, opts, { isRetry: true }));
     }
+    cachedModels = null; // discovery added nothing; do not pin it
   }
   // All keys quota-exhausted (429): one short-backoff retry of the
   // whole pool, per-minute quota may have reset.

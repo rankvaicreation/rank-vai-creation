@@ -56,7 +56,7 @@ const resp = (status, body) => ({ ok: status >= 200 && status < 300, status, jso
     const model = url.split("/models/")[1].split(":")[0];
     const k = opts.headers["x-goog-api-key"];
     seen.push(k + "/" + model);
-    if (model === "gemini-3.5-flash") return resp(404, {});
+    if (model === "gemini-3.5-flash-lite") return resp(404, {});
     return k === "badKey" ? resp(403, {}) : resp(200, okBody);
   };
   out = await callGeminiPool(["badKey", "goodKey"], "prompt", { fetchImpl: fetch3, retryDelayMs: 0 });
@@ -82,5 +82,21 @@ const resp = (status, body) => ({ ok: status >= 200 && status < 300, status, jso
   assert.strictEqual(payload.key, "ads");
   assert.ok(!JSON.stringify(payload).includes("envKey"), "key must never leak in response");
   console.log("handler OK: 200 ai/ads via rotated key, no key in response");
+
+  // 6. Status 0 (timeout/network) twice on first model -> skip to
+  // next model instead of trying every key on the slow model.
+  resetModels();
+  const seen6 = [];
+  const fetch6 = async (url, opts) => {
+    const model = url.split("/models/")[1].split(":")[0];
+    seen6.push(model);
+    if (model === "gemini-3.5-flash-lite") throw new Error("network down");
+    return resp(200, okBody);
+  };
+  out = await callGeminiPool(["k1", "k2", "k3", "k4"], "prompt", { fetchImpl: fetch6, retryDelayMs: 0 });
+  assert.ok(out.solution, "solution expected after model skip");
+  assert.strictEqual(seen6.filter((m) => m === "gemini-3.5-flash-lite").length, 2,
+    "slow model tried on 2 keys only, then skipped");
+  console.log("status-0 model-skip OK:", seen6.join(" | "));
   console.log("ALL KEY-POOL TESTS PASS");
 })().catch((e) => { console.error("FAIL", e); process.exit(1); });
