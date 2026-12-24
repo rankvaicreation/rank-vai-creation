@@ -167,7 +167,7 @@ async function callGemini(key, prompt) {
   const models = process.env.GEMINI_TEXT_MODEL ? MODELS : await listModels(key);
   for (const model of models) {
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 25000);
+    const timer = setTimeout(() => ctrl.abort(), 10000);
     let r;
     try {
       r = await fetch(
@@ -216,6 +216,7 @@ async function callGemini(key, prompt) {
     }
     const sol = validateSolution(parsed);
     if (!sol) return { error: "invalid" };
+    cachedModels = [model].concat((cachedModels || []).filter((m) => m !== model));
     return { solution: sol, model };
   }
   return { error: "no_model", status: lastStatus };
@@ -264,6 +265,7 @@ module.exports = async (req, res) => {
     supporting: s.supportingKey ? SERVICES[s.supportingKey] : "",
     steps: s.steps,
     result: s.result,
+    model: out.model,
   });
 };
 
