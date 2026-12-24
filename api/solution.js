@@ -164,7 +164,9 @@ async function listModels(key) {
         (parseFloat((n.match(/gemini-([0-9.]+)/) || [])[1]) || 0);
       return score(a) - score(b);
     });
-    cachedModels = names.length ? names.slice(0, 5) : MODELS;
+    cachedModels = names.length
+      ? Array.from(new Set(names.concat(MODELS))).slice(0, 8)
+      : MODELS;
   } catch (e) {
     return MODELS;
   }
@@ -238,7 +240,7 @@ async function callGemini(key, prompt, isRetry) {
   }
   if (!cachedModels && !process.env.GEMINI_TEXT_MODEL) {
     const discovered = await listModels(key);
-    if (discovered.some((m) => !MODELS.includes(m))) {
+    if (!isRetry && discovered.length) {
       cachedModels = discovered;
       return callGemini(key, prompt);
     }
