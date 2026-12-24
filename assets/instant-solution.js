@@ -470,23 +470,35 @@
       if (e.key === "Escape" && !overlay.hidden) close();
     });
 
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var type = document.getElementById("rvc-solver-type").value;
-      var problem = document.getElementById("rvc-solver-problem").value.trim();
-      var name = document.getElementById("rvc-solver-name").value.trim();
-      var contact = document.getElementById("rvc-solver-whatsapp").value.trim();
-      if (!problem) {
-        status.textContent = "অনুগ্রহ করে আপনার সমস্যাটা এক-দুই লাইনে লিখুন — তাহলেই instant solution দেখাতে পারবো।";
-        document.getElementById("rvc-solver-problem").focus();
-        return;
+    var submitBtn = form.querySelector(".rvc-solver-submit");
+    var sending = false;
+
+    function summaryFor(sol, problem, bizLabel) {
+      var lines = [
+        "আপনার ব্যবসা: " + bizLabel,
+        "আপনার সমস্যা: " + problem,
+        "",
+        "আমাদের প্রস্তাবিত solution: " + sol.service
+      ];
+      if (sol.supporting) lines.push("সহায়ক service: " + sol.supporting);
+      lines.push("", "কীভাবে solve করবো:");
+      sol.steps.forEach(function (st, n) { lines.push((n + 1) + ". " + st); });
+      lines.push("", "আপনি যে result পাবেন: " + sol.result);
+      lines.push("", "সঠিক দাম ও সময় free consultation-এর পর Sohel Ahmed নিজে confirm করবেন — এখানে কোনো দাম বা তারিখের প্রতিশ্রুতি দেওয়া হচ্ছে না।");
+      return lines.join("\n");
+    }
+    function demoFor(key, bizType) {
+      var biz = BIZ[bizType] || BIZ.other;
+      for (var i = 0; i < SOLUTIONS.length; i++) {
+        if (SOLUTIONS[i].key === key && SOLUTIONS[i].link) {
+          return { demo: SOLUTIONS[i].link, demoLabel: SOLUTIONS[i].linkLabel };
+        }
       }
-      if (contact && contact.replace(/\D/g, "").length < 7) {
-        status.textContent = "WhatsApp number-টা ঠিকমতো লিখুন, অথবা খালি রেখে দিন — number ছাড়াও solution পাবেন।";
-        document.getElementById("rvc-solver-whatsapp").focus();
-        return;
-      }
-      var sol = buildSolution(type, problem);
+      return { demo: biz.demo, demoLabel: biz.demoLabel };
+    }
+    function renderAndSend(sol, source, type, problem, name, contact) {
+      var biz = BIZ[type] || BIZ.other;
+      sol.summaryText = summaryFor(sol, problem, biz.label);
       var waText = "আসসালামু আলাইকুম, website-এর instant solution থেকে আসছি।\n\n" + sol.summaryText;
       var waHref = WA + "?text=" + encodeURIComponent(waText);
       resultBox.innerHTML =
@@ -495,7 +507,7 @@
         '<p><b>প্রস্তাবিত service:</b> ' + esc(sol.service) + '</p>' +
         (sol.supporting ? '<p><b>সহায়ক service:</b> ' + esc(sol.supporting) + '</p>' : '') +
         '<p><b>কীভাবে solve করবো:</b></p><ol>' +
-        sol.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") +
+        sol.steps.map(function (st) { return "<li>" + esc(st) + "</li>"; }).join("") +
         '</ol><p><b>আপনি যে result পাবেন:</b> ' + esc(sol.result) + '</p>' +
         '<p class="rvc-solver-note">সঠিক দাম ও সময় free consultation-এর পর Sohel Ahmed নিজে confirm করবেন — এখানে কোনো দাম বা তারিখের প্রতিশ্রুতি দেওয়া হচ্ছে না।</p>' +
         '<div class="rvc-solver-actions">' +
@@ -511,6 +523,7 @@
         contact: contact || "যোগাযোগ দেওয়া হয়নি",
         service: "Instant Solution — " + sol.service,
         summary: "Instant problem solver (Bangladesh page)\n" + sol.summaryText +
+          "\nSolution source: " + (source === "ai" ? "AI (Gemini read the problem)" : "rule-based fallback") +
           "\nContact given: " + (contact ? "yes (" + contact + ")" : "NO — contact not given") +
           "\nName given: " + (name ? "yes" : "no"),
         language: "Bangla",
@@ -530,6 +543,59 @@
           : "Solution উপরে দেখানো হয়েছে। তথ্য পাঠাতে সমস্যা হয়েছে — সরাসরি WhatsApp বাটনে চাপ দিয়ে কথা বলুন।";
       }).catch(function () {
         status.textContent = "Solution উপরে দেখানো হয়েছে। তথ্য পাঠাতে সমস্যা হয়েছে — সরাসরি WhatsApp বাটনে চাপ দিয়ে কথা বলুন।";
+      }).then(function () {
+        sending = false;
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Instant Solution দেখুন"; }
+      });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (sending) return;
+      var type = document.getElementById("rvc-solver-type").value;
+      var problem = document.getElementById("rvc-solver-problem").value.trim().slice(0, 1000);
+      var name = document.getElementById("rvc-solver-name").value.trim();
+      var contact = document.getElementById("rvc-solver-whatsapp").value.trim();
+      if (!problem) {
+        status.textContent = "অনুগ্রহ করে আপনার সমস্যাটা এক-দুই লাইনে লিখুন — তাহলেই instant solution দেখাতে পারবো।";
+        document.getElementById("rvc-solver-problem").focus();
+        return;
+      }
+      if (contact && contact.replace(/\D/g, "").length < 7) {
+        status.textContent = "WhatsApp number-টা ঠিকমতো লিখুন, অথবা খালি রেখে দিন — number ছাড়াও solution পাবেন।";
+        document.getElementById("rvc-solver-whatsapp").focus();
+        return;
+      }
+      sending = true;
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "AI আপনার সমস্যাটা পড়ছে…"; }
+      status.textContent = "AI আপনার সমস্যাটা পড়ছে, একটু অপেক্ষা করুন…";
+      resultBox.hidden = true;
+
+      var fallback = function () {
+        var sol = buildSolution(type, problem);
+        renderAndSend(sol, "fallback", type, problem, name, contact);
+      };
+      var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+      fetch("/api/solution", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ businessType: type, problem: problem }),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) {
+        if (timer) clearTimeout(timer);
+        if (!r.ok) throw new Error("ai_unavailable");
+        return r.json();
+      }).then(function (d) {
+        if (!d || !d.ok || !d.service || !d.steps || !d.steps.length) throw new Error("ai_invalid");
+        var dm = demoFor(d.key, type);
+        renderAndSend({
+          key: d.key, service: d.service, supporting: d.supporting || "",
+          steps: d.steps, result: d.result, demo: dm.demo, demoLabel: dm.demoLabel
+        }, "ai", type, problem, name, contact);
+      }).catch(function () {
+        if (timer) clearTimeout(timer);
+        fallback();
       });
     });
   }
