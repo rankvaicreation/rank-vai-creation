@@ -44,7 +44,7 @@ const BIZ_LABELS = {
 // try next). GEMINI_TEXT_MODEL env var overrides.
 const MODELS = process.env.GEMINI_TEXT_MODEL
   ? [process.env.GEMINI_TEXT_MODEL]
-  : ["gemini-3.5-flash", "gemini-3-flash", "gemini-2.5-flash", "gemini-2.0-flash"];
+  : ["gemini-2.5-flash", "gemini-3.5-flash", "gemini-3-flash", "gemini-2.0-flash"];
 
 // Simple per-IP rate limit (best effort, per serverless instance),
 // same pattern as api/live-token.js.
@@ -136,7 +136,7 @@ async function callGemini(key, prompt) {
   let lastStatus = 0;
   for (const model of MODELS) {
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 12000);
+    const timer = setTimeout(() => ctrl.abort(), 25000);
     let r;
     try {
       r = await fetch(
@@ -149,6 +149,7 @@ async function callGemini(key, prompt) {
             generationConfig: {
               temperature: 0.4,
               maxOutputTokens: 900,
+              thinkingConfig: { thinkingBudget: 0 },
               responseMimeType: "application/json",
             },
           }),
@@ -157,12 +158,13 @@ async function callGemini(key, prompt) {
       );
     } catch (e) {
       clearTimeout(timer);
-      return { error: "network" };
+      lastStatus = 0;
+      continue;
     }
     clearTimeout(timer);
     lastStatus = r.status;
     if (r.status === 404) continue; // model not on this key, try next
-    if (!r.ok) return { error: "upstream", status: r.status };
+    if (!r.ok) { if (r.status >= 500) continue; return { error: "upstream", status: r.status }; }
     const data = await r.json().catch(() => null);
     const text =
       data &&
